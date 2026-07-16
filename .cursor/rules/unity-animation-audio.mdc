@@ -1,0 +1,11 @@
+---
+description: Animation timing and audio playback conventions
+globs: Assets/Scripts/**/*.cs
+alwaysApply: false
+---
+
+# Animation & Audio
+
+- Prefer animation events for gameplay timing over hardcoded clip-length guesses. If a timer fallback is unavoidable, mark it clearly as temporary.
+- Play sounds from the correct transform (player/weapon/hit point) — not world origin by accident.
+- Stop/dispose looping sounds and effects on cancel, disable, and destroy — never leave orphaned loops running.

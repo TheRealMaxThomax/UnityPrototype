@@ -112,14 +112,14 @@ Other notes:
 
 This design combines a lot of independently complex systems: minion RTS-lite control/AI, multi-form action combat, 25 unique ability variants (5 types × 5 levels), 10 boss fights, base building, a day/night difficulty ramp with per-area safe-zone flags, gathering/scarcity economy, and permanent-death recruitment. That's a legitimate amount of scope — comparable to a small studio's first commercial release, not a weekend project. It is **achievable solo**, but only if built in strict phases, each one validated before adding the next layer of complexity.
 
-### Recommended phase order
-1. **Vertical slice (do this first):** WASD player (Ghost form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall, 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
-2. **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, minion death/loss, and a first mini-boss.
-3. **Area 1 complete:** add the main boss, minion-recruitment-at-base, first base upgrade (+1 capacity), and area-gate mechanic (stone wall).
-4. **Second minion type + day/night cycle:** introduce Fire (or whichever is next), the day/night timer, and the mid-boss safe-zone flag.
-5. **Player form 2 (Humanoid):** parry/stun added once combat depth from steps 2–4 is proven fun.
-6. **Repeat 3–4 pattern for Areas 3–5**, adding remaining minion types, Knight form, and final offensive ability.
-7. **Content/polish pass:** lore text, environmental storytelling, art pass, balancing.
+### Recommended phase order (Built vs. not built — keep current as phases complete)
+1. [ ] **Vertical slice (do this first):** WASD player (Stage 1 form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall (run-back), 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
+2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, minion death/loss, and a first mini-boss.
+3. [ ] **Area 1 complete:** add the main boss, minion-recruitment-at-base, first base upgrade (+1 capacity), and area-gate mechanic (stone wall).
+4. [ ] **Second minion type + day/night cycle:** introduce Fire (or whichever is next), the day/night timer, and the mid-boss safe-zone flag.
+5. [ ] **Player form 2 (Stage 2):** parry/stun added once combat depth from steps 2–4 is proven fun.
+6. [ ] **Repeat 3–4 pattern for Areas 3–5**, adding remaining minion types, Stage 3 form, and final offensive ability.
+7. [ ] **Content/polish pass:** lore text, environmental storytelling, art pass, balancing.
 
 Do not build all 5 minion types, all 3 player forms, or the full base upgrade tree before the vertical slice (step 1) feels good. If the core loop isn't fun with 1 minion type, more minion types won't fix that — better to find out early.
 
@@ -152,6 +152,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 ## 12. Technical Notes (Unity)
 
+- **AI collaboration rules** live in `.cursor/rules/` (editor ownership, coding style, script architecture, companion-doc workflow, animation/audio, shipping discipline). Companion docs they reference: `Docs/NAMING_CANON.md`, `Docs/COMPONENT_CHECKLIST.md`, `Docs/SESSION_NOTES.md`.
 - **Project constraints:** single-player only, no networking/multiplayer planned (deliberate boundary given prior project history), PC target.
 - Template: Universal 2D (URP), 16x16 pixel art, pixel-perfect camera recommended (Unity's `Pixel Perfect Camera` component via URP 2D).
 - **Movement model:** environment/level geometry uses the strict 16x16 grid (Tilemap + collision); player, minions, and enemies all move freely/continuously in world space, not grid-locked (Section 3.1).
@@ -178,4 +179,5 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-16`: Locked day/night model as a discrete state (not a continuous simulation clock) with conventional day=safe/night=dangerous; added boss-encounter clock pause.
 - `2026-07-16`: Added Section 10, Content Architecture Principles — data-driven (`ScriptableObject`-based) systems as a standing commitment for all repeated content (minion abilities, bosses, gates, upgrades, lore items, animation reuse, area templates).
 - `2026-07-16`: Locked movement model (free-moving entities over a grid-based environment), unified the defeat/forced-return event (no separate night-death rule, no traditional game-over), decoupled player-character creature/theme from the 3-stage form structure, set left-click default to all active minions with tap/hold Tab for type-select vs. radial wheel, made recall (right-click) a physical run-back rather than an instant snap, confirmed field minions survive forced-return safely, and added sprite-pivot/save-system/platform notes.
+- `2026-07-16`: Brought over project rules from prior project (adapted for Unity) as `.cursor/rules/` — editor ownership, coding style, script architecture, companion-doc workflow, animation/audio, shipping discipline. Added `Docs/NAMING_CANON.md`, `Docs/COMPONENT_CHECKLIST.md`, `Docs/SESSION_NOTES.md`. Added Built vs. not-built checkboxes to the Section 9 phase list.
 - `2026-07-16`: Clarified boss framework wording — shared "brain" is sequencing/telegraph plumbing only; attack lists, shapes, timing, and signature moves remain fully unique per boss.
