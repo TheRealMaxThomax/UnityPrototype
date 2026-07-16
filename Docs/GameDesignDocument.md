@@ -1,0 +1,181 @@
+# [Working Title] — Game Design Document
+
+> Status: living document. Numbers marked `TBD`/`~` are placeholders to be tuned during prototyping, not final balance.
+
+## 1. Pitch
+
+Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as the ghost of a betrayed overlord, reclaiming your castle and powers by commanding minions to fight and clear the way while you dodge, parry, and eventually fight back yourself. Tone/lore inspiration: Elden Ring (environmental storytelling, minimal dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (day/night loop, base upgrades), Hollow Knight (currency + rare relic progression economy).
+
+Solo developer project. **Scope discipline is a first-class design constraint**, not an afterthought — see Section 9.
+
+## 2. Core Pillars
+
+1. **Command, don't control.** The player doesn't directly control minions in combat — they point, click, and react. Skill expression comes from positioning and timing, not micromanagement of individual units.
+2. **You are fragile, they are expendable.** The player character is weak early and never a damage-soaking tank; minions die permanently. Tension comes from protecting a resource (minions) you can't easily replace mid-run, not from player HP alone.
+3. **Every lock has a key you already understand.** Progression gates (walls, vines, lakes) are always solved by minion types/quantities the player already has, teaching mastery of existing tools instead of constantly introducing new ones.
+4. **Small map, big memory.** Metroidvania structure with 5 areas — the map should reward remembering "I saw a lightning-locked door back there" rather than needing a quest marker.
+
+## 3. Player Character
+
+### 3.1 Movement
+- Free/continuous movement for player, minions, and enemies (not grid-locked) — only the environment (Tilemap geometry/collision) uses the strict 16x16 grid. WASD movement, cursor-aimed for minion commands (mouse-and-keyboard, no controller support planned initially).
+- Left click (on ground/enemy): send **all currently active minions** to that tile / attack that enemy (default). Sending only a specific type is an intentional narrowing action (see Tab, below), not the default.
+- Right click: recall all minions — they **physically run back** to the player (no instant snap), forming up once they arrive. This means recall is a "start heading to safety now" command, not a guaranteed-safe panic button — minions can still take damage while running back if enemies are near their return path.
+- Tab: **tap** to cycle which single minion type is "selected" (narrows the left-click target from "all" down to just that type — used for gated obstacles/combat puzzles that need a specific type). **Hold** to open a radial selection wheel to jump directly to a specific type. (Input System note: implemented via a "Tap" vs. "Hold" interaction on the same binding — see Section 12.)
+
+### 3.2 Power Forms (progression gates the player's own combat kit)
+
+Exact creature/theme for the player character is still undecided (ghost vs. a small creature that visibly grows/strengthens with each upgrade phase vs. other) — low priority, see Section 11. The 3-stage capability-gated structure below holds regardless of which is chosen; "Ghost/Humanoid/Knight" are placeholder labels for the stages, not a locked-in theme.
+
+| Form | Unlock point | Capabilities |
+|---|---|---|
+| **Stage 1** (start) | Game start | Dodge only. Fully defensive — no offensive player actions. |
+| **Stage 2** | TBD — likely after Area 1 or 2 boss | Dodge + Parry + Stun. Adds a counter-offensive option. |
+| **Stage 3** (final form) | TBD — likely after Area 3 or 4 boss | Dodge + Parry + Stun + one offensive ability (candidates below, not finalized). |
+
+**Knight offensive ability candidates (pick one, don't build all):**
+- Rally: temporarily buff all active minions' damage/attack speed.
+- Ground Slam: AoE stun around the player.
+- Minion Shotgun: pull nearby minions into the player, launch them as a burst attack.
+
+*Decision needed later, not now — flag as an open question in Section 11.*
+
+## 4. Minions
+
+### 4.1 The Rule of 5
+- 5 areas, 5 minions types, 5 main bosses, 5 mid-bosses, max party size 25 (5 per type at full symmetry, though any distribution is allowed).
+- Each minion type is unlocked by defeating that area's main boss (or possibly mid-boss — TBD).
+
+### 4.2 Minion Types (working list — abilities/names not final)
+
+| Type | Theme | Passive/Special (auto-triggers; exact trigger TBD: hit-count vs. cooldown) | Area gate example |
+|---|---|---|---|
+| Stone | Tank/breaker | Knockback on hit | Break stone walls (~5 needed) |
+| Fire | DoT/burn | Applies burning effect | Burn vine blockages (~10 needed) |
+| Water | Utility/control | Slows enemies | Cross lakes (~15 needed) |
+| Lightning | Chain damage | Ricochets to nearby enemies (chain count scales with upgrade level) | TBD |
+| Nature | Sustain | Lifesteal on hit | TBD |
+
+All minions share the same basic attack; the special move is what differentiates them. Basic attack should be tuned to feel useful on its own — specials are a bonus, not the whole kit.
+
+### 4.3 Minion Upgrades
+- Each minion type has 5 upgrade levels (per-type, not global), e.g., Lightning ricochet count increases by 1 per level (1 → 5 ricochets).
+- Global minion upgrades also exist (all minions get more HP, base damage, move speed, etc.) via base upgrades — stacks with per-type levels.
+- Upgrades cost limited, scarce materials (Section 6) — not just "grind basic wood infinitely."
+
+### 4.4 Minion Death & Recruitment
+- Minions that die in combat are **permanently lost** for that run until the player returns to base and "makes more" (mechanism TBD — likely costs a base resource per minion, capped by current max capacity).
+- This makes the recall (right-click) mechanic meaningfully risky/valuable — losing minions has a real cost.
+- **On the unified defeat/forced-return event (Section 7):** any minions still alive at that moment are auto-recalled safely back to base along with the player — only Essence held at the time is at risk (Section 7), and only minions that had already died in combat *before* that moment are lost. Being forced back by bad timing should never itself cost you minions; only losing them in a fight does.
+
+## 5. Combat
+
+- Point-and-click targeting for minions; player must reposition minions away from incoming AoE telegraphs to avoid losses, or recall them into a tight defensive formation.
+- Enemies also directly threaten the player, independent of minions — player must simultaneously manage minion positioning and their own dodging/parrying.
+- Tab-cycling minion types applies in combat too, enabling "combat puzzles" (e.g., a boss arena requires routing 5 fire minions to a specific object mid-fight to progress the encounter).
+- Bosses: 5 main bosses (end of each area) + 5 mid-bosses (midpoint of each area, gate the "night becomes safe" flag for that area — see Section 7). Both boss types are permanently removed once defeated.
+
+## 6. Progression & Base
+
+Two-tier resource economy (Hollow Knight-inspired, reskinned to fit the story), replacing raw multi-material gathering:
+
+1. **Essence** — common currency. Dropped by killing enemies and breaking corrupted environment objects; not "loot," but fragments of the overlord's own stolen life-force/power being reclaimed. Used for frequent, broad upgrades: per-type minion levels, global minion buffs (HP/damage/speed), player HP. Auto-collected on pickup, no inventory management.
+2. **Relics** — rare, named, hand-placed materials. Found in hidden nooks, held by mid-bosses/main bosses, or dropped by unique tougher enemies. Narratively, these are fragments of the overlord's former identity or literal possessions of the 5 adventurers who took the castle (a shard of the old crown, a bound minion core, etc.). Gate the big/limited upgrades (per-type max level, form-specific upgrades). **Their item descriptions double as the game's lore delivery** — no separate lore-note system needed.
+
+Other notes:
+- No inventory/chest UI — everything is either auto-collected (Essence) or a fixed narrative pickup (Relics).
+- Base upgrades: visual + functional (e.g., +1 max minion capacity, unlock new features), spent from Essence/Relics as above.
+- **Scarcity by design:** Relics are placed 1:1 with what's needed to hit max level for their associated upgrade (not more), and/or gated to later areas — decide per-Relic during content planning, not up front.
+- No carry-capacity system — replaced by the day/night risk mechanic below, which does the same job (encourages returning to base) without needing a separate limit/UI.
+
+## 7. Day/Night Cycle
+
+- **Model: discrete state, not a continuous simulation clock.** Day=safe, Night=dangerous (conventional — reads well for free, no extra art-direction burden needed). A day timer counts down; on reaching zero, a global `IsNight` flag flips on (enemies stronger, Essence-loss rule active). Night does **not** keep escalating the longer it continues — it's a flat danger state that holds until the player rests at base (new Day begins) or dies/gets caught (also forced back to base, new Day begins). There is no way to simply "wait out" the night; returning to base is the only exit. This is a deliberate simplification over a continuously-ticking Stardew-style clock — far smaller balancing surface (two rulesets and one transition, not a real-time day/night-length curve).
+- **Clock pauses during boss/mid-boss encounters** (and likely fully-interior dungeon rooms) so a long fight can't flip Day→Night mid-encounter and unfairly buff the enemy under the player.
+- Enemy threat source for "night is dangerous": the Knight's guards hunt at night because minions are naturally nocturnal — that's when minions (and thus the overlord, by extension) are most active and most worth hunting. Ties the danger directly to the minion-command theme rather than being an arbitrary "monsters come out at night" trope.
+- If caught out at night, must return to base or risk defeat.
+- **Unified defeat/forced-return event:** there is no separate "night death" rule — running out of HP in combat (day or night) and getting overwhelmed while caught out at night both trigger the exact same single outcome. No traditional game-over screen; defeat is a soft, recoverable setback, not a hard fail state.
+- **Essence loss on defeat (Souls-like, recoverable):** being defeated drops all currently-held (uncollected) Essence at that location, and immediately ends the day. The player wakes at base on the next day. Any minions still alive at the moment of defeat are auto-recalled safely with the player (Section 4.4) — only Essence is at risk, never minions that hadn't already died in combat. Regular enemies respawn (see below), so recovering the dropped Essence means fighting back through a freshly-repopulated area to reach it — this alone provides the risk/challenge, without needing a separate "permanent loss" rule. (A stricter permanent-loss mode is a possible future difficulty option, not planned for initial release — low priority, see Section 11.)
+- Each area's **mid-boss**, once defeated, permanently removes the night-danger for the whole path from base up to that area's frontier (players can freely explore that stretch at any time after). Keep this regardless of the model above — without it, the well-trodden path back to base (walked constantly, by design) would stay dangerous forever, taxing routine backtracking for no gameplay benefit.
+- Returning to base at night forces rest until the next day (no leaving again until day resets).
+- Resting respawns regular enemies, but not mid-bosses or main bosses once defeated.
+- Minion recruitment only happens at base (Section 4.4), which is already a strong incentive to return independent of the Essence mechanic above — if minions have died, the player is meaningfully weaker until they head back, regardless of any Essence risk.
+- Because of the day/night pressure, unlocked shortcuts (from progression) are important for keeping later areas reachable within a day — treat shortcut placement as a core level-design task, not a nice-to-have.
+
+## 8. Story & Lore
+
+- Minimal explicit narrative. Opening beat (no cutscene, just environmental placement): player wakes in a weakened state in castle ruins, sees a statue of their former glorious self over a worn throne, and a single stone minion standing nearby. (Illustrative beat — exact creature/theme still open, Section 3.2/11.)
+- Backstory (never directly told, only implied): a group of 5 adventurers attacked the castle, killed the overlord, and stole/enslaved the minions.
+- Lore delivered via item descriptions and environmental storytelling only — no dialogue trees, no voice acting, minimal-to-no cutscenes.
+
+## 9. Scope Strategy (solo-dev reality check)
+
+This design combines a lot of independently complex systems: minion RTS-lite control/AI, multi-form action combat, 25 unique ability variants (5 types × 5 levels), 10 boss fights, base building, a day/night difficulty ramp with per-area safe-zone flags, gathering/scarcity economy, and permanent-death recruitment. That's a legitimate amount of scope — comparable to a small studio's first commercial release, not a weekend project. It is **achievable solo**, but only if built in strict phases, each one validated before adding the next layer of complexity.
+
+### Recommended phase order
+1. **Vertical slice (do this first):** WASD player (Ghost form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall, 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
+2. **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, minion death/loss, and a first mini-boss.
+3. **Area 1 complete:** add the main boss, minion-recruitment-at-base, first base upgrade (+1 capacity), and area-gate mechanic (stone wall).
+4. **Second minion type + day/night cycle:** introduce Fire (or whichever is next), the day/night timer, and the mid-boss safe-zone flag.
+5. **Player form 2 (Humanoid):** parry/stun added once combat depth from steps 2–4 is proven fun.
+6. **Repeat 3–4 pattern for Areas 3–5**, adding remaining minion types, Knight form, and final offensive ability.
+7. **Content/polish pass:** lore text, environmental storytelling, art pass, balancing.
+
+Do not build all 5 minion types, all 3 player forms, or the full base upgrade tree before the vertical slice (step 1) feels good. If the core loop isn't fun with 1 minion type, more minion types won't fix that — better to find out early.
+
+## 10. Content Architecture Principles
+
+**Core rule: build generic systems that take data, not bespoke code per piece of content.** Every time the design calls for "N variants of something" (minion types, upgrade levels, bosses, gate obstacles, lore items), the goal is one reusable system plus N data assets (Unity `ScriptableObject`s), not N separate implementations. This is the standing architectural commitment for the whole project, starting with the vertical slice — retrofitting it later is far more painful than building it in from the start.
+
+Applies to:
+
+- **Minion abilities.** Build a small library of generic effect components (`ChainDamage`, `DamageOverTime`, `Slow`, `Knockback`, `Lifesteal`, etc.), each with tunable parameters. A minion type + level is a data asset referencing which effect(s) it uses and what numbers apply at each of its 5 levels. Adding/rebalancing a level is editing data, not writing new logic.
+- **Bosses & regular enemies share one framework — plumbing only, not movesets.** One boss "brain" (phase-threshold tracking, telegraph-then-execute attack pipeline, stagger/weak-point handling, health/reward wiring) reused across all 10 bosses. What's shared is *how* an attack is sequenced and warned-before-it-lands, not *what* the attack is — each boss's actual attack list, shapes (line/cone/circle/projectile/dash/summon), timing, phase behavior, and at least one bespoke signature move are fully unique per boss, authored in its own data asset (and, for signature moves, genuinely one-off code when a fight calls for it). Bosses should feel as distinct as any hand-built boss — the shared framework saves the repetitive bookkeeping, not the design/attack-variety work.
+- **Area-gate obstacles are one component, five configs.** A single `MinionGate` component (fields: required minion type, required count, break-effect) reused for the stone wall, vine, lake, etc., rather than a bespoke script per obstacle type.
+- **Upgrade trees share one data structure.** A generic upgrade-node type (cost, prerequisite, effect) backs both per-minion-type level-ups and global base upgrades — one system, two menus.
+- **Relics/lore items share one `Item` asset type** (icon, name, description, effect) — since their descriptions double as lore delivery (Section 8), adding late-stage lore content is pure data entry.
+- **Animation reuse via Animator Override Controllers.** Keep a consistent state-naming convention (Idle/Walk/Attack/Hurt/Die) across player forms, minions, and enemies so one base Animator Controller can be reused everywhere, only swapping which clips plug into which state per character.
+- **Areas follow one repeatable template/skeleton:** entrance → early gated obstacle → exploration/gathering loop → mid-boss arena → more exploration → main-boss arena. Each of the 5 areas is still unique in content and feel, but design effort goes into filling a known shape rather than inventing structure from scratch each time.
+
+This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 gate types, full upgrade tree, full lore set) — it changes *how* that content gets built, trading one-off code (slow, bug-prone, hard to balance) for shared systems plus data (fast to iterate, easy to tune numbers in the Inspector without recompiling, and battle-tested by being reused constantly).
+
+## 11. Open Questions / Decisions Needed Later
+
+- [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
+- [ ] Exact special-move trigger rule per minion (hit-count vs. cooldown vs. hybrid) — may differ per type.
+- [ ] Minion-type unlock tied to main boss or mid-boss of each area?
+- [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?).
+- [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 water were rough examples).
+- [ ] Names/theme/setting specifics (castle name, minion names, overlord's name, etc.), and specific Relic identities/lore text — low priority, can wait until content pass.
+- [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher night danger multiplier, same underlying system with different parameters) — big IF, way in the future, not for initial release.
+- [ ] Player character's exact creature/theme (ghost vs. a small creature that visibly grows/strengthens each upgrade stage vs. other) — see Section 3.2. Low priority, doesn't block architecture.
+
+## 12. Technical Notes (Unity)
+
+- **Project constraints:** single-player only, no networking/multiplayer planned (deliberate boundary given prior project history), PC target.
+- Template: Universal 2D (URP), 16x16 pixel art, pixel-perfect camera recommended (Unity's `Pixel Perfect Camera` component via URP 2D).
+- **Movement model:** environment/level geometry uses the strict 16x16 grid (Tilemap + collision); player, minions, and enemies all move freely/continuously in world space, not grid-locked (Section 3.1).
+- **Sprite convention:** characters/enemies may be taller/larger than the 16x16 tile for visual detail (e.g. Stardew-style ~16-wide × taller sprites), but every character sprite's pivot must be anchored at its feet, centered horizontally, so it visually sits on the correct tile regardless of sprite height. Decide before creating any art, including placeholders.
+- **Input System note:** the Tab minion-select control (Section 3.1) needs both a quick-tap (cycle single type) and a hold (open radial wheel) interaction bound to the same key — implement via Unity Input System's "Tap" and "Hold" interactions on one action, not two separate actions.
+- Minion pathfinding: no built-in 2D navmesh in Unity — plan to use **NavMeshPlus** (free, open-source 2D navmesh) once minion count/complexity requires real pathfinding. Vertical slice can start with simple direct-move/steering before this is needed.
+- Data-driven content (Section 10) is implemented via Unity `ScriptableObject` assets — e.g. `MinionTypeData`, `MinionLevelData`, `BossEncounterData`, `UpgradeNodeData`, `RelicItemData`. Generic MonoBehaviour components read these at runtime rather than hardcoding per-content values.
+- Suggested core systems/scripts to plan for early (not all needed for the vertical slice):
+  - `PlayerController` (movement + form-based ability state machine)
+  - `MinionController` (state machine: Idle/Following/MovingToCommand/Attacking/Returning — "Returning" now covers both right-click recall (runs back, no instant snap) and auto-recall-to-base on the defeat event)
+  - `MinionCommandManager` (handles click targeting — defaults to all active minions; Tab narrows to a single selected type; issuing move/attack/recall orders)
+  - `Health`/`Damageable` shared component for player, minions, enemies
+  - `GameClock` (day/night timer, safe-zone flags per area)
+  - `BaseResources` (Essence balance, Relic inventory, upgrade tree data)
+  - `DefeatHandler` (unified fail-state: triggers on player HP loss or night-overwhelm alike — drops held Essence, force-returns player + surviving minions to base, ends the day)
+  - `AttackTelegraph` (generic pre-attack warning visual, reused by all enemies/bosses — Section 10)
+  - `MinionGate` (generic area-obstacle component: required minion type/count — Section 10)
+  - `SaveSystem` (plain C# save-data class + Unity `JsonUtility` to read/write a save file; unlocked areas, minion counts/levels, base upgrades, defeated bosses, Essence total) — approach decided now, implementation not needed before Phase 3
+- Art pipeline: placeholder/free art for prototyping now; revisit hand-drawn vs. purchased asset packs once core loop is validated (per your answer, purchased packs are a later consideration, not now).
+
+## 13. Change Log
+- `2026-07-16`: Initial draft based on design discussion.
+- `2026-07-16`: Replaced Stardew-style multi-material gathering with a two-tier Essence (common) + Relics (rare, lore-tied) economy; replaced carry-capacity limit with Souls-like Essence drop-on-death/night-catch, reclaimable but contested by enemy respawn.
+- `2026-07-16`: Locked day/night model as a discrete state (not a continuous simulation clock) with conventional day=safe/night=dangerous; added boss-encounter clock pause.
+- `2026-07-16`: Added Section 10, Content Architecture Principles — data-driven (`ScriptableObject`-based) systems as a standing commitment for all repeated content (minion abilities, bosses, gates, upgrades, lore items, animation reuse, area templates).
+- `2026-07-16`: Locked movement model (free-moving entities over a grid-based environment), unified the defeat/forced-return event (no separate night-death rule, no traditional game-over), decoupled player-character creature/theme from the 3-stage form structure, set left-click default to all active minions with tap/hold Tab for type-select vs. radial wheel, made recall (right-click) a physical run-back rather than an instant snap, confirmed field minions survive forced-return safely, and added sprite-pivot/save-system/platform notes.
+- `2026-07-16`: Clarified boss framework wording — shared "brain" is sequencing/telegraph plumbing only; attack lists, shapes, timing, and signature moves remain fully unique per boss.
