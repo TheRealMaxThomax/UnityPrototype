@@ -75,6 +75,15 @@ All minions share the same basic attack; the special move is what differentiates
 - Tab-cycling minion types applies in combat too, enabling "combat puzzles" (e.g., a boss arena requires routing 5 fire minions to a specific object mid-fight to progress the encounter).
 - Bosses: 5 main bosses (end of each area) + 5 mid-bosses (midpoint of each area, gate the "night becomes safe" flag for that area — see Section 7). Both boss types are permanently removed once defeated.
 
+### 5.1 Health model
+- **One shared underlying health system for every actor** (player, minions, regular enemies, bosses) — a plain numeric current/max HP value with a damage method, not per-actor-type health logic. What differs is purely *display*, not data:
+  - Player: numeric HP rendered as Zelda/Minecraft-style hearts (half-heart granularity).
+  - Minions: numeric HP, likely fewer/smaller hearts (or possibly no persistent per-minion display at all — open question, Section 11) — reinforces their fragile/expendable pillar.
+  - Regular enemies: numeric HP, not constrained to "heart" values at all — free to be any number needed for group-damage balance. No persistent on-screen health bar planned pre-polish (a damage flash is enough).
+  - Bosses: numeric HP, dedicated Elden Ring-style screen-anchored health bar.
+- This means enemy/boss HP numbers are never forced to line up with player heart values — a swarm of minions chipping down a boss's health bar and a sword hit taking the player's hearts down are balanced completely independently.
+- Minion-swarm-vs-single-target damage output is balanced via per-hit damage + attack cooldown numbers (not a hard physical crowding cap) — see Section 11 for the related collider-size note.
+
 ## 6. Progression & Base
 
 Two-tier resource economy (Hollow Knight-inspired, reskinned to fit the story), replacing raw multi-material gathering:
@@ -149,6 +158,9 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] Names/theme/setting specifics (castle name, minion names, overlord's name, etc.), and specific Relic identities/lore text — low priority, can wait until content pass.
 - [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher night danger multiplier, same underlying system with different parameters) — big IF, way in the future, not for initial release.
 - [ ] Player character's exact creature/theme (ghost vs. a small creature that visibly grows/strengthens each upgrade stage vs. other) — see Section 3.2. Low priority, doesn't block architecture.
+- [ ] Does a left-click "send to position" command hold permanently until recalled/re-commanded, or auto-return to following the player after a timeout (e.g. ~5s)? Not blocking — the `MinionController` state machine (Section 12) supports adding a timeout later without rework.
+- [ ] Exact heart count/HP for player and minions, and whether minions get any persistent health display at all vs. just a damage flash — see Section 5.1. Doesn't block building the shared `Health` component itself.
+- [ ] Minion collider size/shape for swarm crowding: once there's an enemy for minions to actually cluster around, tune collider size (likely shrink to a small `CircleCollider2D` covering just the feet, smaller than the sprite) so several minions can nestle tightly around one small target without looking like they're perfectly overlapping. **Do not disable `Minions`-vs-`Minions` physics collision** — with no flocking/formation logic built, it's currently the only thing stopping minions converging on the same target point from stacking pixel-perfectly on top of each other. NavMeshPlus (when added later) solves pathfinding around obstacles, not this — it's a separate concern.
 
 ## 12. Technical Notes (Unity)
 

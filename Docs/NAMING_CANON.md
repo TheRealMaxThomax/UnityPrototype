@@ -23,11 +23,14 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 ## Minions
 | Name | Job |
 |---|---|
-| `MinionController` | Orchestrator script (`Assets/Scripts/Minions/`). Owns `MinionState` enum (`Idle/Following/MovingToCommand/Attacking/Returning`), `moveSpeed`/`followStopDistance` tunables, and `followTarget` (the player). Currently only `Following` is implemented. |
+| `MinionController` | Orchestrator script (`Assets/Scripts/Minions/`). Owns `MinionState` enum (`Idle/Following/MovingToCommand/Attacking/Returning`), movement tunables, and `followTarget` (the player). Public methods `SendToPosition(Vector2)` and `Recall()` are called by `MinionCommandManager`. `Attacking` not implemented yet (no enemies). |
+| `MinionCommandInputReader` | Input layer script (`Assets/Scripts/Minions/`). Reads `Click`/`RightClick`/`Point`. Raises `SendCommandRequested` (with screen position) every frame `Click` is held — lets minions track the cursor live, committing wherever it's released — and `RecallRequested` once per `RightClick` press. |
+| `MinionCommandManager` | Orchestrator script (`Assets/Scripts/Minions/`). Listens to `MinionCommandInputReader` events, converts screen → world position via `targetCamera`, and calls `SendToPosition`/`Recall` on every `MinionController` in the scene. Left-click currently targets *all* minions (Tab type-narrowing not built yet). |
 
 ## Combat (shared)
 | Name | Job |
 |---|---|
+| `Health` | Shared gameplay-truth script (`Assets/Scripts/Combat/`). Plain numeric `CurrentHealth`/`MaxHealth`, `TakeDamage(amount)`, `Heal(amount)`, `Died`/`HealthChanged` events. Used by player, minions, enemies, and bosses alike — see `GameDesignDocument.md` Section 5.1. No display/UI logic lives here. |
 
 ## Enemies / Bosses
 | Name | Job |
