@@ -19,11 +19,16 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float followStopDistance = 1f;
     [SerializeField] private float commandStopDistance = 0.2f;
+    [SerializeField] private float attackDamage = 2f;
+    [SerializeField] private float attackRange = 0.6f;
+    [SerializeField] private float attackCooldown = 1f;
 
     public MinionState CurrentState { get; private set; } = MinionState.Following;
 
     private Rigidbody2D rb;
     private Vector2 commandTarget;
+    private Health attackTarget;
+    private float attackTimer;
 
     private void Awake()
     {
@@ -41,6 +46,18 @@ public class MinionController : MonoBehaviour
     public void Recall()
     {
         CurrentState = MinionState.Returning;
+    }
+
+    // Called by MinionCommandManager when a click lands on an enemy. Guarded so repeated
+    // calls (fired every frame while the click is held, same as SendToPosition) don't keep
+    // resetting the attack timer and prevent any hit from ever landing.
+    public void Attack(Health target)
+    {
+        if (CurrentState == MinionState.Attacking && attackTarget == target) return;
+
+        attackTarget = target;
+        CurrentState = MinionState.Attacking;
+        attackTimer = 0f;
     }
 
     private void FixedUpdate()
@@ -65,10 +82,37 @@ public class MinionController : MonoBehaviour
                 }
                 break;
 
-            // Idle: holds position. Attacking: not implemented yet — no enemies to attack.
+            case MinionState.Attacking:
+                UpdateAttacking();
+                break;
+
+            // Idle: holds position.
             default:
                 rb.linearVelocity = Vector2.zero;
                 break;
+        }
+    }
+
+    private void UpdateAttacking()
+    {
+        // Target died (or was destroyed) since we last checked — resume following the player.
+        if (attackTarget == null || attackTarget.IsDead)
+        {
+            attackTarget = null;
+            CurrentState = MinionState.Following;
+            return;
+        }
+
+        if (!MoveToward(attackTarget.transform.position, attackRange))
+        {
+            return;
+        }
+
+        attackTimer += Time.fixedDeltaTime;
+        if (attackTimer >= attackCooldown)
+        {
+            attackTarget.TakeDamage(attackDamage);
+            attackTimer = 0f;
         }
     }
 
