@@ -5,6 +5,8 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 ## Core
 | Name | Job |
 |---|---|
+| `Player` (Physics2D layer) | Assigned to the `Player` GameObject. Collision with the `Minions` layer is disabled in Physics 2D → Layer Collision Matrix, so minions can't physically shove the player around. |
+| `Minions` (Physics2D layer) | Assigned to minion GameObjects (e.g. `Stone`). Collision with the `Player` layer is disabled — same reason as above. Still collides normally with environment/enemy layers. |
 
 ## Player
 | Name | Job |
@@ -21,6 +23,7 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 ## Minions
 | Name | Job |
 |---|---|
+| `MinionController` | Orchestrator script (`Assets/Scripts/Minions/`). Owns `MinionState` enum (`Idle/Following/MovingToCommand/Attacking/Returning`), `moveSpeed`/`followStopDistance` tunables, and `followTarget` (the player). Currently only `Following` is implemented. |
 
 ## Combat (shared)
 | Name | Job |

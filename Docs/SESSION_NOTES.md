@@ -4,7 +4,8 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## Last session
 - Set up the Input Actions asset (`Assets/Settings/InputSystem_Actions.inputactions`) for the Phase 1 vertical slice: `Move`, `Point`, `Click`, `RightClick`, `MinionSelect` (Tab, Tap+Hold interactions).
-- Built the first playable piece of the Phase 1 vertical slice: `PlayerInputReader` (input layer, reads `Move`) + `PlayerMovement` (orchestrator, applies velocity) scripts. Manually created a placeholder `Player` GameObject in `SampleScene` (white square sprite, `Rigidbody2D` with 0 gravity + frozen Z rotation, `BoxCollider2D`, both scripts wired up). **WASD movement confirmed working in Play Mode.**
+- Built WASD player movement: `PlayerInputReader` (input layer, reads `Move`) + `PlayerMovement` (orchestrator, applies velocity). Placeholder `Player` GameObject in `SampleScene`. **Confirmed working in Play Mode.**
+- Built the Stone minion's follow behavior: `MinionController` (state enum `Idle/Following/MovingToCommand/Attacking/Returning`, only `Following` implemented so far). Placeholder `Stone` GameObject follows the player. Hit a physics snag (minion physically pushing the player) — fixed by adding `Player`/`Minions` Physics2D layers with collision between them disabled in the Layer Collision Matrix. **Confirmed working in Play Mode.**
 
 ## Next step
-- Continue the Phase 1 vertical slice (`GameDesignDocument.md` Section 9, item 1): build the Stone minion (simplest kit — basic follow/idle behavior, no combat yet), then left-click send + right-click recall commands, then a simple enemy and one small hand-built area.
+- Continue the Phase 1 vertical slice (`GameDesignDocument.md` Section 9, item 1): build the command system — left-click to send/attack (default targets all active minions) and right-click to recall (minions physically run back, no instant snap). Likely a new `MinionCommandManager` script reading `Click`/`RightClick`/`Point`, plus new `MinionState` handling (`MovingToCommand`, `Returning`) in `MinionController`. Then a simple enemy type and one small hand-built area.
