@@ -41,6 +41,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Ground
+    uniqueID: 3157668703
+    locked: 0
+  - name: Walls
+    uniqueID: 552207587
+    locked: 0
+  - name: Characters
+    uniqueID: 431559749
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

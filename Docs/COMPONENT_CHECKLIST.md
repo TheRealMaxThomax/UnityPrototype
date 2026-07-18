@@ -12,3 +12,11 @@ Scripts Max must manually add to a GameObject/prefab in the Unity Editor. Check 
 | `Health` | Any damageable GameObject (enemies now; player/minions later) | Nothing to damage — attacks have no effect. Scripts that need it (e.g. `Enemy`) will `[RequireComponent]` it. | No custom warning; relies on `[RequireComponent]` errors on whichever script depends on it. |
 | `Enemy` | `BasicEnemy` prefab (and any future enemy prefab) | Enemy never disappears when its `Health` hits 0. | No custom warning; relies on `[RequireComponent]` error if `Health` is missing. |
 | `CameraFollow` | `Main Camera` | No `Target` assigned: camera never moves. No `Bounds Min`/`Bounds Max` set (both left at default `(0,0)`): camera follows the Player with no clamping — fine for testing, but wide screens can then see past room edges. | Yes — logs a warning naming the GameObject if `Target` is unassigned, and a separate one-time warning if bounds are left at their default. |
+
+## Non-script editor setup reminders
+
+Not components to add, but Editor-side setup steps that are easy to forget on a new prefab.
+
+| Setup | Apply to | If missing... | Startup warning? |
+|---|---|---|---|
+| Sorting Layer = `Characters` (on the `Sprite Renderer`) | Every character/creature prefab (`Player`, each minion type, `BasicEnemy`, and any future enemy/boss) | Renderer defaults to Sorting Layer `Default`, Order `0` — same as the `Ground`/`Walls` tilemaps. Tied sorting layer + order between a sprite and a tilemap is unstable (no defined winner), so the character can randomly render behind the floor. Sorting Layers (bottom→top): `Ground`, `Walls`, `Characters`. | No — silent visual bug, only caught by eye (character disappears behind the tilemap). |
