@@ -4,11 +4,19 @@ using UnityEngine;
 // where to go, or what to attack. Left-click always targets all active minions for now
 // (Tab-narrowing to a single type comes later, once there's more than one minion type to
 // choose between).
+//
+// Two command modes (Overlord-inspired): Target Lock OFF (default/"Sweep") always issues a
+// move-to-position order and lets each minion's own MinionController.TryAutoAggro decide what
+// to engage along the way — good for clearing a general area without precise per-enemy clicks.
+// Target Lock ON forces every minion onto the exact enemy under the cursor, overriding whatever
+// they were doing — for picking one priority target out of a crowd.
 [RequireComponent(typeof(MinionCommandInputReader))]
 public class MinionCommandManager : MonoBehaviour
 {
     [SerializeField] private Camera targetCamera;
     [SerializeField] private LayerMask enemyLayerMask;
+
+    public bool IsTargetLockActive { get; private set; }
 
     private MinionCommandInputReader inputReader;
 
@@ -29,8 +37,9 @@ public class MinionCommandManager : MonoBehaviour
 
         if (enemyLayerMask.value == 0)
         {
-            Debug.LogWarning($"MinionCommandManager on '{name}' has no Enemy Layer Mask assigned — clicking " +
-                "enemies will always be treated as a send-to-position command instead of an attack.", this);
+            Debug.LogWarning($"MinionCommandManager on '{name}' has no Enemy Layer Mask assigned — Target " +
+                "Lock's precise attack-this-exact-enemy behavior won't work (falls back to send-to-position) " +
+                "until it's set. Sweep (default) mode is unaffected — it doesn't check this mask at all.", this);
         }
     }
 
@@ -38,12 +47,14 @@ public class MinionCommandManager : MonoBehaviour
     {
         inputReader.SendCommandRequested += HandleSendCommand;
         inputReader.RecallRequested += HandleRecall;
+        inputReader.TargetLockToggleRequested += HandleTargetLockToggle;
     }
 
     private void OnDisable()
     {
         inputReader.SendCommandRequested -= HandleSendCommand;
         inputReader.RecallRequested -= HandleRecall;
+        inputReader.TargetLockToggleRequested -= HandleTargetLockToggle;
     }
 
     private void HandleSendCommand(Vector2 screenPosition)
@@ -51,12 +62,17 @@ public class MinionCommandManager : MonoBehaviour
         if (targetCamera == null) return;
 
         Vector2 worldPosition = targetCamera.ScreenToWorldPoint(screenPosition);
+        Health targetHealth = null;
 
-        // An enemy's click-detection Trigger collider at this point means "attack it"
-        // instead of "move here" — checked fresh every frame so dragging on/off an enemy
-        // while still holding the click re-routes accordingly.
-        Collider2D hit = Physics2D.OverlapPoint(worldPosition, enemyLayerMask);
-        Health targetHealth = hit != null ? hit.GetComponent<Health>() : null;
+        if (IsTargetLockActive)
+        {
+            // Target Lock only: an enemy's click-detection Trigger collider at this point means
+            // "force everyone onto this exact enemy" — checked fresh every frame so dragging
+            // on/off an enemy while still holding the click re-routes accordingly. In Sweep
+            // (default) mode this check is skipped entirely — every click is just a move order.
+            Collider2D hit = Physics2D.OverlapPoint(worldPosition, enemyLayerMask);
+            targetHealth = hit != null ? hit.GetComponent<Health>() : null;
+        }
 
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
         {
@@ -66,7 +82,10 @@ public class MinionCommandManager : MonoBehaviour
             }
             else
             {
-                minion.SendToPosition(worldPosition);
+                // allowAutoAggro mirrors the mode: Sweep (Target Lock off) lets minions engage
+                // anything they encounter and never interrupts one already fighting; Target
+                // Lock (on) never auto-engages and always obeys this latest click.
+                minion.SendToPosition(worldPosition, allowAutoAggro: !IsTargetLockActive);
             }
         }
     }
@@ -77,5 +96,10 @@ public class MinionCommandManager : MonoBehaviour
         {
             minion.Recall();
         }
+    }
+
+    private void HandleTargetLockToggle()
+    {
+        IsTargetLockActive = !IsTargetLockActive;
     }
 }

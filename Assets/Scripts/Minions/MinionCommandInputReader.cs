@@ -9,15 +9,18 @@ public class MinionCommandInputReader : MonoBehaviour
     [SerializeField] private InputActionReference clickActionReference;
     [SerializeField] private InputActionReference rightClickActionReference;
     [SerializeField] private InputActionReference pointActionReference;
+    [SerializeField] private InputActionReference targetLockToggleActionReference;
 
     // Raised every frame Click is held, with the current cursor position — lets minions
     // continuously track the cursor while held, committing to wherever it's released.
     public event Action<Vector2> SendCommandRequested;
     public event Action RecallRequested;
+    public event Action TargetLockToggleRequested;
 
     private InputAction clickAction;
     private InputAction rightClickAction;
     private InputAction pointAction;
+    private InputAction targetLockToggleAction;
 
     private void Awake()
     {
@@ -31,6 +34,16 @@ public class MinionCommandInputReader : MonoBehaviour
         clickAction = clickActionReference.action;
         rightClickAction = rightClickActionReference.action;
         pointAction = pointActionReference.action;
+
+        if (targetLockToggleActionReference == null)
+        {
+            Debug.LogWarning($"MinionCommandInputReader on '{name}' has no Target Lock Toggle action assigned " +
+                "— the toggle key will do nothing until it's wired in the Inspector.", this);
+        }
+        else
+        {
+            targetLockToggleAction = targetLockToggleActionReference.action;
+        }
     }
 
     private void OnEnable()
@@ -38,17 +51,21 @@ public class MinionCommandInputReader : MonoBehaviour
         clickAction?.Enable();
         rightClickAction?.Enable();
         pointAction?.Enable();
+        targetLockToggleAction?.Enable();
 
         if (rightClickAction != null) rightClickAction.performed += OnRightClickPerformed;
+        if (targetLockToggleAction != null) targetLockToggleAction.performed += OnTargetLockTogglePerformed;
     }
 
     private void OnDisable()
     {
         if (rightClickAction != null) rightClickAction.performed -= OnRightClickPerformed;
+        if (targetLockToggleAction != null) targetLockToggleAction.performed -= OnTargetLockTogglePerformed;
 
         clickAction?.Disable();
         rightClickAction?.Disable();
         pointAction?.Disable();
+        targetLockToggleAction?.Disable();
     }
 
     private void Update()
@@ -62,5 +79,10 @@ public class MinionCommandInputReader : MonoBehaviour
     private void OnRightClickPerformed(InputAction.CallbackContext context)
     {
         RecallRequested?.Invoke();
+    }
+
+    private void OnTargetLockTogglePerformed(InputAction.CallbackContext context)
+    {
+        TargetLockToggleRequested?.Invoke();
     }
 }

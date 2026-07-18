@@ -22,6 +22,9 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float attackDamage = 2f;
     [SerializeField] private float attackRange = 0.6f;
     [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private float aggroRange = 2f;
+    [SerializeField] private LayerMask enemyLayerMask;
+    [SerializeField] private float idleReturnTimeout = 10f;
 
     public MinionState CurrentState { get; private set; } = MinionState.Following;
 
@@ -29,17 +32,32 @@ public class MinionController : MonoBehaviour
     private Vector2 commandTarget;
     private Health attackTarget;
     private float attackTimer;
+    private float idleTimer;
+    private bool autoAggroEnabled;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        if (enemyLayerMask.value == 0)
+        {
+            Debug.LogWarning($"MinionController on '{name}' has no Enemy Layer Mask assigned — Sweep " +
+                "auto-aggro (engaging enemies encountered while moving to a command) won't do anything.", this);
+        }
     }
 
-    // Called by MinionCommandManager on a left-click send command.
-    public void SendToPosition(Vector2 worldPosition)
+    // Called by MinionCommandManager on a left-click send command. allowAutoAggro reflects
+    // which command mode issued this (true = Sweep, false = Target Lock) — see TryAutoAggro.
+    // Sweep-sourced commands never interrupt a minion that's already Attacking (only death or
+    // Recall pulls it off a target it's committed to); Target Lock always obeys the latest
+    // click, cancelling an in-progress attack to redirect if needed.
+    public void SendToPosition(Vector2 worldPosition, bool allowAutoAggro)
     {
+        if (allowAutoAggro && CurrentState == MinionState.Attacking) return;
+
         commandTarget = worldPosition;
         CurrentState = MinionState.MovingToCommand;
+        autoAggroEnabled = allowAutoAggro;
     }
 
     // Called by MinionCommandManager on a right-click recall.
@@ -76,9 +94,11 @@ public class MinionController : MonoBehaviour
                 break;
 
             case MinionState.MovingToCommand:
+                if (TryAutoAggro()) break;
                 if (MoveToward(commandTarget, commandStopDistance))
                 {
                     CurrentState = MinionState.Idle;
+                    idleTimer = 0f;
                 }
                 break;
 
@@ -86,11 +106,61 @@ public class MinionController : MonoBehaviour
                 UpdateAttacking();
                 break;
 
-            // Idle: holds position.
+            // Idle: holds position at a commanded spot — still watches for a nearby enemy to
+            // Sweep-engage (e.g. arrived next to one), just isn't actively moving anymore. If
+            // nothing happens for idleReturnTimeout seconds, gives up and resumes Following
+            // rather than holding a stale command position forever.
+            case MinionState.Idle:
+                if (TryAutoAggro()) break;
+                rb.linearVelocity = Vector2.zero;
+                idleTimer += Time.fixedDeltaTime;
+                if (idleTimer >= idleReturnTimeout)
+                {
+                    CurrentState = MinionState.Following;
+                }
+                break;
+
             default:
                 rb.linearVelocity = Vector2.zero;
                 break;
         }
+    }
+
+    // Sweep behavior: while actively carrying out a Sweep-sourced move command (travelling to
+    // it, or holding position once arrived), automatically engage the nearest enemy that comes
+    // within aggroRange — lets one command sweep into multiple nearby enemies instead of
+    // requiring a precise click per target. Gated by autoAggroEnabled so a Target Lock-sourced
+    // command (e.g. "run to this spot and stay") never auto-engages anything along the way.
+    // Deliberately never called from Following (passive, no command given), Attacking (already
+    // committed to a target), or Returning (recall should never get distracted) — see the
+    // FixedUpdate switch above.
+    private bool TryAutoAggro()
+    {
+        if (!autoAggroEnabled) return false;
+        if (enemyLayerMask.value == 0) return false;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(rb.position, aggroRange, enemyLayerMask);
+        if (hits.Length == 0) return false;
+
+        Health nearest = null;
+        float nearestDistance = float.MaxValue;
+        foreach (Collider2D hit in hits)
+        {
+            Health health = hit.GetComponent<Health>();
+            if (health == null || health.IsDead) continue;
+
+            float distance = Vector2.Distance(rb.position, hit.transform.position);
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearest = health;
+            }
+        }
+
+        if (nearest == null) return false;
+
+        Attack(nearest);
+        return true;
     }
 
     private void UpdateAttacking()
