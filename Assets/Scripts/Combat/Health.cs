@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 
 // Shared gameplay-truth component for any actor (player, minion, enemy, boss): plain
-// numeric current/max HP plus a damage method. Presentation (hearts, bars, damage
-// flashes) reads this — display conventions never live here (Section 5.1).
+// numeric current/max HP plus damage/heal methods. Presentation (hearts, bars, damage
+// flashes) reads HealthChanged / Damaged / Died — display conventions never live here (Section 5.1).
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 10f;
@@ -13,6 +13,8 @@ public class Health : MonoBehaviour
     public bool IsDead => CurrentHealth <= 0f;
 
     public event Action<float, float> HealthChanged; // (current, max)
+    // amount applied, optional world-space hit source (attacker position) for feel facing
+    public event Action<float, Vector2?> Damaged;
     public event Action Died;
 
     private void Awake()
@@ -22,10 +24,27 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        TakeDamage(amount, null);
+    }
+
+    public void TakeDamage(float amount, Vector2 hitSourceWorldPosition)
+    {
+        TakeDamage(amount, (Vector2?)hitSourceWorldPosition);
+    }
+
+    private void TakeDamage(float amount, Vector2? hitSourceWorldPosition)
+    {
         if (IsDead || amount <= 0f) return;
 
+        float before = CurrentHealth;
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        float applied = before - CurrentHealth;
+
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
+        if (applied > 0f)
+        {
+            Damaged?.Invoke(applied, hitSourceWorldPosition);
+        }
 
         if (CurrentHealth <= 0f)
         {

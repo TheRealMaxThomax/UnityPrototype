@@ -181,7 +181,7 @@ public class MinionController : MonoBehaviour
         attackTimer += Time.fixedDeltaTime;
         if (attackTimer >= attackCooldown)
         {
-            attackTarget.TakeDamage(attackDamage);
+            attackTarget.TakeDamage(attackDamage, rb.position);
             attackTimer = 0f;
         }
     }

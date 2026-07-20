@@ -37,7 +37,10 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 ## Combat (shared)
 | Name | Job |
 |---|---|
-| `Health` | Shared gameplay-truth script (`Assets/Scripts/Combat/`). Plain numeric `CurrentHealth`/`MaxHealth`, `TakeDamage(amount)`, `Heal(amount)`, `Died`/`HealthChanged` events. Used by player, minions, enemies, and bosses alike — see `GameDesignDocument.md` Section 5.1. No display/UI logic lives here. |
+| `Health` | Shared gameplay-truth script (`Assets/Scripts/Combat/`). Plain numeric `CurrentHealth`/`MaxHealth`, `TakeDamage(amount)` / `TakeDamage(amount, hitSourceWorldPosition)`, `Heal(amount)`, `Died` / `HealthChanged` / `Damaged` events. `Damaged` is `(amount, optional hit source)` — fires only when damage lands (feel scripts subscribe here — not `HealthChanged`, which also fires on heal). Used by player, minions, enemies, and bosses alike — see `GameDesignDocument.md` Section 5.1. No display/UI logic lives here. |
+| `DamageFlash` | Feel-only script (`Assets/Scripts/Combat/`). On any damageable with a `SpriteRenderer`. Listens to `Health.Damaged`, briefly tints the sprite (`flashColor`, default white) then restores. Overlapping hits restart the timer. |
+| `HitSparkOnDamage` | Feel-only script (`Assets/Scripts/Combat/`). On any damageable. Listens to `Health.Damaged`, instantiates shared hit-spark prefab at the victim’s **sprite-slice center**, plays `basic_hit_spark_right` or `basic_hit_spark_left` from hit-source X (enemy further right of attacker → right), then destroys after `destroyAfterSeconds`. |
+| `HitSpark` / `BasicHitSpark` | Shared FX prefab (e.g. `Assets/Prefabs/Combat/`). Short one-shot slash overlay with Animator (left + right states). Sorting Layer `Characters`, Order above the victim. |
 
 ## Enemies / Bosses
 | Name | Job |

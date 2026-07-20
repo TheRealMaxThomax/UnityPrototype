@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 389438840717970469}
   - component: {fileID: -5716280463051665537}
   - component: {fileID: 3897435558181019634}
+  - component: {fileID: 8171048442917071300}
+  - component: {fileID: -245604996909510735}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -169,7 +171,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.3}
+  m_Offset: {x: 0, y: 0.5}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -268,3 +270,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimator
   moveSpeedThreshold: 0.05
+--- !u!114 &8171048442917071300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ed6b0ad19034642b30292702464775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  targetRenderer: {fileID: 0}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.08
+--- !u!114 &-245604996909510735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 237749e9b947557489bd89c585cd30ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitSparkOnDamage
+  hitSparkPrefab: {fileID: 2587663488326188395, guid: cb9a287681da11244ad62ef09e9593f1, type: 3}
+  targetRenderer: {fileID: 0}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  destroyAfterSeconds: 0.2
+  rightStateName: basic_hit_spark_right
+  leftStateName: basic_hit_spark_left
