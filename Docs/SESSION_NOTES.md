@@ -3,20 +3,13 @@
 Day-to-day continuity — where we left off, immediate next step. Not for design decisions (those live in `GameDesignDocument.md` Section 11).
 
 ## Last session
-Phase 1.5 — **complete** (Player + Stone + Rat art/anim). Y-sorting on. Ready for Phase 2.
+Phase 1.5 — **complete**. Combat presentation + collision feel locked for Phase 2 (GDD §5.2 / §12).
 
-**Y-sorting**
-- Custom Axis `(0,1,0)` on `Renderer2D` + Sprite Sort Point `Pivot` on characters.
-
-**Rat (done)**
-- Art / Idle+Walk Animator / `EnemyAnimator` / prefab `Assets/Prefabs/Enemies/Rat/Rat`.
-- Feet circle + click-target box (Trigger, sized per enemy).
-- Rigidbody2D: Gravity Scale `0`, freeze Rotation Z. Still Dynamic (needed for Phase 2 movement).
-
-**Locked for Phase 2 (see GDD Section 12)**
-- Walk-into actors = **solid block / slide** only — no physics bowling.
-- Knockback only from **authored combat hits** (default basic attacks = no knockback; e.g. Stone special knocks).
-- Implementation approach TBD when combat depth starts; feel is locked.
+**Locked for Phase 2**
+- Walk-into = solid block/slide; knockback only from authored hits.
+- No per-direction attack anims — Idle/Walk + flash + small hit-spark on single-target hits; wide VS-style slash arcs = multi-hit attack shapes for sword enemies later; specials = overlay FX.
+- Enemy mini HP bar on damage, fades ~2–3s; hold-to-reveal-all bars = follow-up.
+- Optional basic-hit attacker juice: pick **one** of tiny lunge / tilt / scale punch if flash+spark feels lifeless (don’t stack).
 
 **Deferred**
 - Pixel Perfect shimmer (Section 11).
@@ -25,4 +18,4 @@ Phase 1.5 — **complete** (Player + Stone + Rat art/anim). Y-sorting on. Ready 
 **Not committed to git yet.**
 
 ## Next step
-1. Phase 2 — Combat depth pass: enemy AI + telegraphs, player dodge, minion death, mini-boss, **and** the collision/knockback feel above.
+1. Phase 2 — Combat depth: enemy AI + telegraphs, player dodge, minion death, mini-boss, collision feel, and §5.2 presentation (flash + hit FX first).
