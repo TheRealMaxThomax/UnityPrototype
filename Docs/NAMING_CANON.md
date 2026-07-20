@@ -41,13 +41,15 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | `DamageFlash` | Feel-only script (`Assets/Scripts/Combat/`). On any damageable with a `SpriteRenderer`. Listens to `Health.Damaged`, briefly tints the sprite (`flashColor`, default white) then restores. Overlapping hits restart the timer. |
 | `HitSparkOnDamage` | Feel-only script (`Assets/Scripts/Combat/`). On any damageable. Listens to `Health.Damaged`, instantiates shared hit-spark prefab at the victim’s **sprite-slice center**, plays `basic_hit_spark_right` or `basic_hit_spark_left` from hit-source X (enemy further right of attacker → right), then destroys after `destroyAfterSeconds`. |
 | `HitSpark` / `BasicHitSpark` | Shared FX prefab (e.g. `Assets/Prefabs/Combat/`). Short one-shot slash overlay with Animator (left + right states). Sorting Layer `Characters`, Order above the victim. |
+| `FadeHealthBar` | Feel-only script (`Assets/Scripts/Combat/`). Lives on the shared **`MiniHealthBar`** prefab (child under an actor). Finds `Health` on the parent; shows a small world-space bar above the body sprite after damage (green left / red right); hides after ~3s without healing. Toggles child renderers off while hidden (root stays active so it keeps listening). Use on enemies and minions. |
+| `MiniHealthBar` | Shared prefab (`Assets/Prefabs/Combat/`). Drop as a child under any actor that has `Health`. Contains `FadeHealthBar` + red Background + green Fill. |
 
 ## Enemies / Bosses
 | Name | Job |
 |---|---|
 | `Enemy` | Orchestrator script (`Assets/Scripts/Enemies/`). `[RequireComponent(typeof(Health))]`, destroys its GameObject when `Health.Died` fires. No movement, no attacking back yet (Phase 2). |
 | `EnemyAnimator` | Feel-only script (`Assets/Scripts/Enemies/`). Same Animator contract as `MinionAnimator` / `PlayerAnimator`: **`IsMoving`**, **`MoveX`**, **`MoveY`**. On each enemy alongside `Animator` + `Enemy`. Walk plays once something moves the `Rigidbody2D` (Phase 2 AI). |
-| `Rat` | Prefab (`Assets/Prefabs/Enemies/Rat/`). First regular enemy. Feet `CircleCollider2D` (physical), tile-footprint `BoxCollider2D` (**Trigger**, click/Target Lock detection — size per enemy), `Health`, `Enemy`, `EnemyAnimator`, on the `Enemies` layer. Replaces the old `BasicEnemy` placeholder. |
+| `Rat` | Prefab (`Assets/Prefabs/Enemies/Rat/`). First regular enemy. Feet `CircleCollider2D` (physical), tile-footprint `BoxCollider2D` (**Trigger**, click/Target Lock detection — size per enemy), `Health`, `Enemy`, `EnemyAnimator`, `MiniHealthBar` child, on the `Enemies` layer. Replaces the old `BasicEnemy` placeholder. |
 
 ## Data (ScriptableObjects)
 | Name | Job |
