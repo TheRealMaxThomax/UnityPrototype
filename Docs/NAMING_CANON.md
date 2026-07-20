@@ -7,7 +7,7 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 |---|---|
 | `Player` (Physics2D layer) | Assigned to the `Player` GameObject. Collision with the `Minions` layer is disabled in Physics 2D → Layer Collision Matrix, so minions can't physically shove the player around. |
 | `Minions` (Physics2D layer) | Assigned to minion GameObjects (e.g. `Stone`). Collision with the `Player` layer is disabled — same reason as above. Still collides normally with environment/enemy layers. |
-| `Enemies` (Physics2D layer) | Assigned to enemy GameObjects/prefabs (e.g. `BasicEnemy`). No Layer Collision Matrix changes — collides normally with everything. Used by `MinionCommandManager`'s Enemy Layer Mask slot to detect "clicked an enemy" via `Physics2D.OverlapPoint` against the enemy's Trigger collider. |
+| `Enemies` (Physics2D layer) | Assigned to enemy GameObjects/prefabs (e.g. `Rat`). No Layer Collision Matrix changes — collides normally with everything. Used by `MinionCommandManager`'s Enemy Layer Mask slot to detect "clicked an enemy" via `Physics2D.OverlapPoint` against the enemy's Trigger collider. |
 | `CameraFollow` | Presentation-only script (`Assets/Scripts/Core/`). On `Main Camera`. Follows `target` (the Player) and clamps to a per-room `boundsMin`/`boundsMax` rectangle so wide screens (Crop Frame = `None` on Pixel Perfect Camera) never reveal space outside the painted room. Leaving bounds at default (0,0) disables clamping (follow-only) and logs a one-time warning. |
 
 ## Player
@@ -31,8 +31,8 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | `MinionCommandInputReader` | Input layer script (`Assets/Scripts/Minions/`). Reads `Click`/`RightClick`/`Point`/`ToggleTargetLock`. Raises `SendCommandRequested` (with screen position) every frame `Click` is held — lets minions track the cursor live, committing wherever it's released — `RecallRequested` once per `RightClick` press, and `TargetLockToggleRequested` once per `ToggleTargetLock` press. |
 | `MinionCommandManager` | Orchestrator script (`Assets/Scripts/Minions/`). Listens to `MinionCommandInputReader` events, converts screen → world position via `targetCamera`, and routes commands to every `MinionController` in the scene. Two modes via public `IsTargetLockActive` (flipped by `TargetLockToggleRequested`, Overlord-inspired): **Sweep (default, off)** — every click is `SendToPosition`; each minion's own `TryAutoAggro` decides what to engage along the way. **Target Lock (on)** — checks the click point against the `Enemies` layer (Enemy Layer Mask slot) and forces every minion to `Attack` that exact enemy, overriding whatever they were doing. `Recall` on `RightClick`. Left-click currently targets *all* minions (Tab type-narrowing not built yet). |
 | `MinionAnimator` | Feel-only script (`Assets/Scripts/Minions/`). Reads `Rigidbody2D.linearVelocity`, sets Animator **`IsMoving`**, **`MoveX`**, **`MoveY`**. Remembers last cardinal facing when stopped so Idle uses the first frame of that walk direction. No `flipX`. |
-| `IsMoving` | Animator parameter (Bool). `true` = Walk blend tree, `false` = Idle blend tree. Set by `MinionAnimator` only. |
-| `MoveX` / `MoveY` | Animator parameters (Float). Cardinal facing for 2D Simple Directional blend trees: right `(1,0)`, left `(-1,0)`, up `(0,1)`, down `(0,-1)`. Set by `MinionAnimator` only. |
+| `IsMoving` | Animator parameter (Bool). `true` = Walk blend tree, `false` = Idle blend tree. Set by that character's feel animator (`MinionAnimator` / `PlayerAnimator` / `EnemyAnimator`). |
+| `MoveX` / `MoveY` | Animator parameters (Float). Cardinal facing for 2D Simple Directional blend trees: right `(1,0)`, left `(-1,0)`, up `(0,1)`, down `(0,-1)`. Set by that character's feel animator. |
 
 ## Combat (shared)
 | Name | Job |
@@ -42,8 +42,9 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 ## Enemies / Bosses
 | Name | Job |
 |---|---|
-| `Enemy` | Orchestrator script (`Assets/Scripts/Enemies/`). Single file (passive exception — no input layer, no feel plumbing yet). `[RequireComponent(typeof(Health))]`, destroys its GameObject when `Health.Died` fires. No movement, no attacking back (Phase 2). |
-| `BasicEnemy` | Prefab (`Assets/Prefabs/Enemies/`, or wherever placed). Placeholder Square sprite, feet `CircleCollider2D` (physical), tile-footprint `BoxCollider2D` (Trigger, click/attack detection), `Health`, `Enemy`, on the `Enemies` layer. |
+| `Enemy` | Orchestrator script (`Assets/Scripts/Enemies/`). `[RequireComponent(typeof(Health))]`, destroys its GameObject when `Health.Died` fires. No movement, no attacking back yet (Phase 2). |
+| `EnemyAnimator` | Feel-only script (`Assets/Scripts/Enemies/`). Same Animator contract as `MinionAnimator` / `PlayerAnimator`: **`IsMoving`**, **`MoveX`**, **`MoveY`**. On each enemy alongside `Animator` + `Enemy`. Walk plays once something moves the `Rigidbody2D` (Phase 2 AI). |
+| `Rat` | Prefab (`Assets/Prefabs/Enemies/Rat/`). First regular enemy. Feet `CircleCollider2D` (physical), tile-footprint `BoxCollider2D` (**Trigger**, click/Target Lock detection — size per enemy), `Health`, `Enemy`, `EnemyAnimator`, on the `Enemies` layer. Replaces the old `BasicEnemy` placeholder. |
 
 ## Data (ScriptableObjects)
 | Name | Job |
