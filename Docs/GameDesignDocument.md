@@ -12,7 +12,7 @@ Solo developer project. **Scope discipline is a first-class design constraint**,
 
 1. **Command, don't control.** The player doesn't directly control minions in combat — they point, click, and react. Skill expression comes from positioning and timing, not micromanagement of individual units.
 2. **You are fragile, they are expendable.** The player character is weak early and never a damage-soaking tank; minions die permanently. Tension comes from protecting a resource (minions) you can't easily replace mid-run, not from player HP alone.
-3. **Every lock has a key you already understand.** Progression gates (walls, vines, lakes) are always solved by minion types/quantities the player already has, teaching mastery of existing tools instead of constantly introducing new ones.
+3. **Every lock has a key you already understand.** Progression gates (walls, vines, water crossings, etc.) are always solved by minion types/quantities the player already has, teaching mastery of existing tools instead of constantly introducing new ones.
 4. **Small map, big memory.** Metroidvania structure with 5 areas — the map should reward remembering "I saw a lightning-locked door back there" rather than needing a quest marker.
 
 ## 3. Player Character
@@ -30,7 +30,7 @@ Solo developer project. **Scope discipline is a first-class design constraint**,
 
 ### 3.2 Power Forms (progression gates the player's own combat kit)
 
-Exact creature/theme for the player character is still undecided (ghost vs. a small creature that visibly grows/strengthens with each upgrade phase vs. other) — low priority, see Section 11. The 3-stage capability-gated structure below holds regardless of which is chosen; "Ghost/Humanoid/Knight" are placeholder labels for the stages, not a locked-in theme.
+Exact creature/theme for the player character is still undecided in detail — see Section 11. **Lean (2026-07-21):** small figure that gains visible armour across the 3 stages (helmet → pants+shield → full torso set); muted brown/grey/green body, dark blue-grey helmet. The 3-stage capability-gated structure below holds regardless; "Ghost/Humanoid/Knight" remain placeholder labels for the stages, not a locked-in creature name.
 
 | Form | Unlock point | Capabilities |
 |---|---|---|
@@ -57,9 +57,11 @@ Exact creature/theme for the player character is still undecided (ghost vs. a sm
 |---|---|---|---|
 | Stone | Tank/breaker | Knockback on hit | Break stone walls (~5 needed) |
 | Fire | DoT/burn | Applies burning effect | Burn vine blockages (~10 needed) |
-| Water | Utility/control | Slows enemies | Cross lakes (~15 needed) |
+| Ice | Utility/control | Slows enemies | Freeze water so the player can walk across (~15 needed) |
 | Lightning | Chain damage | Ricochets to nearby enemies (chain count scales with upgrade level) | TBD |
 | Nature | Sustain | Lifesteal on hit | TBD |
+
+**Unlock / area order:** Stone is locked as Area 1 / first minion. Order of Fire / Ice / Lightning / Nature areas may still change. Each area’s colour family matches its minion theme (see `Docs/COLOUR_PALETTE.md`) — not necessarily literal lava/blizzard; hue mood is enough (e.g. Fire area = rust/red foliage).
 
 All minions share the same basic attack; the special move is what differentiates them. Basic attack should be tuned to feel useful on its own — specials are a bonus, not the whole kit.
 
@@ -163,7 +165,7 @@ Applies to:
 
 - **Minion abilities.** Build a small library of generic effect components (`ChainDamage`, `DamageOverTime`, `Slow`, `Knockback`, `Lifesteal`, etc.), each with tunable parameters. A minion type + level is a data asset referencing which effect(s) it uses and what numbers apply at each of its 5 levels. Adding/rebalancing a level is editing data, not writing new logic.
 - **Bosses & regular enemies share one framework — plumbing only, not movesets.** One boss "brain" (phase-threshold tracking, telegraph-then-execute attack pipeline, stagger/weak-point handling, health/reward wiring) reused across all 10 bosses. What's shared is *how* an attack is sequenced and warned-before-it-lands, not *what* the attack is — each boss's actual attack list, shapes (line/cone/circle/projectile/dash/summon), timing, phase behavior, and at least one bespoke signature move are fully unique per boss, authored in its own data asset (and, for signature moves, genuinely one-off code when a fight calls for it). Bosses should feel as distinct as any hand-built boss — the shared framework saves the repetitive bookkeeping, not the design/attack-variety work.
-- **Area-gate obstacles are one component, five configs.** A single `MinionGate` component (fields: required minion type, required count, break-effect) reused for the stone wall, vine, lake, etc., rather than a bespoke script per obstacle type.
+- **Area-gate obstacles are one component, five configs.** A single `MinionGate` component (fields: required minion type, required count, break-effect) reused for the stone wall, vine, freeze-water crossing, etc., rather than a bespoke script per obstacle type.
 - **Upgrade trees share one data structure.** A generic upgrade-node type (cost, prerequisite, effect) backs both per-minion-type level-ups and global base upgrades — one system, two menus.
 - **Relics/lore items share one `Item` asset type** (icon, name, description, effect) — since their descriptions double as lore delivery (Section 8), adding late-stage lore content is pure data entry.
 - **Animation reuse via Animator Override Controllers.** Keep a consistent state-naming convention (Idle/Walk/Attack/Hurt/Die) across player forms, minions, and enemies so one base Animator Controller can be reused everywhere, only swapping which clips plug into which state per character.
@@ -177,10 +179,10 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] Exact special-move trigger rule per minion (hit-count vs. cooldown vs. hybrid) — may differ per type.
 - [ ] Minion-type unlock tied to main boss or mid-boss of each area?
 - [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?).
-- [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 water were rough examples).
+- [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 ice were rough examples).
 - [ ] Names/theme/setting specifics (castle name, minion names, overlord's name, etc.), and specific Relic identities/lore text — low priority, can wait until content pass.
 - [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher night danger multiplier, same underlying system with different parameters) — big IF, way in the future, not for initial release.
-- [ ] Player character's exact creature/theme (ghost vs. a small creature that visibly grows/strengthens each upgrade stage vs. other) — see Section 3.2. Low priority, doesn't block architecture.
+- [ ] Player character's exact creature/theme — see Section 3.2. **Lean (2026-07-21):** small armoured figure whose Stage 1/2/3 forms add visible armour (helmet → pants+shield → torso completes the set). Body muted brown/grey/green; helmet stays dark blue-grey. Exact hues after master palette exists — doesn't block architecture.
 - [ ] Exact heart count/HP for player and minions — see Section 5.1. Minion display: no persistent bars by default; hold-to-reveal covers inspection. Doesn't block building shared `Health` or fade-on-damage enemy bars.
 - [ ] Minion collider size/shape for swarm crowding: once there's an enemy for minions to actually cluster around, tune collider size (likely shrink to a small `CircleCollider2D` covering just the feet, smaller than the sprite) so several minions can nestle tightly around one small target without looking like they're perfectly overlapping. **Do not disable `Minions`-vs-`Minions` physics collision** — with no flocking/formation logic built, it's currently the only thing stopping minions converging on the same target point from stacking pixel-perfectly on top of each other. NavMeshPlus (when added later) solves pathfinding around obstacles, not this — it's a separate concern.
 - [ ] Minion-vs-enemy-type damage effectiveness (a rock-paper-scissors-style weakness system, e.g. Fire minions deal bonus damage to a "flammable" enemy tag): considered and **rejected for now on scope grounds** — flagged here as a possible future feature to revisit post-launch/polish, not a commitment. Plain per-minion-type and per-enemy-type damage numbers (Section 4.3, Section 10) are enough for now.
@@ -220,6 +222,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - **Art pipeline (locked 2026-07-18):**
   - **Characters (Player, minions, enemies, bosses):** hand-drawn by Max in Aseprite. Learning pass first; remake later when skill improves. Do not buy character sprite packs for this.
   - **Environment (tiles, props, map building):** free packs for prototyping now (Kenney Tiny Dungeon); plan to buy proper environmental packs later to save map-building time — characters stay custom either way.
+  - **Colour mood (locked 2026-07-21): dual-register** — muted world/character bodies; loud strip only for Essence, hit FX, telegraphs, Relic shine, element special peaks. One master palette; areas use subsets (not separate palettes). Rules + ramp checklist: `Docs/COLOUR_PALETTE.md`. Strip: `Assets/Art/Colour Palette/Master_colour_palette.aseprite` (+ `.png`).
   - Import every custom character texture with Sprite Mode `Multiple` (if a spritesheet), Pixels Per Unit `16`, Filter Mode `Point`, Compression `None`; Sprite Editor pivot = `Bottom` (feet). After swapping onto a prefab, reset that character's feet `CircleCollider2D` Offset to `(0, 0)` (see collider convention above).
   - **Character animation (Phase 1.5+):** `MinionAnimator` / `PlayerAnimator` / `EnemyAnimator` drive **`IsMoving`**, **`MoveX`**, **`MoveY`** for Idle/Walk 2D blend trees. Idle = first frame of that walk direction. No runtime `SpriteRenderer.flipX` — draw up/down/left in Aseprite (mirror left → right in Aseprite); Animator picks direction. Walk-clip tip: last keyframe needs a full hold or it only shows ~1/60s.
   - **Pixel Perfect shimmer (deferred):** see Section 11 — small sprites shimmer under a moving camera; approach undecided; fix in a later feel/polish pass.
@@ -248,3 +251,5 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-20`: Locked actor collision feel for Phase 2 (Section 12) — walk-into = solid block/slide only (no bowling); knockback only from authored combat hits (default basics = no knockback; e.g. Stone special knocks).
 - `2026-07-20`: Locked combat presentation (Section 5.2) — no per-direction attack sheets; Idle/Walk + white flash + shared hit/special overlay FX; fade-on-damage enemy mini bars (+ later hold-to-reveal all); scale punch / squash-stretch via code scale tweens when used.
 - `2026-07-20`: Locked hit-spark spawn at victim sprite-slice center (not feet), and enemy Target Lock box = sprite slice size/offset (Bottom pivot). Documented in §5.2 / `COMPONENT_CHECKLIST.md`.
+- `2026-07-21`: Locked colour mood as dual-register (muted world + loud gameplay accents). Added `Docs/COLOUR_PALETTE.md` (ramp list, area-subsetting, draw checklist). Master strip to be built in Aseprite next (`Assets/Art/Palettes/`).
+- `2026-07-21`: Replaced Water minion with **Ice** (slow + freeze water to walk across). Locked Stone as Area 1; later area/minion order still flexible. Area colour families match minion themes (Fire = rust/red foliage OK, not only lava). Player form lean: armour pieces unlock per stage. Colour/UI rules in `COLOUR_PALETTE.md`.

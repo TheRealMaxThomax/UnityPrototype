@@ -1,0 +1,37 @@
+# Colour Palette
+
+**Mood:** dual-register — muted world, loud FX only.  
+**Strip:** `Assets/Art/Colour Palette/Master_colour_palette.aseprite` (+ `.png`)
+
+## Rules
+
+| | Use for |
+|---|---|
+| **Muted** | Bodies, walls, cloth, armour, HP bars, most of the world |
+| **Loud** | Hit sparks, telegraphs, Essence/Relic glow, element *special* peaks |
+
+- Pick colours only from the master strip.
+- Shade with **darker swatches on the same row** (grey row = steel/armour/Rat, not universal shadow).
+- Eyes/trim can be slightly punchy muted — still below loud.
+- New colour needed → add it to the strip first.
+- ~3–5 colours per small sprite.
+
+## Families (areas match minion hue)
+
+Stone (Area 1) · Fire · Ice · Lightning · Nature  
+Player: sage cloth mid `#647356`; helmet/armour from cool grey.
+
+## Handy swatches
+
+| Role | Hex |
+|---|---|
+| HP healthy | `#408060` |
+| HP missing | `#8c322a` |
+| Hit spark | White |
+| Fire peak | `#cc2d1f` |
+| Lightning / temp telegraph | `#e6c317` |
+| Nature peak | `#24b36b` |
+| Ice peak | `#7fa9d4` |
+| Ice mid | `#466380` |
+
+Essence loud colour TBD (muted + soft white glow OK).
