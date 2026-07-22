@@ -18,13 +18,10 @@ Phase 2 step 2 — **fade HP bars playable** (Rat + Stone via shared `MiniHealth
 
 **Not committed to git yet.**
 
-## Today (side track) — done
-**Dual-register master colour palette built** — `Assets/Art/Colour Palette/Master_colour_palette.aseprite` (+ `.png`). Rules/hex notes in `Docs/COLOUR_PALETTE.md`.
-
-**Still open on this track (optional next art)**
-- Light-recolor Player / Stone / Rat to the new palette.
-- Wire mini HP bar colours to `#408060` / `#8c322a` when convenient.
-- Essence loud colour TBD.
+## Palette side track — done
+- Dual-register master strip: `Assets/Art/Colour Palette/Master_colour_palette.aseprite` (+ `.png`). Rules: `Docs/COLOUR_PALETTE.md`.
+- Player / Stone / Rat recoloured to master palette (muted bodies; player eyes can use loud red; skin fill uses brighter part of cloth row when mid reads too dark).
+- Kenney tiles still bright/saturated vs muted characters — fine until env pack remap later.
 
 ## Next step (code)
 1. Phase 2 step 3 — enemy telegraph → hit (Rat AI / bite overlay first).
