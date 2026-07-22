@@ -106,7 +106,7 @@ No per-direction attack / hurt / death animation sheets on characters. Character
 - **Authored gameplay effects** (data-driven, Section 10): knockback, bleed/burn DoT ticks, slow, etc. — only on the moves that should have them. Default basics = damage + flash/FX, **no knockback** (Stone special etc. may knock — Section 12 actor-collision feel).
 - **Status presentation:** tint/icon/particles on the feel side; logic stays in shared effect components.
 
-**Phase 2 build order for this feel:** (1) flash + small hit-spark FX on single-target basics, (2) fade-on-damage enemy bars, (3) enemy telegraph → hit (Rat bite overlay first; wide multi-hit slash arcs when a swordsman-type shows up), (4) Stone special rock FX + knockback, (5) optional pick-one attacker juice (lunge *or* tilt *or* scale punch) / hold-all-bars / Stone jump-squash as follow-ups.
+**Phase 2 build order for this feel:** (1) flash + small hit-spark FX on single-target basics, (2) fade-on-damage enemy bars, (3) enemy chase → hit (Rat first; **no telegraph on basic melee** — telegraph reserved for specials/AoE; wide multi-hit slash arcs when a swordsman-type shows up), (4) Stone special rock FX + knockback, (5) optional pick-one attacker juice (lunge *or* tilt *or* scale punch) / hold-all-bars / Stone jump-squash as follow-ups.
 
 ## 6. Progression & Base
 
@@ -253,3 +253,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-20`: Locked hit-spark spawn at victim sprite-slice center (not feet), and enemy Target Lock box = sprite slice size/offset (Bottom pivot). Documented in §5.2 / `COMPONENT_CHECKLIST.md`.
 - `2026-07-21`: Locked colour mood as dual-register (muted world + loud gameplay accents). Added `Docs/COLOUR_PALETTE.md` (ramp list, area-subsetting, draw checklist). Master strip to be built in Aseprite next (`Assets/Art/Palettes/`).
 - `2026-07-21`: Replaced Water minion with **Ice** (slow + freeze water to walk across). Locked Stone as Area 1; later area/minion order still flexible. Area colour families match minion themes (Fire = rust/red foliage OK, not only lava). Player form lean: armour pieces unlock per stage. Colour/UI rules in `COLOUR_PALETTE.md`.
+- `2026-07-22`: Phase 2 step 3 playable — shared `EnemyCombat` chase→hit (no telegraph on basics; `AttackTelegraph` reserved for specials/AoE). Attacker-side `HitSparkOnAttack`; `attackSpeed` replaces cooldown; mini bars World Space + UI fillAmount. Screen-space bars tried and rejected.
