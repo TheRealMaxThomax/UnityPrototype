@@ -1,0 +1,170 @@
+using UnityEngine;
+
+// Orchestrator: shared chase → hit → cooldown for basic melee enemies (same cadence idea
+// as MinionController — no telegraph on basics). Tunables are per-prefab. Signature /
+// AoE moves can add AttackTelegraph later on their own scripts.
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Health))]
+public class EnemyCombat : MonoBehaviour
+{
+    public enum CombatState
+    {
+        Idle,
+        Chase,
+        Attacking
+    }
+
+    [SerializeField] private float moveSpeed = 2.5f;
+    [SerializeField] private float aggroRange = 4f;
+    [SerializeField] private float attackRange = 0.7f;
+    [SerializeField] private float attackDamage = 1f;
+    [SerializeField] private float attackSpeed = 0.8f;
+    [SerializeField] private LayerMask targetLayerMask;
+
+    public CombatState CurrentState { get; private set; } = CombatState.Idle;
+
+    private Rigidbody2D rb;
+    private Health selfHealth;
+    private HitSparkOnAttack hitSparkOnAttack;
+    private Health attackTarget;
+    private float nextAttackReadyTime;
+    private float AttackInterval => 1f / Mathf.Max(0.01f, attackSpeed);
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        selfHealth = GetComponent<Health>();
+        hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
+
+        if (targetLayerMask.value == 0)
+        {
+            Debug.LogWarning(
+                $"EnemyCombat on '{name}' has no Target Layer Mask assigned — it will never " +
+                "aggro Player/Minions. Set the mask to Player + Minions in the Inspector.",
+                this);
+        }
+    }
+
+    private void OnDisable()
+    {
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    private void FixedUpdate()
+    {
+        if (selfHealth != null && selfHealth.IsDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        switch (CurrentState)
+        {
+            case CombatState.Idle:
+                UpdateIdle();
+                break;
+            case CombatState.Chase:
+                UpdateChase();
+                break;
+            case CombatState.Attacking:
+                UpdateAttacking();
+                break;
+        }
+    }
+
+    private void UpdateIdle()
+    {
+        rb.linearVelocity = Vector2.zero;
+
+        Health nearest = FindNearestTarget(aggroRange);
+        if (nearest == null) return;
+
+        attackTarget = nearest;
+        CurrentState = CombatState.Chase;
+    }
+
+    private void UpdateChase()
+    {
+        if (!IsTargetValid(attackTarget) || DistanceTo(attackTarget) > aggroRange)
+        {
+            ClearTargetAndIdle();
+            return;
+        }
+
+        if (DistanceTo(attackTarget) <= attackRange)
+        {
+            CurrentState = CombatState.Attacking;
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        Vector2 toTarget = (Vector2)attackTarget.transform.position - rb.position;
+        rb.linearVelocity = toTarget.normalized * moveSpeed;
+    }
+
+    // In range: hit when cooldown is ready. First engagement is instant (ready time starts at 0);
+    // after a hit, attackSpeed must elapse — leaving/re-entering range does not skip it.
+    private void UpdateAttacking()
+    {
+        if (!IsTargetValid(attackTarget) || DistanceTo(attackTarget) > aggroRange)
+        {
+            ClearTargetAndIdle();
+            return;
+        }
+
+        if (DistanceTo(attackTarget) > attackRange)
+        {
+            CurrentState = CombatState.Chase;
+            return;
+        }
+
+        rb.linearVelocity = Vector2.zero;
+        if (Time.time < nextAttackReadyTime) return;
+
+        attackTarget.TakeDamage(attackDamage, rb.position);
+        hitSparkOnAttack?.Play(attackTarget, rb.position);
+        nextAttackReadyTime = Time.time + AttackInterval;
+    }
+
+    private void ClearTargetAndIdle()
+    {
+        attackTarget = null;
+        CurrentState = CombatState.Idle;
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    private Health FindNearestTarget(float range)
+    {
+        if (targetLayerMask.value == 0) return null;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(rb.position, range, targetLayerMask);
+        Health nearest = null;
+        float nearestDistance = float.MaxValue;
+
+        foreach (Collider2D hit in hits)
+        {
+            Health health = hit.GetComponent<Health>();
+            if (health == null || health.IsDead) continue;
+            if (health == selfHealth) continue;
+
+            float distance = Vector2.Distance(rb.position, hit.transform.position);
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearest = health;
+            }
+        }
+
+        return nearest;
+    }
+
+    private static bool IsTargetValid(Health target)
+    {
+        return target != null && !target.IsDead;
+    }
+
+    private float DistanceTo(Health target)
+    {
+        return Vector2.Distance(rb.position, target.transform.position);
+    }
+}

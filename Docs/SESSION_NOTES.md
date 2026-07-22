@@ -3,25 +3,26 @@
 Day-to-day continuity — where we left off, immediate next step. Not for design decisions (those live in `GameDesignDocument.md` Section 11).
 
 ## Last session
-Phase 2 step 2 — **fade HP bars playable** (Rat + Stone via shared `MiniHealthBar` prefab / `FadeHealthBar`).
+Phase 2 step 3 — **enemy chase → hit** (Rat via shared `EnemyCombat` + attacker-side `HitSparkOnAttack`). No telegraph on basic melee (telegraph saved for later specials/AoE).
 
-**Done**
-- Phase 2 step 1: flash + directional hit-spark.
-- Phase 2 step 2: mini HP bar (green left / red right, ~3s hide, no heal on hide); shared prefab under actors with `Health`.
-- Height = sprite bounds top + `heightPadding` (world units).
+**Done (code)**
+- `EnemyCombat` — Idle → Chase → Attacking (hit on `attackSpeed` cadence, same idea as minions).
+- `HitSparkOnAttack` — attacker picks which spark prefab to spawn on the victim.
+- `MinionController` — `attackSpeed` (hits/sec); calls `HitSparkOnAttack` after hits.
+- `AttackTelegraph` script kept for later specials; **not** wired into basic `EnemyCombat`.
+- Removed victim-side `HitSparkOnDamage`.
 
-**Design note (not built yet)**
-- Longer-term: attacker/move spawns hit FX. Victim-side `HitSparkOnDamage` is temporary default.
+**Editor (Max)**
+- Rat: `EnemyCombat` + `HitSparkOnAttack` (no `AttackTelegraph` on basics).
+- Stone: `HitSparkOnAttack` → `BasicHitSpark`.
+- Player: `Health` + `DamageFlash` so Rat can hurt you.
 
 **Deferred**
-- Pixel Perfect shimmer; same-Y sort flicker; hold-to-reveal-all bars; migrate hit FX to attacker.
+- Pixel Perfect shimmer; same-Y sort flicker; hold-to-reveal-all bars.
+- Rat bite spark art (use `BasicHitSpark` until drawn).
+- Full minion/player death/defeat flow; player dodge; Stone special.
+- Telegraph on specials/AoE only.
 
-**Not committed to git yet.**
-
-## Palette side track — done
-- Dual-register master strip: `Assets/Art/Colour Palette/Master_colour_palette.aseprite` (+ `.png`). Rules: `Docs/COLOUR_PALETTE.md`.
-- Player / Stone / Rat recoloured to master palette (muted bodies; player eyes can use loud red; skin fill uses brighter part of cloth row when mid reads too dark).
-- Kenney tiles still bright/saturated vs muted characters — fine until env pack remap later.
-
-## Next step (code)
-1. Phase 2 step 3 — enemy telegraph → hit (Rat AI / bite overlay first).
+## Next step
+1. Play Mode confirm Rat chase → bite (no yellow circle).
+2. Phase 2 step 4 — Stone special rock FX + knockback (or bite art).

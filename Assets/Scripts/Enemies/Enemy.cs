@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Orchestrator for a regular enemy actor. Phase 1: no movement, no attacking back —
-// just reacts to death. Gameplay truth only; presentation (death VFX/SFX) will read
-// Health.Died from its own script later rather than living here.
+// Orchestrator for a regular enemy actor: reacts to death only.
+// Movement + chase/telegraph/strike live on EnemyCombat. Presentation
+// (death VFX/SFX) will read Health.Died from its own script later.
 [RequireComponent(typeof(Health))]
 public class Enemy : MonoBehaviour
 {

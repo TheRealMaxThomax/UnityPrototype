@@ -1,8 +1,7 @@
 using UnityEngine;
 
-// Orchestrator: owns minion state + movement tunables and the gameplay outcome (velocity).
-// Single file for now — no input layer (commands come from MinionCommandManager)
-// and no feel/polish plumbing (no animations/SFX exist yet to trigger).
+// Orchestrator: owns minion state + movement tunables and the gameplay outcome (velocity + damage).
+// No input layer (commands come from MinionCommandManager). Hit FX is sibling HitSparkOnAttack.
 [RequireComponent(typeof(Rigidbody2D))]
 public class MinionController : MonoBehaviour
 {
@@ -21,7 +20,7 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float commandStopDistance = 0.2f;
     [SerializeField] private float attackDamage = 2f;
     [SerializeField] private float attackRange = 0.6f;
-    [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private float attackSpeed = 1f;
     [SerializeField] private float aggroRange = 2f;
     [SerializeField] private LayerMask enemyLayerMask;
     [SerializeField] private float idleReturnTimeout = 10f;
@@ -29,20 +28,31 @@ public class MinionController : MonoBehaviour
     public MinionState CurrentState { get; private set; } = MinionState.Following;
 
     private Rigidbody2D rb;
+    private HitSparkOnAttack hitSparkOnAttack;
     private Vector2 commandTarget;
     private Health attackTarget;
-    private float attackTimer;
+    private float nextAttackReadyTime;
     private float idleTimer;
     private bool autoAggroEnabled;
+    private float AttackInterval => 1f / Mathf.Max(0.01f, attackSpeed);
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
 
         if (enemyLayerMask.value == 0)
         {
             Debug.LogWarning($"MinionController on '{name}' has no Enemy Layer Mask assigned — Sweep " +
                 "auto-aggro (engaging enemies encountered while moving to a command) won't do anything.", this);
+        }
+
+        if (hitSparkOnAttack == null)
+        {
+            Debug.LogWarning(
+                $"MinionController on '{name}' has no HitSparkOnAttack — add that feel script and " +
+                "assign a Hit Spark Prefab (e.g. BasicHitSpark) so hits show FX on the target.",
+                this);
         }
     }
 
@@ -68,14 +78,14 @@ public class MinionController : MonoBehaviour
 
     // Called by MinionCommandManager when a click lands on an enemy. Guarded so repeated
     // calls (fired every frame while the click is held, same as SendToPosition) don't keep
-    // resetting the attack timer and prevent any hit from ever landing.
+    // resetting combat state every frame. Does not refresh attack cooldown — spam click/recall
+    // cannot force instant hits.
     public void Attack(Health target)
     {
         if (CurrentState == MinionState.Attacking && attackTarget == target) return;
 
         attackTarget = target;
         CurrentState = MinionState.Attacking;
-        attackTimer = 0f;
     }
 
     private void FixedUpdate()
@@ -178,12 +188,13 @@ public class MinionController : MonoBehaviour
             return;
         }
 
-        attackTimer += Time.fixedDeltaTime;
-        if (attackTimer >= attackCooldown)
-        {
-            attackTarget.TakeDamage(attackDamage, rb.position);
-            attackTimer = 0f;
-        }
+        // Ready on first engagement (nextAttackReadyTime starts at 0). After a hit, cooldown
+        // must elapse even if the player recalls and re-commands.
+        if (Time.time < nextAttackReadyTime) return;
+
+        attackTarget.TakeDamage(attackDamage, rb.position);
+        hitSparkOnAttack?.Play(attackTarget, rb.position);
+        nextAttackReadyTime = Time.time + AttackInterval;
     }
 
     private Vector2 FollowTargetPosition()

@@ -18,7 +18,8 @@ GameObject:
   - component: {fileID: -5716280463051665537}
   - component: {fileID: 3897435558181019634}
   - component: {fileID: 8171048442917071300}
-  - component: {fileID: -245604996909510735}
+  - component: {fileID: 6560501972600906204}
+  - component: {fileID: 5233085604943509420}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -286,7 +287,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.08
---- !u!114 &-245604996909510735
+--- !u!114 &6560501972600906204
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -295,13 +296,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 1398431948535601711}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 237749e9b947557489bd89c585cd30ad, type: 3}
+  m_Script: {fileID: 11500000, guid: bee3598c857800942a6f890807e58b1e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HitSparkOnDamage
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
+  moveSpeed: 2.5
+  aggroRange: 5
+  attackRange: 0.7
+  attackDamage: 1
+  attackSpeed: 0.8
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 192
+--- !u!114 &5233085604943509420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dbde2af5a67e134a8437107648ec027, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitSparkOnAttack
   hitSparkPrefab: {fileID: 2587663488326188395, guid: cb9a287681da11244ad62ef09e9593f1, type: 3}
-  targetRenderer: {fileID: 0}
   spawnOffset: {x: 0, y: 0, z: 0}
-  destroyAfterSeconds: 0.2
+  destroyAfterSeconds: 0.35
+  useDirectionalStates: 1
   rightStateName: basic_hit_spark_right
   leftStateName: basic_hit_spark_left
 --- !u!1001 &6289143724985154910
@@ -315,6 +336,18 @@ PrefabInstance:
     - target: {fileID: 463229034919984756, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
       propertyPath: m_Name
       value: HealthBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883139438330870827, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16470589
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883139438330870827, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
+      propertyPath: m_Color.g
+      value: 0.19607843
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883139438330870827, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 6488046364914359616, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -355,6 +388,18 @@ PrefabInstance:
     - target: {fileID: 6488046364914359616, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631161254560438661, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
+      propertyPath: m_Color.b
+      value: 0.3764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631161254560438661, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
+      propertyPath: m_Color.g
+      value: 0.5019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631161254560438661, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.2509804
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
