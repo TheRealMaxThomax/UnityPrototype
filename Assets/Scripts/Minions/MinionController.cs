@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Orchestrator: owns minion state + movement tunables and the gameplay outcome (velocity + damage).
-// No input layer (commands come from MinionCommandManager). Hit FX is sibling HitSparkOnAttack.
+// No input layer (commands come from MinionCommandManager). Hit feel: sibling HitSparkOnAttack / AttackLunge.
 [RequireComponent(typeof(Rigidbody2D))]
 public class MinionController : MonoBehaviour
 {
@@ -29,6 +29,7 @@ public class MinionController : MonoBehaviour
 
     private Rigidbody2D rb;
     private HitSparkOnAttack hitSparkOnAttack;
+    private AttackLunge attackLunge;
     private Vector2 commandTarget;
     private Health attackTarget;
     private float nextAttackReadyTime;
@@ -40,6 +41,7 @@ public class MinionController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
+        attackLunge = GetComponent<AttackLunge>();
 
         if (enemyLayerMask.value == 0)
         {
@@ -194,6 +196,7 @@ public class MinionController : MonoBehaviour
 
         attackTarget.TakeDamage(attackDamage, rb.position);
         hitSparkOnAttack?.Play(attackTarget, rb.position);
+        attackLunge?.Play(attackTarget.transform.position);
         nextAttackReadyTime = Time.time + AttackInterval;
     }
 

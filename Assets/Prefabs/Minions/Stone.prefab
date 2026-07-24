@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8382446809104538021}
   - component: {fileID: 1502781742345288682}
   - component: {fileID: 2418395631767718984}
+  - component: {fileID: -771703881158678320}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -269,6 +270,22 @@ MonoBehaviour:
   useDirectionalStates: 1
   rightStateName: basic_hit_spark_right
   leftStateName: basic_hit_spark_left
+--- !u!114 &-771703881158678320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbae0cd9d408dc54b9a34b185be6bcfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackLunge
+  visual: {fileID: 0}
+  distance: 0.2
+  outDuration: 0.04
+  returnDuration: 0.08
 --- !u!1001 &6711018204706744079
 PrefabInstance:
   m_ObjectHideFlags: 0

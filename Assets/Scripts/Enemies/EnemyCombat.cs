@@ -26,6 +26,7 @@ public class EnemyCombat : MonoBehaviour
     private Rigidbody2D rb;
     private Health selfHealth;
     private HitSparkOnAttack hitSparkOnAttack;
+    private AttackLunge attackLunge;
     private Health attackTarget;
     private float nextAttackReadyTime;
     private float AttackInterval => 1f / Mathf.Max(0.01f, attackSpeed);
@@ -35,6 +36,7 @@ public class EnemyCombat : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         selfHealth = GetComponent<Health>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
+        attackLunge = GetComponent<AttackLunge>();
 
         if (targetLayerMask.value == 0)
         {
@@ -123,6 +125,7 @@ public class EnemyCombat : MonoBehaviour
 
         attackTarget.TakeDamage(attackDamage, rb.position);
         hitSparkOnAttack?.Play(attackTarget, rb.position);
+        attackLunge?.Play(attackTarget.transform.position);
         nextAttackReadyTime = Time.time + AttackInterval;
     }
 
