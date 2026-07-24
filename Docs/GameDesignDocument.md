@@ -75,11 +75,11 @@ All minions share the same basic attack; the special move is what differentiates
 **Stone special (locked 2026-07-24):**
 - **Move:** big leap toward the current attack target, land **just short** of them, slam that **single** enemy (AoE radius = later upgrade, not v1).
 - **Damage:** `basicDamage × specialDamageMultiplier` (default multiplier **1.5**, tunable; upgrades can raise e.g. to 2.0). Scales with basic-damage upgrades so the special doesn’t fall behind.
-- **Knockback:** scripted shove **1 tile** (tunable), direction = **away from Stone along the leap direction** (land-just-short makes this read cleanly).
+- **Knockback:** scripted shove **1 tile** (tunable on attacker `CombatKnockback`), direction = **away from Stone along the leap direction**, plus tunable **knockup** (sprite hop / shadow stays grounded — same Visual pattern as the leap).
 - **Leap range:** separate tunable (`leapRange`), **not** hard-tied to `aggroRange` or `attackRange`. Default **5** (same starting number as current Stone aggro — retune independently later).
-- **Presentation (v1):** sprite hops up on local Y; **feet/collider + ground shadow stay on the floor** so it reads as a jump. No required rock-overlay art for the slam — leap/land is the tell.
-- **Build order for Stone special:** (A) leap + land hit + knockback with **`F` firing whenever Stone has a target in leap range** (ignore charge for the first playable slice); (B) charge + ready glow + real charge-gated `F`; (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
-- **Deferred polish (do not block A):** dust puff on land, squash/stretch, apex shadow shrink, ready outline glow (with charge system).
+- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Requires a **Visual** child (body SpriteRenderer + Animator) with **Shadow** as sibling. No required rock-overlay art for the slam — leap/land is the tell.
+- **Build order for Stone special:** (A) ~~leap + land hit + knockback~~ **done / playable**; (B) charge + ready glow + real charge-gated `F`; (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
+- **Deferred polish (do not block B):** dust puff on land, squash/stretch, apex shadow shrink, ready outline glow (with charge system).
 
 ### 4.3 Minion Upgrades
 - Each minion type has 5 upgrade levels (per-type, not global), e.g., Lightning ricochet count increases by 1 per level (1 → 5 ricochets).
@@ -118,11 +118,12 @@ No per-direction attack / hurt / death animation sheets on characters. Character
 - **Scale punch:** code briefly bumps visual `localScale` (e.g. 1 → 1.15 → 1). Zero new art.
 - **Attack tilt:** code rotates the **sprite child** a few degrees toward the target, then eases upright. Keep Rigidbody Freeze Rotation Z so physics doesn’t spin.
 - **Tiny lunge:** code briefly offsets the attacker toward the target, then returns. Strongest “I struck” read of the three; keep amplitude tiny or a dense swarm looks messy.
-- **Specials / signature reads:** move-specific tells without 4-dir attack sheets. **Rat bite** = overlay spark/chomp. **Stone special** = big sprite hop (feet + shadow stay grounded) + land slam; rock overlay not required — optional **landing dust** later. **Squash/stretch** on Stone jump (tall in air, wide on land) and **shrink shadow at apex** = later polish, not v1 blockers.
-- **Authored gameplay effects** (data-driven, Section 10): knockback, bleed/burn DoT ticks, slow, etc. — only on the moves that should have them. Default basics = damage + flash/FX, **no knockback** (Stone special etc. may knock — Section 12 actor-collision feel).
+- **Specials / signature reads:** move-specific tells without 4-dir attack sheets. **Rat bite** = overlay spark/chomp. **Stone special** = big sprite hop (feet + shadow stay grounded) + land slam + knockback/knockup on victim; rock overlay not required — optional **landing dust** later. **Squash/stretch** on Stone jump and **shrink shadow at apex** = later polish.
+- **Airborne visual convention:** hopping actors use a **Visual** child (body SpriteRenderer + Animator) + sibling **Shadow**. Shared `SpriteHopState` / `SpriteHopFeel` lift Visual only. `MinionAnimator` / `EnemyAnimator` / `HitStopLock` / `DirectionalShadow` find Animator on Visual. `DirectionalShadow` must target the Shadow child only (never the body renderer).
+- **Authored gameplay effects** (data-driven, Section 10): knockback (+ optional knockup hop), bleed/burn DoT ticks, slow, etc. — only on the moves that should have them. Default basics = damage + flash/FX, **no knockback** (Stone special etc. may knock — Section 12 actor-collision feel). `CombatKnockback` lives on the **attacker**, not every victim.
 - **Status presentation:** tint/icon/particles on the feel side; logic stays in shared effect components.
 
-**Phase 2 build order for this feel:** (1) flash + small hit-spark FX on single-target basics, (2) fade-on-damage enemy bars, (3) enemy chase → hit (Rat first; **no telegraph on basic melee** — telegraph reserved for specials/AoE; wide multi-hit slash arcs when a swordsman-type shows up), (4) **Stone special slice A** — leap + land hit + knockback (`F` while targeting in leap range; charge ignored), (5) Stone special slice B — charge + ready glow + charge-gated `F`, (6) polish follow-ups — Stone squash/stretch, apex shadow shrink, landing dust / hold-all-bars / etc.
+**Phase 2 build order for this feel:** (1) flash + small hit-spark FX on single-target basics, (2) fade-on-damage enemy bars, (3) enemy chase → hit (Rat first; **no telegraph on basic melee** — telegraph reserved for specials/AoE; wide multi-hit slash arcs when a swordsman-type shows up), (4) **Stone special slice A** — leap + land hit + knockback/knockup (`F` while targeting in leap range; charge ignored) — **playable**, (5) Stone special slice B — charge + ready glow + charge-gated `F`, (6) polish follow-ups — Stone squash/stretch, apex shadow shrink, landing dust / hold-all-bars / etc.
 
 ## 6. Progression & Base
 
@@ -193,7 +194,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
-- [x] Stone special move — **resolved 2026-07-24** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir, separate `leapRange` default 5. Slice A before charge/glow. Polish later: dust, squash/stretch, apex shadow shrink.
+- [x] Stone special move — **resolved 2026-07-24** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir + knockup hop, separate `leapRange` default 5. **Slice A playable.** Slice B = charge/glow next. Polish later: dust, squash/stretch, apex shadow shrink.
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
 - [ ] Minion-type unlock tied to main boss or mid-boss of each area?
 - [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?).
@@ -279,3 +280,5 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-24`: Ground blob shadows — Sorting Layer `Shadows` under `Characters`. Round `basic_shadow` on Player/Stone; Rat uses `DirectionalShadow` swapping `rat_shadow_x` / `rat_shadow_y` with tunable vertical offset. Rotation swap rejected (looked bad under PPC).
 - `2026-07-24`: Locked minion special charge/fire (Section 4.2) — per-minion basic-hit charge (default 10), type-coloured ready glow, **`F`** (all ready, or Tab type only; needs a combat target). Dropped auto-trigger. Area gates explicitly separate from special charge.
 - `2026-07-24`: Locked Stone special (Section 4.2 / §5.2) — leap slam land-just-short, single target, `basic × 1.5` damage, 1-tile knockback along leap dir, separate `leapRange` default 5 (not tied to aggro). Slice A = leap+hit+knockback with ungated `F`; then charge/glow; polish later (dust, squash/stretch, apex shadow shrink). Rock overlay not required.
+- `2026-07-24`: Stone special **slice A playable** — `StoneSpecial`, attacker-side `CombatKnockback` (`distance`/`duration`/`knockupHeight`), shared `SpriteHopState`/`SpriteHopFeel`, `MinionSpecial` (`F`). Knockup uses same Visual-child hop as leap. `CombatKnockback` on attacker only (not every enemy).
+- `2026-07-24`: Locked **Visual child** convention for hop/knockup characters (body SpriteRenderer + Animator on `Visual`; Shadow sibling). `MinionAnimator`/`EnemyAnimator`/`HitStopLock`/`DirectionalShadow` find Animator on Visual; `DirectionalShadow` rejects body renderer refs (would paint rat as a second shadow).

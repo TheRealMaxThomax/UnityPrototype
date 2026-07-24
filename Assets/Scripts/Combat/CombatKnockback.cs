@@ -1,24 +1,34 @@
 using System.Collections;
 using UnityEngine;
 
-// Shared gameplay on the **attacker** (e.g. Stone): short scripted shove of a victim
-// (not physics bowling). ApplyTo moves the victim's Rigidbody2D and freezes their
-// HitStopLock for the shove so their AI doesn't steer against it. Victims do not need
-// this component — only attackers that deal knockback.
+// Shared gameplay on the **attacker** (e.g. Stone): short scripted shove + optional knockup hop
+// of a victim (not physics bowling). ApplyTo moves the victim's Rigidbody2D, writes their
+// SpriteHopState parabola, and freezes their HitStopLock so AI doesn't steer against it.
+// Victims need SpriteHopState (+ SpriteHopFeel + Visual child) for the air read — not this component.
 public class CombatKnockback : MonoBehaviour
 {
+    [SerializeField] private float distance = 1f;
+    [SerializeField] private float duration = 0.12f;
+    [SerializeField] private float knockupHeight = 0.5f;
+
     private Coroutine knockRoutine;
     private Rigidbody2D activeVictimRb;
+    private SpriteHopState activeVictimHop;
 
     private void OnDisable()
     {
         StopKnockAndClear();
     }
 
-    // Shoves victim along direction by distance over duration (world units / seconds).
-    public void ApplyTo(Health victim, Vector2 direction, float distance, float duration)
+    // Shoves victim along direction using this component's distance / duration / knockupHeight.
+    public void ApplyTo(Health victim, Vector2 direction)
     {
-        if (victim == null || victim.IsDead || distance <= 0f) return;
+        ApplyTo(victim, direction, distance, duration, knockupHeight);
+    }
+
+    public void ApplyTo(Health victim, Vector2 direction, float shoveDistance, float shoveDuration, float hopHeight)
+    {
+        if (victim == null || victim.IsDead || shoveDistance <= 0f) return;
         if (direction.sqrMagnitude < 0.0001f) return;
 
         Rigidbody2D victimRb = victim.GetComponent<Rigidbody2D>();
@@ -31,28 +41,43 @@ public class CombatKnockback : MonoBehaviour
         }
 
         direction.Normalize();
-        duration = Mathf.Max(0.01f, duration);
+        shoveDuration = Mathf.Max(0.01f, shoveDuration);
 
         if (knockRoutine != null)
         {
             StopCoroutine(knockRoutine);
         }
 
-        // Hold victim AI/anim for the full shove (extends any shorter impact hit-stop).
         HitStopLock victimLock = victim.GetComponent<HitStopLock>();
-        victimLock?.Freeze(duration);
+        victimLock?.Freeze(shoveDuration);
 
-        knockRoutine = StartCoroutine(KnockRoutine(victimRb, direction, distance, duration));
+        SpriteHopState victimHop = victim.GetComponent<SpriteHopState>();
+        if (victimHop == null && hopHeight > 0f)
+        {
+            Debug.LogWarning(
+                $"CombatKnockback on '{name}' shoved '{victim.name}' but that target has no SpriteHopState — " +
+                "add SpriteHopState + SpriteHopFeel and a Visual child for knockup. Horizontal shove still applies.",
+                victim);
+        }
+
+        knockRoutine = StartCoroutine(KnockRoutine(victimRb, victimHop, direction, shoveDistance, shoveDuration, hopHeight));
     }
 
-    private IEnumerator KnockRoutine(Rigidbody2D victimRb, Vector2 direction, float distance, float duration)
+    private IEnumerator KnockRoutine(
+        Rigidbody2D victimRb,
+        SpriteHopState victimHop,
+        Vector2 direction,
+        float shoveDistance,
+        float shoveDuration,
+        float hopHeight)
     {
         activeVictimRb = victimRb;
+        activeVictimHop = victimHop;
         Vector2 start = victimRb.position;
-        Vector2 end = start + direction * distance;
+        Vector2 end = start + direction * shoveDistance;
         float elapsed = 0f;
 
-        while (elapsed < duration)
+        while (elapsed < shoveDuration)
         {
             if (victimRb == null)
             {
@@ -60,11 +85,17 @@ public class CombatKnockback : MonoBehaviour
             }
 
             elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
-            // Ease-out so the shove reads hard at the start.
+            float t = Mathf.Clamp01(elapsed / shoveDuration);
             float eased = 1f - (1f - t) * (1f - t);
             victimRb.linearVelocity = Vector2.zero;
             victimRb.MovePosition(Vector2.Lerp(start, end, eased));
+
+            if (victimHop != null && hopHeight > 0f)
+            {
+                // Same parabola as Stone leap: 0 at start/end, peak mid-air.
+                victimHop.SetHeight(hopHeight * 4f * t * (1f - t));
+            }
+
             yield return null;
         }
 
@@ -74,7 +105,9 @@ public class CombatKnockback : MonoBehaviour
             victimRb.linearVelocity = Vector2.zero;
         }
 
+        activeVictimHop?.Clear();
         activeVictimRb = null;
+        activeVictimHop = null;
         knockRoutine = null;
     }
 
@@ -85,6 +118,9 @@ public class CombatKnockback : MonoBehaviour
             StopCoroutine(knockRoutine);
             knockRoutine = null;
         }
+
+        activeVictimHop?.Clear();
+        activeVictimHop = null;
 
         if (activeVictimRb != null)
         {

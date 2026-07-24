@@ -1,19 +1,19 @@
 using UnityEngine;
 
-// Feel-only: reads StoneSpecial hop height and lifts a Visual sprite child on local Y.
-// Feet/Rigidbody + Shadow stay on the ground. Prefer a child with the body SpriteRenderer
-// (not the Shadow). Never writes gameplay outcomes.
-public class StoneSpecialFeel : MonoBehaviour
+// Feel-only: lifts a Visual sprite child on local Y from sibling SpriteHopState.
+// Feet/Rigidbody + Shadow stay on the ground. Never writes gameplay outcomes.
+[RequireComponent(typeof(SpriteHopState))]
+public class SpriteHopFeel : MonoBehaviour
 {
     [SerializeField] private Transform visual;
 
-    private StoneSpecial stoneSpecial;
+    private SpriteHopState hopState;
     private Vector3 visualRestLocal;
     private bool warnedMissingVisual;
 
     private void Awake()
     {
-        stoneSpecial = GetComponent<StoneSpecial>();
+        hopState = GetComponent<SpriteHopState>();
 
         if (visual == null)
         {
@@ -28,9 +28,8 @@ public class StoneSpecialFeel : MonoBehaviour
         {
             warnedMissingVisual = true;
             Debug.LogWarning(
-                $"StoneSpecialFeel on '{name}' needs a Visual child (body SpriteRenderer, not Shadow) " +
-                "for the hop — leap still works, but without a Visual the sprite won't rise. " +
-                "Create a child, move the body SpriteRenderer onto it, assign Visual.",
+                $"SpriteHopFeel on '{name}' needs a Visual child (body SpriteRenderer, not Shadow) " +
+                "for hop — create Visual, move body SpriteRenderer (+ Animator) onto it, assign Visual.",
                 this);
             visual = null;
         }
@@ -43,10 +42,8 @@ public class StoneSpecialFeel : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (stoneSpecial == null || visual == null) return;
-
-        float hop = stoneSpecial.VisualHopHeight;
-        visual.localPosition = visualRestLocal + new Vector3(0f, hop, 0f);
+        if (hopState == null || visual == null) return;
+        visual.localPosition = visualRestLocal + new Vector3(0f, hopState.Height, 0f);
     }
 
     private void RestoreVisual()

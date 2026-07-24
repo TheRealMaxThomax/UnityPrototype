@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Feel-only: swaps between a wide (X) and tall (Y) shadow sprite from Animator facing.
 // Tunable verticalFacingOffset nudges the shadow up/down only while facing up or down.
-// Never writes gameplay truth.
+// Never writes gameplay truth. Always targets a child named Shadow/BlobShadow — never the body Visual.
 public class DirectionalShadow : MonoBehaviour
 {
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
@@ -25,19 +25,13 @@ public class DirectionalShadow : MonoBehaviour
             sourceAnimator = GetComponent<Animator>();
         }
 
-        if (shadowRenderer == null)
+        if (sourceAnimator == null)
         {
-            Transform shadowChild = transform.Find("Shadow");
-            if (shadowChild == null)
-            {
-                shadowChild = transform.Find("BlobShadow");
-            }
-
-            if (shadowChild != null)
-            {
-                shadowRenderer = shadowChild.GetComponent<SpriteRenderer>();
-            }
+            // Rat etc. may keep Animator on a Visual child with the body SpriteRenderer.
+            sourceAnimator = GetComponentInChildren<Animator>(true);
         }
+
+        ResolveShadowRenderer();
 
         if (shadowRenderer != null)
         {
@@ -49,8 +43,8 @@ public class DirectionalShadow : MonoBehaviour
         {
             warnedMissing = true;
             Debug.LogWarning(
-                $"DirectionalShadow on '{name}' needs Shadow Renderer, Source Animator, " +
-                "Shadow X, and Shadow Y assigned (or a child named Shadow/BlobShadow with a SpriteRenderer).",
+                $"DirectionalShadow on '{name}' needs a Shadow/BlobShadow child SpriteRenderer, " +
+                "Source Animator (on this object or Visual child), Shadow X, and Shadow Y.",
                 this);
         }
     }
@@ -75,5 +69,37 @@ public class DirectionalShadow : MonoBehaviour
         }
 
         shadowRenderer.transform.localPosition = localPosition;
+    }
+
+    private void ResolveShadowRenderer()
+    {
+        // After moving the body SpriteRenderer onto Visual, an old Inspector reference can still
+        // point at the body — reject anything that isn't on Shadow/BlobShadow.
+        if (shadowRenderer != null && !IsShadowObject(shadowRenderer.gameObject))
+        {
+            Debug.LogWarning(
+                $"DirectionalShadow on '{name}' had Shadow Renderer pointing at '{shadowRenderer.gameObject.name}' " +
+                "(body Visual) — rebinding to the Shadow child so the rat art isn't overwritten.",
+                this);
+            shadowRenderer = null;
+        }
+
+        if (shadowRenderer != null) return;
+
+        Transform shadowChild = transform.Find("Shadow");
+        if (shadowChild == null)
+        {
+            shadowChild = transform.Find("BlobShadow");
+        }
+
+        if (shadowChild != null)
+        {
+            shadowRenderer = shadowChild.GetComponent<SpriteRenderer>();
+        }
+    }
+
+    private static bool IsShadowObject(GameObject go)
+    {
+        return go != null && (go.name == "Shadow" || go.name == "BlobShadow");
     }
 }

@@ -4,8 +4,8 @@ using UnityEngine;
 // While EnemyCombat is Chase/Attacking, faces the combat target even when standing still.
 // Never writes gameplay truth — passive single-file exception (no input layer).
 // Same parameter contract as MinionAnimator / PlayerAnimator (IsMoving / MoveX / MoveY). No flipX.
+// Animator may live on a Visual child (with SpriteRenderer) while this script stays on the root.
 [RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(Animator))]
 public class EnemyAnimator : MonoBehaviour
 {
     private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
@@ -13,9 +13,9 @@ public class EnemyAnimator : MonoBehaviour
     private static readonly int MoveYHash = Animator.StringToHash("MoveY");
 
     [SerializeField] private float moveSpeedThreshold = 0.05f;
+    [SerializeField] private Animator animator;
 
     private Rigidbody2D rb;
-    private Animator animator;
     private EnemyCombat enemyCombat;
     private float lastMoveX;
     private float lastMoveY = -1f; // default face down
@@ -23,12 +23,31 @@ public class EnemyAnimator : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
         enemyCombat = GetComponent<EnemyCombat>();
+
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>(true);
+        }
+
+        if (animator == null)
+        {
+            Debug.LogWarning(
+                $"EnemyAnimator on '{name}' found no Animator — put Animator on this object or on the " +
+                "Visual child (with the body SpriteRenderer), or assign the Animator slot.",
+                this);
+        }
     }
 
     private void Update()
     {
+        if (animator == null) return;
+
         Vector2 velocity = rb.linearVelocity;
         bool isMoving = velocity.sqrMagnitude > moveSpeedThreshold * moveSpeedThreshold;
 

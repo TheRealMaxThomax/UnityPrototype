@@ -3,24 +3,23 @@ using UnityEngine;
 
 // Orchestrator: Stone leap slam special. Slice A — F (via MinionCommandManager) calls TrySpecial
 // whenever this Stone has a live attack target within leapRange (charge gating comes later).
-// Tunables live here. Sibling StoneSpecialFeel reads VisualHopHeight only.
+// Tunables live here. Sibling SpriteHopState is written during the leap for SpriteHopFeel.
 [RequireComponent(typeof(MinionController))]
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteHopState))]
 public class StoneSpecial : MonoBehaviour
 {
     [SerializeField] private float leapRange = 5f;
     [SerializeField] private float landStopDistance = 0.6f;
     [SerializeField] private float specialDamageMultiplier = 1.5f;
-    [SerializeField] private float knockbackDistance = 1f;
-    [SerializeField] private float knockbackDuration = 0.12f;
     [SerializeField] private float leapDuration = 0.35f;
     [SerializeField] private float hopHeight = 0.75f;
 
     public bool IsBusy { get; private set; }
-    public float VisualHopHeight { get; private set; }
 
     private MinionController minion;
     private Rigidbody2D rb;
+    private SpriteHopState hopState;
     private HitSparkOnAttack hitSparkOnAttack;
     private HitStopOnAttack hitStopOnAttack;
     private CombatKnockback combatKnockback;
@@ -30,6 +29,7 @@ public class StoneSpecial : MonoBehaviour
     {
         minion = GetComponent<MinionController>();
         rb = GetComponent<Rigidbody2D>();
+        hopState = GetComponent<SpriteHopState>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         hitStopOnAttack = GetComponent<HitStopOnAttack>();
         combatKnockback = GetComponent<CombatKnockback>();
@@ -51,7 +51,7 @@ public class StoneSpecial : MonoBehaviour
         }
 
         IsBusy = false;
-        VisualHopHeight = 0f;
+        hopState?.Clear();
         minion?.SetMovementSuppressed(false);
     }
 
@@ -101,22 +101,20 @@ public class StoneSpecial : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             rb.MovePosition(Vector2.Lerp(start, landPos, t));
-            // Parabola: 0 at start/end, 1 at mid-air.
-            VisualHopHeight = hopHeight * 4f * t * (1f - t);
+            hopState.SetHeight(hopHeight * 4f * t * (1f - t));
             yield return null;
         }
 
         rb.MovePosition(landPos);
-        VisualHopHeight = 0f;
+        hopState.Clear();
 
         if (target != null && !target.IsDead)
         {
             float damage = minion.AttackDamage * specialDamageMultiplier;
             target.TakeDamage(damage, landPos);
             hitSparkOnAttack?.Play(target, landPos);
-            // Impact hit-stop still plays (pair freeze) — not removed for specials.
             hitStopOnAttack?.Play(target);
-            combatKnockback?.ApplyTo(target, leapDir, knockbackDistance, knockbackDuration);
+            combatKnockback?.ApplyTo(target, leapDir);
         }
 
         IsBusy = false;

@@ -20,8 +20,9 @@ GameObject:
   - component: {fileID: -5399105405481191863}
   - component: {fileID: 4780705097619932484}
   - component: {fileID: 8896358860160321920}
-  - component: {fileID: 8719523967184980870}
   - component: {fileID: 1415869291889093297}
+  - component: {fileID: 7478700042095895440}
+  - component: {fileID: 2843381296185809977}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -250,23 +251,8 @@ MonoBehaviour:
   leapRange: 5
   landStopDistance: 0.6
   specialDamageMultiplier: 1.5
-  knockbackDistance: 1
-  knockbackDuration: 0.12
   leapDuration: 0.35
   hopHeight: 2
---- !u!114 &8719523967184980870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9b732e49c64bcc498f3570279abb54c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoneSpecialFeel
-  visual: {fileID: 879256690410867484}
 --- !u!114 &1415869291889093297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,6 +265,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec9e1d3ed44cc474b8f775c20fe7d702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatKnockback
+  distance: 1
+  duration: 0.12
+  knockupHeight: 0.8
+--- !u!114 &7478700042095895440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a77bc97c4b88b94aa5ef80e5fb9c3e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteHopState
+--- !u!114 &2843381296185809977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577dbe428595f00469cfabdbd37779fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteHopFeel
+  visual: {fileID: 879256690410867484}
 --- !u!1 &6187309129148949730
 GameObject:
   m_ObjectHideFlags: 0
