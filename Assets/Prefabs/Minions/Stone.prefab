@@ -145,8 +145,8 @@ MonoBehaviour:
   followStopDistance: 1
   commandStopDistance: 0.2
   attackDamage: 2
-  attackRange: 0.6
-  attackSpeed: 1
+  attackRange: 1.2
+  attackSpeed: 0.4
   aggroRange: 2
   enemyLayerMask:
     serializedVersion: 2
@@ -265,7 +265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitSparkOnAttack
   hitSparkPrefab: {fileID: 2587663488326188395, guid: cb9a287681da11244ad62ef09e9593f1, type: 3}
   spawnOffset: {x: 0, y: 0, z: 0}
-  destroyAfterSeconds: 0.35
+  destroyAfterSeconds: 0.25
   useDirectionalStates: 1
   rightStateName: basic_hit_spark_right
   leftStateName: basic_hit_spark_left
@@ -291,7 +291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6488046364914359616, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6488046364914359616, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -334,8 +334,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
---- !u!4 &515794421359688271 stripped
-Transform:
+--- !u!224 &515794421359688271 stripped
+RectTransform:
   m_CorrespondingSourceObject: {fileID: 6488046364914359616, guid: 86f80955ced08e34387da29c9891f3b7, type: 3}
   m_PrefabInstance: {fileID: 6711018204706744079}
   m_PrefabAsset: {fileID: 0}
