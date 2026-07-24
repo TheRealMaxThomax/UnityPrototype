@@ -18,6 +18,11 @@ public class HitStopLock : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        if (animator == null)
+        {
+            // Stone etc. may keep Animator on a Visual child with the body SpriteRenderer.
+            animator = GetComponentInChildren<Animator>(true);
+        }
     }
 
     private void OnDisable()

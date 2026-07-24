@@ -2689,6 +2689,7 @@ MonoBehaviour:
   rightClickActionReference: {fileID: -5417510639832718671, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   pointActionReference: {fileID: 7658296249730192788, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   targetLockToggleActionReference: {fileID: 5600622491884545460, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  minionSpecialActionReference: {fileID: 5483236586652979366, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!4 &1021134484
 Transform:
   m_ObjectHideFlags: 0

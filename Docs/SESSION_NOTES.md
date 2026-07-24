@@ -3,29 +3,23 @@
 Day-to-day continuity — where we left off, immediate next step. Not for design decisions (those live in `GameDesignDocument.md` Section 11).
 
 ## Last session (2026-07-24)
-Phase 2 basic-attack polish + ground shadows + player hit screen shake — **playable**. Stone special + charge/fire rules — **design locked** (not built yet).
+Phase 2 Stone special **slice A** — **playable** (leap + slam + knockback). Feels good before polish.
 
 **Built**
-- `bite_hit_spark` on Rat (8×8, Sorting Layer `Characters` / Order `10`).
-- `AttackLunge` (tiny nudge; home captured per-hit; RB `MovePosition` when visual is root).
-- Local hit-stop — `HitStopLock` + `HitStopOnAttack` (attacker+victim only, no `timeScale`). Default `0.05s`.
-- Combat facing — `TryGetCombatFaceDirection`; animators face target while standing still.
-- Blob shadows — Sorting Layer `Shadows` (under `Characters`). Player/Stone use `basic_shadow`; Rat uses authored `rat_shadow_x` / `rat_shadow_y` via `DirectionalShadow` + **Vertical Facing Offset**. Rotation-based shadow script tried and **rejected**.
-- Player hit screen shake — `CameraShake` on Main Camera + `ScreenShakeOnDamaged` on Player; `CameraFollow` adds shake offset after clamp. Defaults feel good.
+- `StoneSpecial` + `StoneSpecialFeel` — leap, land just short, `×1.5` damage, knockback along leap dir. Sprite hop via **Visual** child; Shadow stays grounded.
+- `CombatKnockback` on **attacker** (Stone) — `ApplyTo` shoves victim RB + freezes their `HitStopLock` for the shove. Impact hit-stop still plays.
+- `MinionController` — `AttackDamage` / `TryGetAttackTarget` / `SetMovementSuppressed`.
+- `MinionAnimator` / `HitStopLock` find Animator on Visual child.
+- Input — `MinionSpecial` (`F`) → all `StoneSpecial.TrySpecial()` (no charge gate yet).
 
-**Design locked (see GDD §4.2 / §5.2) — not built**
-- **Charge/fire:** per-minion basic-hit charge (default **10**), type ready glow, **`F`** fires all ready (or Tab type only); needs a combat target; gates ≠ special.
-- **Stone special:** leap → land just short → single-target slam (`basic × 1.5`) → knockback **1 tile** along leap dir. Separate **`leapRange`** default **5** (not tied to aggro). Sprite hop; feet + shadow stay grounded.
-- **Build slices:** (A) leap + hit + knockback, `F` ungated if target in leap range → (B) charge + glow + gated `F` → (C) polish: dust, squash/stretch, **apex shadow shrink**.
+**Editor (done)**
+- Stone: `StoneSpecial` + `StoneSpecialFeel` + `CombatKnockback`; body SpriteRenderer + Animator on **Visual**; Shadow sibling; CommandCentre Minion Special wired.
 
 **Deferred**
-- PPC feel pass; same-Y sort flicker; hold-to-reveal-all bars.
-- Player dodge; minion/player death/defeat flow; actor-collision knockback wiring (until Stone special A).
-- Telegraph only when specials/AoE show up.
-- Other §5.2 juice (tilt / scale punch) — don’t stack with lunge.
-- SFX.
-- Stone special polish (dust / squash / apex shadow shrink); charge + ready glow.
+- Slice B: charge + ready glow + charge-gated `F`.
+- Slice C polish: dust, squash/stretch, apex shadow shrink.
+- PPC feel; hold-all-bars; dodge; death flow; SFX; Tab type filter on specials.
 
 ## Next step
-1. Phase 2 step 4 **slice A** — Stone leap + land hit + knockback (`F` while targeting in leap range). Proposed split when coding starts: `StoneSpecial` / `StoneSpecialFeel` / `CombatKnockback` + Special `F` input.
+1. Slice B when ready — special charge + ready glow + charge-gated `F`.
 

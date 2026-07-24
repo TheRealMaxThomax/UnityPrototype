@@ -48,6 +48,7 @@ public class MinionCommandManager : MonoBehaviour
         inputReader.SendCommandRequested += HandleSendCommand;
         inputReader.RecallRequested += HandleRecall;
         inputReader.TargetLockToggleRequested += HandleTargetLockToggle;
+        inputReader.SpecialRequested += HandleSpecial;
     }
 
     private void OnDisable()
@@ -55,6 +56,7 @@ public class MinionCommandManager : MonoBehaviour
         inputReader.SendCommandRequested -= HandleSendCommand;
         inputReader.RecallRequested -= HandleRecall;
         inputReader.TargetLockToggleRequested -= HandleTargetLockToggle;
+        inputReader.SpecialRequested -= HandleSpecial;
     }
 
     private void HandleSendCommand(Vector2 screenPosition)
@@ -101,5 +103,14 @@ public class MinionCommandManager : MonoBehaviour
     private void HandleTargetLockToggle()
     {
         IsTargetLockActive = !IsTargetLockActive;
+    }
+
+    // Slice A: every Stone with a valid in-range attack target leaps (charge gating later).
+    private void HandleSpecial()
+    {
+        foreach (StoneSpecial special in FindObjectsByType<StoneSpecial>(FindObjectsSortMode.None))
+        {
+            special.TrySpecial();
+        }
     }
 }

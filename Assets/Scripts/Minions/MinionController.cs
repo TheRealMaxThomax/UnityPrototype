@@ -26,6 +26,7 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float idleReturnTimeout = 10f;
 
     public MinionState CurrentState { get; private set; } = MinionState.Following;
+    public float AttackDamage => attackDamage;
 
     private Rigidbody2D rb;
     private HitStopLock hitStopLock;
@@ -37,6 +38,7 @@ public class MinionController : MonoBehaviour
     private float nextAttackReadyTime;
     private float idleTimer;
     private bool autoAggroEnabled;
+    private bool movementSuppressed;
     private float AttackInterval => 1f / Mathf.Max(0.01f, attackSpeed);
 
     private void Awake()
@@ -110,9 +112,38 @@ public class MinionController : MonoBehaviour
         return false;
     }
 
+    // Specials (e.g. StoneSpecial) read the current attack target without owning combat state.
+    public bool TryGetAttackTarget(out Health target)
+    {
+        if (CurrentState == MinionState.Attacking && attackTarget != null && !attackTarget.IsDead)
+        {
+            target = attackTarget;
+            return true;
+        }
+
+        target = null;
+        return false;
+    }
+
+    // Specials set this while they drive the Rigidbody (leap, etc.) so FixedUpdate doesn't steer.
+    public void SetMovementSuppressed(bool suppressed)
+    {
+        movementSuppressed = suppressed;
+        if (suppressed)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+    }
+
     private void FixedUpdate()
     {
         if (hitStopLock != null && hitStopLock.IsFrozen)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        if (movementSuppressed)
         {
             rb.linearVelocity = Vector2.zero;
             return;
