@@ -24,6 +24,8 @@ Scripts Max must manually add to a GameObject/prefab in the Unity Editor. Check 
 | `AttackTelegraph` | Only on enemies/bosses that need a warned special / AoE (not basic Rat melee). Assign **Telegraph Renderer** to a **child** SpriteRenderer (not the body). | Special wind-up has no warning circle. | Yes — logs if Telegraph Renderer unassigned. |
 | `EnemyAnimator` | Each enemy GameObject (same object as `Enemy`, e.g. `Rat`) — also needs an **`Animator`** with `IsMoving` / `MoveX` / `MoveY` (same blend-tree setup as Stone/Player) | Enemy stays on a static sprite / wrong facing when moving. | No — fails silently if `Animator` or parameters are missing/wrong. |
 | `CameraFollow` | `Main Camera` | No `Target` assigned: camera never moves. No `Bounds Min`/`Bounds Max` set (both left at default `(0,0)`): camera follows the Player with no clamping — fine for testing, but wide screens can then see past room edges. | Yes — logs a warning naming the GameObject if `Target` is unassigned, and a separate one-time warning if bounds are left at their default. |
+| `CameraShake` | `Main Camera` (same object as `CameraFollow`). Tune **Intensity** (default `0.12`) / **Duration** (default `0.12`). | Player takes damage but the view never shakes. | No — `ScreenShakeOnDamaged` warns if it can’t find this. |
+| `ScreenShakeOnDamaged` | `Player` (same object as `Health`). Optional: drag Main Camera’s `CameraShake` into **Camera Shake**; otherwise auto-finds on `Camera.main`. | Player takes damage / may flash, but no screen shake. | Yes — logs if no `CameraShake` found. |
 
 ## Non-script editor setup reminders
 

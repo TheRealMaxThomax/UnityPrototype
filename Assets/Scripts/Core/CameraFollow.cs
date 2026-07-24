@@ -13,11 +13,13 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private Vector2 boundsMax;
 
     private Camera cam;
+    private CameraShake cameraShake;
     private bool warnedNoBounds;
 
     private void Awake()
     {
         cam = GetComponent<Camera>();
+        cameraShake = GetComponent<CameraShake>();
     }
 
     private void LateUpdate()
@@ -30,6 +32,7 @@ public class CameraFollow : MonoBehaviour
         }
 
         Vector3 desired = new Vector3(target.position.x, target.position.y, transform.position.z);
+        Vector3 shakeOffset = cameraShake != null ? cameraShake.Offset : Vector3.zero;
 
         // Bounds left at their default (both zero) means "not set up yet" — follow without
         // clamping rather than snapping the camera to the origin.
@@ -43,7 +46,7 @@ public class CameraFollow : MonoBehaviour
                 warnedNoBounds = true;
             }
 
-            transform.position = desired;
+            transform.position = desired + shakeOffset;
             return;
         }
 
@@ -53,7 +56,7 @@ public class CameraFollow : MonoBehaviour
         float clampedX = ClampAxis(desired.x, boundsMin.x, boundsMax.x, halfWidth);
         float clampedY = ClampAxis(desired.y, boundsMin.y, boundsMax.y, halfHeight);
 
-        transform.position = new Vector3(clampedX, clampedY, desired.z);
+        transform.position = new Vector3(clampedX, clampedY, desired.z) + shakeOffset;
     }
 
     // Clamps the camera's center along one axis so its view never extends past [min, max].

@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 5456472450970353665}
   - component: {fileID: 6531665571779760175}
   - component: {fileID: 751126486019098795}
+  - component: {fileID: 442313553698756949}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -358,3 +359,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b01a1ff5a5b046246bd6c1a0d52fd365, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitStopLock
+--- !u!114 &442313553698756949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ea1b2ca95ed3b4cbaf000761734e90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenShakeOnDamaged
+  cameraShake: {fileID: 0}

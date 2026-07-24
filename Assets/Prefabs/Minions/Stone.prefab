@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 4166325242848920291}
   - component: {fileID: 2503743380851356953}
   - component: {fileID: 6886767665213710463}
-  - component: {fileID: 8465102063700836209}
   - component: {fileID: 6646552299051788729}
   - component: {fileID: 8934480611259966782}
+  - component: {fileID: 8465102063700836209}
   - component: {fileID: 6352381680031829926}
   - component: {fileID: 8382446809104538021}
   - component: {fileID: 1502781742345288682}
@@ -132,30 +132,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &8465102063700836209
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcf829e405e1e084f8ce191d59840665, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MinionController
-  followTarget: {fileID: 0}
-  moveSpeed: 4
-  followStopDistance: 1
-  commandStopDistance: 0.2
-  attackDamage: 2
-  attackRange: 1.2
-  attackSpeed: 0.4
-  aggroRange: 2
-  enemyLayerMask:
-    serializedVersion: 2
-    m_Bits: 256
-  idleReturnTimeout: 10
 --- !u!58 &6646552299051788729
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -214,6 +190,30 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8465102063700836209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf829e405e1e084f8ce191d59840665, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionController
+  followTarget: {fileID: 0}
+  moveSpeed: 4
+  followStopDistance: 1
+  commandStopDistance: 0.2
+  attackDamage: 2
+  attackRange: 1.2
+  attackSpeed: 0.3
+  aggroRange: 5
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  idleReturnTimeout: 10
 --- !u!114 &6352381680031829926
 MonoBehaviour:
   m_ObjectHideFlags: 0

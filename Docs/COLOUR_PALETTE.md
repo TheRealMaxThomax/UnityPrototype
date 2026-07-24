@@ -8,7 +8,7 @@
 | | Use for |
 |---|---|
 | **Muted** | Bodies, walls, cloth, armour, HP bars, most of the world |
-| **Loud** | Hit sparks, telegraphs, Essence/Relic glow, element *special* peaks |
+| **Loud** | Hit sparks, telegraphs, Essence/Relic glow, element *special* peaks, minion **ready-special outline** (type colour — Stone orange, Ice blue, etc.) |
 
 - Pick colours only from the master strip.
 - Shade with **darker swatches on the same row** (grey row = steel/armour/Rat, not universal shadow).

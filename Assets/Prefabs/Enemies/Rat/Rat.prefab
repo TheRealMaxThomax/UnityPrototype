@@ -308,7 +308,7 @@ MonoBehaviour:
   aggroRange: 5
   attackRange: 1.2
   attackDamage: 1
-  attackSpeed: 0.375
+  attackSpeed: 0.3
   targetLayerMask:
     serializedVersion: 2
     m_Bits: 192
@@ -469,7 +469,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: dc1772e11f4bdea45aa09abc486c2dd8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 05b8c6c35c088d943b40c81abd6f5e89, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
