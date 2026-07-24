@@ -257,3 +257,5 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-24`: Rat bite spark shipped — `bite_hit_spark` prefab (8×8 single-clip) on Rat’s `HitSparkOnAttack`. Basic hit sparks stay ≤8×8; Sorting Layer `Characters` / Order `10` required for visibility.
 - `2026-07-24`: Basic attack polish — picked **tiny lunge** (`AttackLunge` feel script) from §5.2 optional juice; wired on minion/enemy hit path.
 - `2026-07-24`: Local hit-stop — `HitStopLock` + `HitStopOnAttack` freezes attacker+victim only (no global `timeScale`), for swarm-safe impact weight.
+- `2026-07-24`: Combat facing — minions/enemies face their attack (chase) target while standing still via `TryGetCombatFaceDirection`.
+- `2026-07-24`: Ground blob shadows — Sorting Layer `Shadows` under `Characters`. Round `basic_shadow` on Player/Stone; Rat uses `DirectionalShadow` swapping `rat_shadow_x` / `rat_shadow_y` with tunable vertical offset. Rotation swap rejected (looked bad under PPC).

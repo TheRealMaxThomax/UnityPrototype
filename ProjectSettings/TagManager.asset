@@ -47,6 +47,9 @@ TagManager:
   - name: Walls
     uniqueID: 552207587
     locked: 0
+  - name: Shadows
+    uniqueID: 2849492923
+    locked: 0
   - name: Characters
     uniqueID: 431559749
     locked: 0
