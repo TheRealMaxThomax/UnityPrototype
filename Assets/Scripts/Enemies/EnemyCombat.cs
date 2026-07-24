@@ -26,6 +26,7 @@ public class EnemyCombat : MonoBehaviour
     private Rigidbody2D rb;
     private Health selfHealth;
     private HitStopLock hitStopLock;
+    private StunState stunState;
     private HitSparkOnAttack hitSparkOnAttack;
     private AttackLunge attackLunge;
     private HitStopOnAttack hitStopOnAttack;
@@ -38,6 +39,7 @@ public class EnemyCombat : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         selfHealth = GetComponent<Health>();
         hitStopLock = GetComponent<HitStopLock>();
+        stunState = GetComponent<StunState>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         attackLunge = GetComponent<AttackLunge>();
         hitStopOnAttack = GetComponent<HitStopOnAttack>();
@@ -65,6 +67,13 @@ public class EnemyCombat : MonoBehaviour
         }
 
         if (hitStopLock != null && hitStopLock.IsFrozen)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        // Stun outlasts knockback hit-stop — keep target, just don't chase/bite until it ends.
+        if (stunState != null && stunState.IsStunned)
         {
             rb.linearVelocity = Vector2.zero;
             return;

@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 2457862227135069325}
   - component: {fileID: 7382701341270959651}
   - component: {fileID: 8074355443466362155}
+  - component: {fileID: 977501863693039420}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -448,6 +449,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteHopFeel
   visual: {fileID: 8155417134238425949}
+--- !u!114 &977501863693039420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4260495636611544c86df664189bfe0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StunState
 --- !u!1 &5371496101886081809
 GameObject:
   m_ObjectHideFlags: 0

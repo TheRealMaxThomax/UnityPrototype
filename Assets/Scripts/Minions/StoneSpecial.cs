@@ -14,6 +14,7 @@ public class StoneSpecial : MonoBehaviour
     [SerializeField] private float specialDamageMultiplier = 1.5f;
     [SerializeField] private float leapDuration = 0.35f;
     [SerializeField] private float hopHeight = 0.75f;
+    [SerializeField] private float stunDuration = 0.5f;
 
     public bool IsBusy { get; private set; }
 
@@ -115,10 +116,28 @@ public class StoneSpecial : MonoBehaviour
             hitSparkOnAttack?.Play(target, landPos);
             hitStopOnAttack?.Play(target);
             combatKnockback?.ApplyTo(target, leapDir);
+            ApplyStun(target);
         }
 
         IsBusy = false;
         minion.SetMovementSuppressed(false);
         leapRoutine = null;
+    }
+
+    private void ApplyStun(Health target)
+    {
+        if (stunDuration <= 0f) return;
+
+        StunState stun = target.GetComponent<StunState>();
+        if (stun == null)
+        {
+            Debug.LogWarning(
+                $"StoneSpecial on '{name}' slammed '{target.name}' but that target has no StunState — " +
+                "add StunState on the victim so the special can stun.",
+                target);
+            return;
+        }
+
+        stun.Apply(stunDuration);
     }
 }

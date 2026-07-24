@@ -253,6 +253,7 @@ MonoBehaviour:
   specialDamageMultiplier: 1.5
   leapDuration: 0.35
   hopHeight: 2
+  stunDuration: 1
 --- !u!114 &1415869291889093297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265,9 +266,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec9e1d3ed44cc474b8f775c20fe7d702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatKnockback
-  distance: 1
+  distance: 3
   duration: 0.12
-  knockupHeight: 0.8
+  knockupHeight: 1
 --- !u!114 &7478700042095895440
 MonoBehaviour:
   m_ObjectHideFlags: 0

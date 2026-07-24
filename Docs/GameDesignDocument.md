@@ -55,9 +55,9 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 | Type | Theme | Combat special (player-fired when charged) | Area gate example |
 |---|---|---|---|
-| Stone | Tank/breaker | Leap slam → knockback (single target; AoE later via upgrades) | Break stone walls (~5 needed) |
+| Stone | Tank/breaker | Leap slam → knockback/knockup + short stun (single target; AoE later via upgrades) | Break stone walls (~5 needed) |
 | Fire | DoT/burn | Applies burning effect | Burn vine blockages (~10 needed) |
-| Ice | Utility/control | Slows enemies | Freeze water so the player can walk across (~15 needed) |
+| Ice | Utility/control | Slows enemy **move speed + attack speed** | Freeze water so the player can walk across (~15 needed) |
 | Lightning | Chain damage | Ricochets to nearby enemies (chain count scales with upgrade level) | TBD |
 | Nature | Sustain | Lifesteal on hit | TBD |
 
@@ -72,14 +72,17 @@ All minions share the same basic attack; the special move is what differentiates
 - **Must have a combat target** to fire — if a minion isn’t targeting an enemy, it doesn’t use its special on that press.
 - **Area gates are separate** from charged combat specials. Wall-break / vine-burn / water-freeze (etc.) may use their own interaction or custom animation later — they do **not** consume or share special charge.
 
-**Stone special (locked 2026-07-24):**
+**Stone special (locked 2026-07-24; stun added 2026-07-25):**
 - **Move:** big leap toward the current attack target, land **just short** of them, slam that **single** enemy (AoE radius = later upgrade, not v1).
 - **Damage:** `basicDamage × specialDamageMultiplier` (default multiplier **1.5**, tunable; upgrades can raise e.g. to 2.0). Scales with basic-damage upgrades so the special doesn’t fall behind.
 - **Knockback:** scripted shove **1 tile** (tunable on attacker `CombatKnockback`), direction = **away from Stone along the leap direction**, plus tunable **knockup** (sprite hop / shadow stays grounded — same Visual pattern as the leap).
+- **Stun:** short post-hit stun (can’t move or attack) after the slam — special-only, not on basics. Default duration short (~0.5s tunable); longer stun = future upgrade. Distinct from shove-window `HitStopLock` freeze (that only covers the knockback itself).
 - **Leap range:** separate tunable (`leapRange`), **not** hard-tied to `aggroRange` or `attackRange`. Default **5** (same starting number as current Stone aggro — retune independently later).
-- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Requires a **Visual** child (body SpriteRenderer + Animator) with **Shadow** as sibling. No required rock-overlay art for the slam — leap/land is the tell.
-- **Build order for Stone special:** (A) ~~leap + land hit + knockback~~ **done / playable**; (B) charge + ready glow + real charge-gated `F`; (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
-- **Deferred polish (do not block B):** dust puff on land, squash/stretch, apex shadow shrink, ready outline glow (with charge system).
+- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Requires a **Visual** child (body SpriteRenderer + Animator) with **Shadow** as sibling. No required rock-overlay art for the slam — leap/land is the tell. Stars/stun VFX deferred to Slice B with charge/glow.
+- **Build order for Stone special:** (A) ~~leap + land hit + knockback~~ **done / playable**; (A2) short stun on slam; (B) charge + ready glow + real charge-gated `F` (+ stun stars VFX); (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
+- **Deferred polish (do not block B):** dust puff on land, squash/stretch, apex shadow shrink, ready outline glow (with charge system), stun stars overlay.
+
+**Ice special (intent locked 2026-07-25 — not built yet):** combat special slows both **movement speed** and **attack speed** (not move-only). Area gate (freeze water) stays separate from the combat special.
 
 ### 4.3 Minion Upgrades
 - Each minion type has 5 upgrade levels (per-type, not global), e.g., Lightning ricochet count increases by 1 per level (1 → 5 ricochets).
@@ -194,7 +197,9 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
-- [x] Stone special move — **resolved 2026-07-24** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir + knockup hop, separate `leapRange` default 5. **Slice A playable.** Slice B = charge/glow next. Polish later: dust, squash/stretch, apex shadow shrink.
+- [x] Stone special move — **resolved 2026-07-24 / stun 2026-07-25** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir + knockup hop + **short stun**, separate `leapRange` default 5. **Slice A playable; A2 = stun next; Slice B = charge/glow + stun stars.** Polish later: dust, squash/stretch, apex shadow shrink.
+- [x] Ice combat special slow — **intent locked 2026-07-25** (Section 4.2): slows enemy **move speed + attack speed**. Not built yet.
+- [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
 - [ ] Minion-type unlock tied to main boss or mid-boss of each area?
 - [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?).
@@ -282,3 +287,5 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-24`: Locked Stone special (Section 4.2 / §5.2) — leap slam land-just-short, single target, `basic × 1.5` damage, 1-tile knockback along leap dir, separate `leapRange` default 5 (not tied to aggro). Slice A = leap+hit+knockback with ungated `F`; then charge/glow; polish later (dust, squash/stretch, apex shadow shrink). Rock overlay not required.
 - `2026-07-24`: Stone special **slice A playable** — `StoneSpecial`, attacker-side `CombatKnockback` (`distance`/`duration`/`knockupHeight`), shared `SpriteHopState`/`SpriteHopFeel`, `MinionSpecial` (`F`). Knockup uses same Visual-child hop as leap. `CombatKnockback` on attacker only (not every enemy).
 - `2026-07-24`: Locked **Visual child** convention for hop/knockup characters (body SpriteRenderer + Animator on `Visual`; Shadow sibling). `MinionAnimator`/`EnemyAnimator`/`HitStopLock`/`DirectionalShadow` find Animator on Visual; `DirectionalShadow` rejects body renderer refs (would paint rat as a second shadow).
+- `2026-07-25`: `DamageFlash` resolves body on Visual child (skips Shadow) — flash worked again after Visual-child move.
+- `2026-07-25`: Locked Stone special **+ short stun** (special-only; longer stun = future upgrade). Ice special intent = slow **move + attack speed**. Special status stacking (refresh vs stack) left open in §11. Build order: A2 stun → Slice B charge/glow (+ stun stars VFX).

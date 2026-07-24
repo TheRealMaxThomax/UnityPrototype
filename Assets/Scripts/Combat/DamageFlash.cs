@@ -1,8 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
-// Feel-only: white (or tinted) flash on the victim's SpriteRenderer when Health.Damaged fires.
+// Feel-only: white (or tinted) flash on the victim's body SpriteRenderer when Health.Damaged fires.
 // Never writes gameplay truth. Overlapping hits restart the flash timer.
+// Body may live on a Visual child (SpriteHop convention) — auto-find skips Shadow / BlobShadow.
 [RequireComponent(typeof(Health))]
 public class DamageFlash : MonoBehaviour
 {
@@ -17,17 +18,13 @@ public class DamageFlash : MonoBehaviour
     private void Awake()
     {
         health = GetComponent<Health>();
-
-        if (targetRenderer == null)
-        {
-            targetRenderer = GetComponent<SpriteRenderer>();
-        }
+        ResolveTargetRenderer();
 
         if (targetRenderer == null)
         {
             Debug.LogWarning(
-                $"DamageFlash on '{name}' has no SpriteRenderer — add one on this GameObject " +
-                "or assign Target Renderer in the Inspector.",
+                $"DamageFlash on '{name}' has no body SpriteRenderer — add one on this GameObject " +
+                "or a Visual child (not Shadow), or assign Target Renderer in the Inspector.",
                 this);
             return;
         }
@@ -85,5 +82,47 @@ public class DamageFlash : MonoBehaviour
         {
             targetRenderer.color = originalColor;
         }
+    }
+
+    private void ResolveTargetRenderer()
+    {
+        // Old Inspector refs can still point at Shadow after the Visual-child move — reject those.
+        if (targetRenderer != null && IsShadowObject(targetRenderer.gameObject))
+        {
+            Debug.LogWarning(
+                $"DamageFlash on '{name}' had Target Renderer pointing at '{targetRenderer.gameObject.name}' " +
+                "(shadow) — rebinding to the body Visual so the flash tints the character, not the blob.",
+                this);
+            targetRenderer = null;
+        }
+
+        if (targetRenderer != null) return;
+
+        targetRenderer = GetComponent<SpriteRenderer>();
+        if (targetRenderer != null && IsShadowObject(targetRenderer.gameObject))
+        {
+            targetRenderer = null;
+        }
+
+        if (targetRenderer != null) return;
+
+        targetRenderer = FindBodyRenderer();
+    }
+
+    private SpriteRenderer FindBodyRenderer()
+    {
+        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (renderer.transform == transform) continue;
+            if (IsShadowObject(renderer.gameObject)) continue;
+            return renderer;
+        }
+
+        return null;
+    }
+
+    private static bool IsShadowObject(GameObject go)
+    {
+        return go != null && (go.name == "Shadow" || go.name == "BlobShadow");
     }
 }
