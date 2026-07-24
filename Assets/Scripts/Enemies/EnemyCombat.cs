@@ -25,8 +25,10 @@ public class EnemyCombat : MonoBehaviour
 
     private Rigidbody2D rb;
     private Health selfHealth;
+    private HitStopLock hitStopLock;
     private HitSparkOnAttack hitSparkOnAttack;
     private AttackLunge attackLunge;
+    private HitStopOnAttack hitStopOnAttack;
     private Health attackTarget;
     private float nextAttackReadyTime;
     private float AttackInterval => 1f / Mathf.Max(0.01f, attackSpeed);
@@ -35,8 +37,10 @@ public class EnemyCombat : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         selfHealth = GetComponent<Health>();
+        hitStopLock = GetComponent<HitStopLock>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         attackLunge = GetComponent<AttackLunge>();
+        hitStopOnAttack = GetComponent<HitStopOnAttack>();
 
         if (targetLayerMask.value == 0)
         {
@@ -55,6 +59,12 @@ public class EnemyCombat : MonoBehaviour
     private void FixedUpdate()
     {
         if (selfHealth != null && selfHealth.IsDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        if (hitStopLock != null && hitStopLock.IsFrozen)
         {
             rb.linearVelocity = Vector2.zero;
             return;
@@ -126,7 +136,25 @@ public class EnemyCombat : MonoBehaviour
         attackTarget.TakeDamage(attackDamage, rb.position);
         hitSparkOnAttack?.Play(attackTarget, rb.position);
         attackLunge?.Play(attackTarget.transform.position);
+        hitStopOnAttack?.Play(attackTarget);
         nextAttackReadyTime = Time.time + AttackInterval;
+    }
+
+    // Feel scripts (EnemyAnimator) read this so facing tracks the chase/attack target while standing still.
+    public bool TryGetCombatFaceDirection(out Vector2 direction)
+    {
+        if ((CurrentState == CombatState.Chase || CurrentState == CombatState.Attacking)
+            && IsTargetValid(attackTarget))
+        {
+            direction = (Vector2)attackTarget.transform.position - rb.position;
+            if (direction.sqrMagnitude > 0.0001f)
+            {
+                return true;
+            }
+        }
+
+        direction = default;
+        return false;
     }
 
     private void ClearTargetAndIdle()

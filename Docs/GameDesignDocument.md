@@ -256,3 +256,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-22`: Phase 2 step 3 playable — shared `EnemyCombat` chase→hit (no telegraph on basics; `AttackTelegraph` reserved for specials/AoE). Attacker-side `HitSparkOnAttack`; `attackSpeed` replaces cooldown; mini bars World Space + UI fillAmount. Screen-space bars tried and rejected.
 - `2026-07-24`: Rat bite spark shipped — `bite_hit_spark` prefab (8×8 single-clip) on Rat’s `HitSparkOnAttack`. Basic hit sparks stay ≤8×8; Sorting Layer `Characters` / Order `10` required for visibility.
 - `2026-07-24`: Basic attack polish — picked **tiny lunge** (`AttackLunge` feel script) from §5.2 optional juice; wired on minion/enemy hit path.
+- `2026-07-24`: Local hit-stop — `HitStopLock` + `HitStopOnAttack` freezes attacker+victim only (no global `timeScale`), for swarm-safe impact weight.

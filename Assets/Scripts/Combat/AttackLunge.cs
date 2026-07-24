@@ -13,6 +13,7 @@ public class AttackLunge : MonoBehaviour
     [SerializeField] private float returnDuration = 0.08f;
 
     private Rigidbody2D rb;
+    private HitStopLock hitStopLock;
     private Coroutine lungeRoutine;
     private Vector2 lungeHome;
     private Vector3 visualRestLocal;
@@ -23,6 +24,8 @@ public class AttackLunge : MonoBehaviour
         {
             visual = transform;
         }
+
+        hitStopLock = GetComponent<HitStopLock>();
 
         // Only drive physics when lunging the root body — a sprite child uses localPosition only.
         if (visual == transform)
@@ -74,6 +77,12 @@ public class AttackLunge : MonoBehaviour
         }
 
         SetLungePosition(peak);
+
+        // Hold the strike pose for local hit-stop (pair freeze) so impact reads, then ease back.
+        while (hitStopLock != null && hitStopLock.IsFrozen)
+        {
+            yield return null;
+        }
 
         float returnSeconds = Mathf.Max(0.0001f, returnDuration);
         elapsed = 0f;

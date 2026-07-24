@@ -19,6 +19,8 @@ GameObject:
   - component: {fileID: 1502781742345288682}
   - component: {fileID: 2418395631767718984}
   - component: {fileID: -771703881158678320}
+  - component: {fileID: -5399105405481191863}
+  - component: {fileID: 4780705097619932484}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -286,6 +288,31 @@ MonoBehaviour:
   distance: 0.2
   outDuration: 0.04
   returnDuration: 0.08
+--- !u!114 &-5399105405481191863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01a1ff5a5b046246bd6c1a0d52fd365, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStopLock
+--- !u!114 &4780705097619932484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 700b3893764afed498e484128e7c1534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStopOnAttack
+  duration: 0.05
 --- !u!1001 &6711018204706744079
 PrefabInstance:
   m_ObjectHideFlags: 0

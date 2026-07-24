@@ -1,6 +1,7 @@
 using UnityEngine;
 
 // Feel-only: reads Rigidbody2D velocity and drives Idle/Walk + facing (MoveX/MoveY).
+// While MinionController is Attacking, faces the attack target even when standing still.
 // Never writes gameplay truth — passive single-file exception (no input layer).
 // Idle art = first frame of each walk direction (Animator Idle blend tree); no flipX.
 [RequireComponent(typeof(Rigidbody2D))]
@@ -15,6 +16,7 @@ public class MinionAnimator : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator animator;
+    private MinionController minionController;
     private float lastMoveX;
     private float lastMoveY = -1f; // default face down
 
@@ -22,6 +24,7 @@ public class MinionAnimator : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        minionController = GetComponent<MinionController>();
     }
 
     private void Update()
@@ -31,22 +34,31 @@ public class MinionAnimator : MonoBehaviour
 
         animator.SetBool(IsMovingHash, isMoving);
 
-        if (isMoving)
+        if (minionController != null
+            && minionController.TryGetCombatFaceDirection(out Vector2 combatDirection))
         {
-            // Cardinal facing: pick the stronger axis so diagonals don't blend weirdly.
-            if (Mathf.Abs(velocity.x) > Mathf.Abs(velocity.y))
-            {
-                lastMoveX = velocity.x > 0f ? 1f : -1f;
-                lastMoveY = 0f;
-            }
-            else
-            {
-                lastMoveX = 0f;
-                lastMoveY = velocity.y > 0f ? 1f : -1f;
-            }
+            ApplyCardinalFacing(combatDirection);
+        }
+        else if (isMoving)
+        {
+            ApplyCardinalFacing(velocity);
         }
 
         animator.SetFloat(MoveXHash, lastMoveX);
         animator.SetFloat(MoveYHash, lastMoveY);
+    }
+
+    private void ApplyCardinalFacing(Vector2 direction)
+    {
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+        {
+            lastMoveX = direction.x > 0f ? 1f : -1f;
+            lastMoveY = 0f;
+        }
+        else
+        {
+            lastMoveX = 0f;
+            lastMoveY = direction.y > 0f ? 1f : -1f;
+        }
     }
 }

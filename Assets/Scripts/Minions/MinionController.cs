@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Orchestrator: owns minion state + movement tunables and the gameplay outcome (velocity + damage).
-// No input layer (commands come from MinionCommandManager). Hit feel: sibling HitSparkOnAttack / AttackLunge.
+// No input layer (commands come from MinionCommandManager). Hit feel: HitSparkOnAttack / AttackLunge / HitStopOnAttack.
 [RequireComponent(typeof(Rigidbody2D))]
 public class MinionController : MonoBehaviour
 {
@@ -28,8 +28,10 @@ public class MinionController : MonoBehaviour
     public MinionState CurrentState { get; private set; } = MinionState.Following;
 
     private Rigidbody2D rb;
+    private HitStopLock hitStopLock;
     private HitSparkOnAttack hitSparkOnAttack;
     private AttackLunge attackLunge;
+    private HitStopOnAttack hitStopOnAttack;
     private Vector2 commandTarget;
     private Health attackTarget;
     private float nextAttackReadyTime;
@@ -40,8 +42,10 @@ public class MinionController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        hitStopLock = GetComponent<HitStopLock>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         attackLunge = GetComponent<AttackLunge>();
+        hitStopOnAttack = GetComponent<HitStopOnAttack>();
 
         if (enemyLayerMask.value == 0)
         {
@@ -90,8 +94,30 @@ public class MinionController : MonoBehaviour
         CurrentState = MinionState.Attacking;
     }
 
+    // Feel scripts (MinionAnimator) read this so Idle facing tracks the attack target while standing still.
+    public bool TryGetCombatFaceDirection(out Vector2 direction)
+    {
+        if (CurrentState == MinionState.Attacking && attackTarget != null && !attackTarget.IsDead)
+        {
+            direction = (Vector2)attackTarget.transform.position - rb.position;
+            if (direction.sqrMagnitude > 0.0001f)
+            {
+                return true;
+            }
+        }
+
+        direction = default;
+        return false;
+    }
+
     private void FixedUpdate()
     {
+        if (hitStopLock != null && hitStopLock.IsFrozen)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         switch (CurrentState)
         {
             case MinionState.Following:
@@ -197,6 +223,7 @@ public class MinionController : MonoBehaviour
         attackTarget.TakeDamage(attackDamage, rb.position);
         hitSparkOnAttack?.Play(attackTarget, rb.position);
         attackLunge?.Play(attackTarget.transform.position);
+        hitStopOnAttack?.Play(attackTarget);
         nextAttackReadyTime = Time.time + AttackInterval;
     }
 

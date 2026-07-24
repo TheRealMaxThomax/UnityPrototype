@@ -21,6 +21,8 @@ GameObject:
   - component: {fileID: 6560501972600906204}
   - component: {fileID: 5233085604943509420}
   - component: {fileID: -7766705716293982139}
+  - component: {fileID: 8382969170336127232}
+  - component: {fileID: -1300231001799418663}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -342,6 +344,31 @@ MonoBehaviour:
   distance: 0.2
   outDuration: 0.04
   returnDuration: 0.08
+--- !u!114 &8382969170336127232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01a1ff5a5b046246bd6c1a0d52fd365, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStopLock
+--- !u!114 &-1300231001799418663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 700b3893764afed498e484128e7c1534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStopOnAttack
+  duration: 0.05
 --- !u!1001 &6289143724985154910
 PrefabInstance:
   m_ObjectHideFlags: 0
