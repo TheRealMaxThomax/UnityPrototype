@@ -4,22 +4,22 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## Last session (2026-07-25)
 
-Phase 2 Stone special **A + A2 stun** playable. Slice B planned / logged — not built yet.
+Phase 2 Stone special **A → B2 playable** — leap/knock/stun, charge + ready outline, gated `F`, stun stars (spin anim; bob left at 0).
 
 **Built**
 
-- Damage flash (Visual-child fix), `StunState`, Stone slam stun, knockback/knockup.
+- Stone special package (charge, outline, slam CC, stun stars).
+- Shared Visual-child hop, knockback, flash fix, etc.
 
-**Logged (GDD) — Slice B + art**
+**Deferred (Stone Slice C polish — don’t block Phase 2)**
 
-- All minion types: **shared base sprite sheet/anim**; per-type **recolour** (optional horns later).
-- Slice B: `MinionSpecialCharge` + charge-gated `F` + consume on leap start + custom **Shader Graph** ready outline (glow only when full).
-- B2: stun stars. Later: charge bar with hold-to-reveal-all HP.
+- Landing dust, squash/stretch, apex shadow shrink.
 
-**Deferred**
+**Phase 2 still open (GDD §9)**
 
-- Slice B implement; B2 stun stars; Slice C polish; Tab filter; etc.
+- Player dodge, minion death/loss, telegraphed enemy/special attacks, first mini-boss.
+- Also later: hold-all-bars (+ charge bar), Tab type filter, SFX, PPC shimmer.
 
 ## Next step
 
-1. Implement Slice B — charge → gate `F` → Shader Graph ready outline.
+1. Pick next Phase 2 system — likely **player dodge** or **minion death** (one hard system at a time).

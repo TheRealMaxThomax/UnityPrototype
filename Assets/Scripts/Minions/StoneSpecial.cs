@@ -1,9 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-// Orchestrator: Stone leap slam special. Slice A — F (via MinionCommandManager) calls TrySpecial
-// whenever this Stone has a live attack target within leapRange (charge gating comes later).
-// Tunables live here. Sibling SpriteHopState is written during the leap for SpriteHopFeel.
+// Orchestrator: Stone leap slam special. F calls TrySpecial when charged + target in leapRange.
+// Consumes MinionSpecialCharge when the leap starts. Tunables live here.
 [RequireComponent(typeof(MinionController))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteHopState))]
@@ -21,6 +20,7 @@ public class StoneSpecial : MonoBehaviour
     private MinionController minion;
     private Rigidbody2D rb;
     private SpriteHopState hopState;
+    private MinionSpecialCharge specialCharge;
     private HitSparkOnAttack hitSparkOnAttack;
     private HitStopOnAttack hitStopOnAttack;
     private CombatKnockback combatKnockback;
@@ -31,6 +31,7 @@ public class StoneSpecial : MonoBehaviour
         minion = GetComponent<MinionController>();
         rb = GetComponent<Rigidbody2D>();
         hopState = GetComponent<SpriteHopState>();
+        specialCharge = GetComponent<MinionSpecialCharge>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         hitStopOnAttack = GetComponent<HitStopOnAttack>();
         combatKnockback = GetComponent<CombatKnockback>();
@@ -39,6 +40,13 @@ public class StoneSpecial : MonoBehaviour
         {
             Debug.LogWarning(
                 $"StoneSpecial on '{name}' has no CombatKnockback — add it on Stone so the slam can shove.",
+                this);
+        }
+
+        if (specialCharge == null)
+        {
+            Debug.LogWarning(
+                $"StoneSpecial on '{name}' has no MinionSpecialCharge — add it so F stays charge-gated.",
                 this);
         }
     }
@@ -56,10 +64,11 @@ public class StoneSpecial : MonoBehaviour
         minion?.SetMovementSuppressed(false);
     }
 
-    // Returns true if the leap started. False if busy / no target / out of range / dead target.
+    // Returns true if the leap started. False if busy / not charged / no target / out of range.
     public bool TrySpecial()
     {
         if (IsBusy) return false;
+        if (specialCharge == null || !specialCharge.IsReady) return false;
         if (!minion.TryGetAttackTarget(out Health target)) return false;
         if (target == null || target.IsDead) return false;
 
@@ -84,6 +93,7 @@ public class StoneSpecial : MonoBehaviour
             landPos = start + leapDir * landDistance;
         }
 
+        specialCharge.Consume();
         leapRoutine = StartCoroutine(LeapRoutine(target, start, landPos, leapDir));
         return true;
     }

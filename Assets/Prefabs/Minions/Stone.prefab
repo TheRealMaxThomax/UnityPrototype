@@ -23,6 +23,8 @@ GameObject:
   - component: {fileID: 1415869291889093297}
   - component: {fileID: 7478700042095895440}
   - component: {fileID: 2843381296185809977}
+  - component: {fileID: 8889819550168856295}
+  - component: {fileID: 6413623357487923421}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -251,7 +253,7 @@ MonoBehaviour:
   leapRange: 5
   landStopDistance: 0.6
   specialDamageMultiplier: 1.5
-  leapDuration: 0.35
+  leapDuration: 0.5
   hopHeight: 2
   stunDuration: 1
 --- !u!114 &1415869291889093297
@@ -294,6 +296,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteHopFeel
   visual: {fileID: 879256690410867484}
+--- !u!114 &8889819550168856295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a25a7e73e66e174cbf6da9e9a221b0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialCharge
+  hitsToFull: 1
+--- !u!114 &6413623357487923421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2139c5e50e1024c93e3769340308de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialReadyFeel
+  targetRenderer: {fileID: 0}
+  outlineMaterial: {fileID: 2100000, guid: d4a8f1c23e5b47a09c6e8d2f1b4a7c35, type: 2}
+  outlineColor: {r: 1, g: 0.60784316, b: 0.30980393, a: 1}
+  outlineWidthPixels: 1
 --- !u!1 &6187309129148949730
 GameObject:
   m_ObjectHideFlags: 0

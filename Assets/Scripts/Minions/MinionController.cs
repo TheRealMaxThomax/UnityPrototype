@@ -33,6 +33,7 @@ public class MinionController : MonoBehaviour
     private HitSparkOnAttack hitSparkOnAttack;
     private AttackLunge attackLunge;
     private HitStopOnAttack hitStopOnAttack;
+    private MinionSpecialCharge specialCharge;
     private Vector2 commandTarget;
     private Health attackTarget;
     private float nextAttackReadyTime;
@@ -48,6 +49,7 @@ public class MinionController : MonoBehaviour
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         attackLunge = GetComponent<AttackLunge>();
         hitStopOnAttack = GetComponent<HitStopOnAttack>();
+        specialCharge = GetComponent<MinionSpecialCharge>();
 
         if (enemyLayerMask.value == 0)
         {
@@ -255,6 +257,7 @@ public class MinionController : MonoBehaviour
         hitSparkOnAttack?.Play(attackTarget, rb.position);
         attackLunge?.Play(attackTarget.transform.position);
         hitStopOnAttack?.Play(attackTarget);
+        specialCharge?.RegisterHit();
         nextAttackReadyTime = Time.time + AttackInterval;
     }
 
