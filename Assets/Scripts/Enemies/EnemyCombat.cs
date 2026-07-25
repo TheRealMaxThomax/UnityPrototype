@@ -73,9 +73,15 @@ public class EnemyCombat : MonoBehaviour
         }
 
         // Stun outlasts knockback hit-stop — keep target, just don't chase/bite until it ends.
+        // Pause basic attack cooldown while stunned (fair middle: doesn't reset, doesn't keep ticking).
         if (stunState != null && stunState.IsStunned)
         {
             rb.linearVelocity = Vector2.zero;
+            if (nextAttackReadyTime > Time.time)
+            {
+                nextAttackReadyTime += Time.fixedDeltaTime;
+            }
+
             return;
         }
 

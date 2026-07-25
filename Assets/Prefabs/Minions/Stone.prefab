@@ -25,6 +25,8 @@ GameObject:
   - component: {fileID: 2843381296185809977}
   - component: {fileID: 8889819550168856295}
   - component: {fileID: 6413623357487923421}
+  - component: {fileID: 4011926158821595887}
+  - component: {fileID: 1248762512515634757}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -47,7 +49,7 @@ Transform:
   m_Children:
   - {fileID: 515794421359688271}
   - {fileID: 242920072475366169}
-  - {fileID: 879256690410867484}
+  - {fileID: 109495042574386878}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &6886767665213710463
@@ -253,6 +255,7 @@ MonoBehaviour:
   leapRange: 5
   landStopDistance: 0.6
   specialDamageMultiplier: 1.5
+  windupDuration: 0.15
   leapDuration: 0.5
   hopHeight: 2
   stunDuration: 1
@@ -325,6 +328,84 @@ MonoBehaviour:
   outlineMaterial: {fileID: 2100000, guid: d4a8f1c23e5b47a09c6e8d2f1b4a7c35, type: 2}
   outlineColor: {r: 1, g: 0.60784316, b: 0.30980393, a: 1}
   outlineWidthPixels: 1
+--- !u!114 &4011926158821595887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3dfe79b418bbaa4fa23d4e7d5ac6f67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoneLeapFeel
+  visual: {fileID: 0}
+  apexScaleX: 0.94
+  apexScaleY: 1.2
+  landSquashX: 1.08
+  landSquashY: 0.8
+  landSquashDuration: 0.2
+--- !u!114 &1248762512515634757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11e77f8737106b4aa4c4d5faacdc2f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HopShadowFeel
+  shadow: {fileID: 0}
+  apexShadowScale: 0.55
+--- !u!1 &4986071388802160964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 109495042574386878}
+  - component: {fileID: 755024746626496903}
+  m_Layer: 7
+  m_Name: SortAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &109495042574386878
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4986071388802160964}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 879256690410867484}
+  m_Father: {fileID: 4166325242848920291}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &755024746626496903
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4986071388802160964}
+  m_Enabled: 1
+  m_SortingLayerID: 431559749
+  m_SortingLayer: 4
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &6187309129148949730
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,12 +432,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6187309129148949730}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4166325242848920291}
+  m_Father: {fileID: 109495042574386878}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4587923842162944539
 SpriteRenderer:

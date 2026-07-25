@@ -4,22 +4,26 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## Last session (2026-07-25)
 
-Phase 2 Stone special **A → B2 playable** — leap/knock/stun, charge + ready outline, gated `F`, stun stars (spin anim; bob left at 0).
+Phase 2 Stone special **A → C1 playable** (dust = C2 next).
 
-**Built**
+**Built / verified**
 
-- Stone special package (charge, outline, slam CC, stun stars).
-- Shared Visual-child hop, knockback, flash fix, etc.
+- Stone special: charge, ready outline, gated `F`, slam knockback/knockup/stun, stun stars.
+- Leap feel: windup crouch (default 0.15s) → stretch → land squash (`StoneLeapFeel`). Squash = leap-only.
+- `HopShadowFeel`: shadow shrinks with hop height (leap + knockup); peak from `SpriteHopState.PeakHeight` (automatic). Apex Shadow Scale tunable.
+- `SortAnchor` + Sorting Group: Y-sort from feet while Visual hops (Stone + Rat).
+- Stun pauses Rat basic attack cooldown (`EnemyCombat`).
 
-**Deferred (Stone Slice C polish — don’t block Phase 2)**
+**Next for Max**
 
-- Landing dust, squash/stretch, apex shadow shrink.
+- Landing dust art → Slice **C2** wiring.
 
-**Phase 2 still open (GDD §9)**
+**Deferred**
 
-- Player dodge, minion death/loss, telegraphed enemy/special attacks, first mini-boss.
-- Also later: hold-all-bars (+ charge bar), Tab type filter, SFX, PPC shimmer.
+- C2 dust; Slice C leftover polish if any.
+- Phase 2: dodge, minion death, telegraphs, mini-boss.
+- Hold-all-bars (+ charge bar); Tab type filter; SFX; PPC shimmer.
 
 ## Next step
 
-1. Pick next Phase 2 system — likely **player dodge** or **minion death** (one hard system at a time).
+1. Max: dust art for landing puff → wire C2.

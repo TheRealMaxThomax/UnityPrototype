@@ -93,7 +93,7 @@ public class CombatKnockback : MonoBehaviour
             if (victimHop != null && hopHeight > 0f)
             {
                 // Same parabola as Stone leap: 0 at start/end, peak mid-air.
-                victimHop.SetHeight(hopHeight * 4f * t * (1f - t));
+                victimHop.SetHeight(hopHeight * 4f * t * (1f - t), hopHeight);
             }
 
             yield return null;

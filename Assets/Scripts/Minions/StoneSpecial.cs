@@ -2,20 +2,30 @@ using System.Collections;
 using UnityEngine;
 
 // Orchestrator: Stone leap slam special. F calls TrySpecial when charged + target in leapRange.
-// Consumes MinionSpecialCharge when the leap starts. Tunables live here.
+// Consumes MinionSpecialCharge when the special starts (windup begin). Tunables live here.
 [RequireComponent(typeof(MinionController))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteHopState))]
 public class StoneSpecial : MonoBehaviour
 {
+    public enum LeapPhase
+    {
+        None,
+        Windup,
+        Air
+    }
+
     [SerializeField] private float leapRange = 5f;
     [SerializeField] private float landStopDistance = 0.6f;
     [SerializeField] private float specialDamageMultiplier = 1.5f;
+    [SerializeField] private float windupDuration = 0.15f;
     [SerializeField] private float leapDuration = 0.35f;
     [SerializeField] private float hopHeight = 0.75f;
     [SerializeField] private float stunDuration = 0.5f;
 
-    public bool IsBusy { get; private set; }
+    public bool IsBusy => Phase != LeapPhase.None;
+    public LeapPhase Phase { get; private set; } = LeapPhase.None;
+    public float HopHeight => hopHeight;
 
     private MinionController minion;
     private Rigidbody2D rb;
@@ -59,12 +69,12 @@ public class StoneSpecial : MonoBehaviour
             leapRoutine = null;
         }
 
-        IsBusy = false;
+        Phase = LeapPhase.None;
         hopState?.Clear();
         minion?.SetMovementSuppressed(false);
     }
 
-    // Returns true if the leap started. False if busy / not charged / no target / out of range.
+    // Returns true if windup+leap started. False if busy / not charged / no target / out of range.
     public bool TrySpecial()
     {
         if (IsBusy) return false;
@@ -100,10 +110,23 @@ public class StoneSpecial : MonoBehaviour
 
     private IEnumerator LeapRoutine(Health target, Vector2 start, Vector2 landPos, Vector2 leapDir)
     {
-        IsBusy = true;
         minion.SetMovementSuppressed(true);
         rb.linearVelocity = Vector2.zero;
 
+        Phase = LeapPhase.Windup;
+        float windup = Mathf.Max(0f, windupDuration);
+        float windupElapsed = 0f;
+        while (windupElapsed < windup)
+        {
+            windupElapsed += Time.deltaTime;
+            rb.linearVelocity = Vector2.zero;
+            yield return null;
+        }
+
+        // Re-sample start so windup didn't leave a stale feet position if something nudged us.
+        start = rb.position;
+
+        Phase = LeapPhase.Air;
         float duration = Mathf.Max(0.01f, leapDuration);
         float elapsed = 0f;
 
@@ -112,7 +135,7 @@ public class StoneSpecial : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             rb.MovePosition(Vector2.Lerp(start, landPos, t));
-            hopState.SetHeight(hopHeight * 4f * t * (1f - t));
+            hopState.SetHeight(hopHeight * 4f * t * (1f - t), hopHeight);
             yield return null;
         }
 
@@ -129,7 +152,7 @@ public class StoneSpecial : MonoBehaviour
             ApplyStun(target);
         }
 
-        IsBusy = false;
+        Phase = LeapPhase.None;
         minion.SetMovementSuppressed(false);
         leapRoutine = null;
     }

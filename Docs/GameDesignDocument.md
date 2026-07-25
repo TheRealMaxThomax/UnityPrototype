@@ -82,9 +82,9 @@ All minions share the same basic attack; the special move is what differentiates
 - **Knockback:** scripted shove **1 tile** (tunable on attacker `CombatKnockback`), direction = **away from Stone along the leap direction**, plus tunable **knockup** (sprite hop / shadow stays grounded — same Visual pattern as the leap).
 - **Stun:** short post-hit stun (can’t move or attack) after the slam — special-only, not on basics. Default duration short (~0.5s tunable); longer stun = future upgrade. Distinct from shove-window `HitStopLock` freeze (that only covers the knockback itself).
 - **Leap range:** separate tunable (`leapRange`), **not** hard-tied to `aggroRange` or `attackRange`. Default **5** (same starting number as current Stone aggro — retune independently later).
-- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Requires a **Visual** child (body SpriteRenderer + Animator) with **Shadow** as sibling. No required rock-overlay art for the slam — leap/land is the tell.
-- **Build order for Stone special:** (A) ~~leap + land hit + knockback~~ **done / playable**; (A2) ~~short stun on slam~~ **done**; (B) ~~charge + ready outline + charge-gated `F`~~ **done / playable**; (B2) stun stars (above-head bob) — **code done, Editor wire on Rat**; (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
-- **Deferred polish:** dust puff on land, squash/stretch, apex shadow shrink, charge bar with hold-to-reveal-all.
+- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Hierarchy: root → `SortAnchor` (Sorting Group) → `Visual`; `Shadow` sibling of SortAnchor. Windup crouch → leap → land squash (`StoneLeapFeel`, leap-only). Shadow shrinks with height on leap **and** knockup (`HopShadowFeel`; peak automatic from hop writer). No required rock-overlay art for the slam.
+- **Build order for Stone special:** (A–B2) ~~done / playable~~; (C1) ~~windup + squash/stretch + hop shadow + SortAnchor~~ **done / playable**; (C2) landing dust (art first); charge bar with hold-to-reveal-all stays later.
+- **Leap feel (locked 2026-07-25):** body squash/stretch = **special-leap only** (intentional slam read). Shadow shrink = any hop (leap + knockup). Windup default **0.15s**.
 
 **Ice special (intent locked 2026-07-25 — not built yet):** combat special slows both **movement speed** and **attack speed** (not move-only). Area gate (freeze water) stays separate from the combat special.
 
@@ -126,7 +126,7 @@ No per-direction attack / hurt / death animation sheets on characters. Character
 - **Attack tilt:** code rotates the **sprite child** a few degrees toward the target, then eases upright. Keep Rigidbody Freeze Rotation Z so physics doesn’t spin.
 - **Tiny lunge:** code briefly offsets the attacker toward the target, then returns. Strongest “I struck” read of the three; keep amplitude tiny or a dense swarm looks messy.
 - **Specials / signature reads:** move-specific tells without 4-dir attack sheets. **Rat bite** = overlay spark/chomp. **Stone special** = big sprite hop (feet + shadow stay grounded) + land slam + knockback/knockup on victim; rock overlay not required — optional **landing dust** later. **Squash/stretch** on Stone jump and **shrink shadow at apex** = later polish.
-- **Airborne visual convention:** hopping actors use a **Visual** child (body SpriteRenderer + Animator) + sibling **Shadow**. Shared `SpriteHopState` / `SpriteHopFeel` lift Visual only. `MinionAnimator` / `EnemyAnimator` / `HitStopLock` / `DirectionalShadow` find Animator on Visual. `DirectionalShadow` must target the Shadow child only (never the body renderer).
+- **Airborne visual convention:** hopping actors use root → **`SortAnchor`** (Sorting Group at feet) → **Visual** (body SpriteRenderer + Animator); **Shadow** is sibling of SortAnchor (not under the group). Shared `SpriteHopState` (`Height` + `PeakHeight`) / `SpriteHopFeel` lift Visual only — group stays at feet so Y-sort doesn’t put airborne bodies behind enemies. `HopShadowFeel` scales Shadow from Height/PeakHeight. `MinionAnimator` / `EnemyAnimator` / `HitStopLock` / `DirectionalShadow` find Animator on Visual. `DirectionalShadow` must target the Shadow child only (never the body renderer).
 - **Authored gameplay effects** (data-driven, Section 10): knockback (+ optional knockup hop), bleed/burn DoT ticks, slow, etc. — only on the moves that should have them. Default basics = damage + flash/FX, **no knockback** (Stone special etc. may knock — Section 12 actor-collision feel). `CombatKnockback` lives on the **attacker**, not every victim.
 - **Status presentation:** tint/icon/particles on the feel side; logic stays in shared effect components.
 
@@ -201,10 +201,11 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
-- [x] Stone special move — **resolved 2026-07-24 / stun 2026-07-25** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir + knockup hop + **short stun**, separate `leapRange` default 5. **A/A2/B playable.** B2 = stun stars. Polish later: dust, squash/stretch, apex shadow shrink.
+- [x] Stone special move — **resolved 2026-07-24 / stun–C1 2026-07-25** (Section 4.2): leap slam + charge/outline + stun + stun stars + windup/squash + hop shadow + SortAnchor. **A→C1 playable.** C2 = landing dust.
 - [x] Minion shared sprite sheet — **locked 2026-07-25** (Section 4.2 / §12): all five types same base sheet/anim; differentiate by colour (optional horns later).
 - [x] Ice combat special slow — **intent locked 2026-07-25** (Section 4.2): slows enemy **move speed + attack speed**. Not built yet.
 - [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
+- [x] **Stun vs basic attack cooldown** — **resolved 2026-07-25:** pause enemy basic attack cooldown while stunned (remaining wait freezes; does not full-reset). If already ready before stun, still ready after. Implemented in `EnemyCombat`.
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
 - [ ] Minion-type unlock tied to main boss or mid-boss of each area?
 - [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?).
@@ -299,3 +300,9 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-25`: Slice B **code** — `MinionSpecialCharge`, charge-gated `StoneSpecial` (consume on leap start), `MinionSpecialReadyFeel` + `Custom/MinionReadyOutline` shader/material. Editor wire on Stone still required.
 - `2026-07-25`: Slice B **playable** — charge + ready outline + gated `F` verified in Play Mode. Next: B2 stun stars.
 - `2026-07-25`: Slice B2 **code** — `StunStarsFeel` above-head bob via `StunState.StunnedChanged`; uses `basic_stars`. Editor: `StunStars` child on Rat Visual.
+- `2026-07-25`: Slice C1 **code** — `StoneLeapFeel` leap-only subtle squash/stretch + apex shadow shrink + land squash pulse. Dust next (C2). Knockup intentionally excluded.
+- `2026-07-25`: Logged stun vs basic attack cooldown as **polish later** (§11) — leave timer ticking during stun for now; reset or pause if post-stun bites feel unfair.
+- `2026-07-25`: Stun **pauses** enemy basic attack cooldown (`EnemyCombat`) — fair middle vs reset / keep-ticking.
+- `2026-07-25`: Hop Y-sort fix — **`SortAnchor` + Sorting Group** at feet (Visual under it; Shadow outside) so airborne bodies don’t sort behind enemies south of them.
+- `2026-07-25`: Slice B2 **playable** — stun stars (spin anim); bob left at 0.
+- `2026-07-25`: Slice C1 **playable** — windup crouch (default 0.15s) + leap squash/stretch + land squash; `HopShadowFeel` for leap + knockup; `SpriteHopState.PeakHeight` automatic from writers; Apex Shadow Scale remains tunable.
