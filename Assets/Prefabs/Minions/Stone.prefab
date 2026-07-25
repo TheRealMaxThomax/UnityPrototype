@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8465102063700836209}
   - component: {fileID: 6352381680031829926}
   - component: {fileID: 8382446809104538021}
+  - component: {fileID: 8236702251887266646}
   - component: {fileID: 1502781742345288682}
   - component: {fileID: 2418395631767718984}
   - component: {fileID: -771703881158678320}
@@ -28,6 +29,7 @@ GameObject:
   - component: {fileID: 4011926158821595887}
   - component: {fileID: 1248762512515634757}
   - component: {fileID: 1650880229297810329}
+  - component: {fileID: -3005347527306261010}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -167,6 +169,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 10
+--- !u!114 &8236702251887266646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdab5fe76e4cc254a880487f62f18dbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Minion
 --- !u!114 &1502781742345288682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -376,6 +390,24 @@ MonoBehaviour:
   slamDustPrefab: {fileID: 8604989372482651612, guid: 202782cd289780c4d85eddff710e45f7, type: 3}
   spawnOffset: {x: 0, y: 0, z: 0}
   destroyAfterSeconds: 0.4
+--- !u!114 &-3005347527306261010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dea59e26c950ee488cd527b71613d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathFeel
+  visual: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  squashDuration: 0.12
+  fadeDuration: 0.2
+  squashScaleX: 1.15
+  squashScaleY: 0.55
 --- !u!1 &4986071388802160964
 GameObject:
   m_ObjectHideFlags: 0

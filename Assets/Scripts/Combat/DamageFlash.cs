@@ -11,9 +11,14 @@ public class DamageFlash : MonoBehaviour
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.08f;
 
+    public float FlashDuration => flashDuration;
+    public Color FlashColor => flashColor;
+
     private Health health;
     private Color originalColor;
     private Coroutine flashRoutine;
+    // DeathFeel holds the kill tint through squash/fade — don't restore mid-death.
+    private bool holdFlash;
 
     private void Awake()
     {
@@ -52,7 +57,7 @@ public class DamageFlash : MonoBehaviour
 
     private void HandleDamaged(float amount, Vector2? hitSourceWorldPosition)
     {
-        if (targetRenderer == null || flashDuration <= 0f) return;
+        if (holdFlash || targetRenderer == null || flashDuration <= 0f) return;
 
         if (flashRoutine != null)
         {
@@ -62,11 +67,30 @@ public class DamageFlash : MonoBehaviour
         flashRoutine = StartCoroutine(FlashRoutine());
     }
 
+    // Keep the flash tint on (no restore). Used by DeathFeel for the corpse beat.
+    public void HoldFlash()
+    {
+        if (targetRenderer == null) return;
+
+        holdFlash = true;
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+            flashRoutine = null;
+        }
+
+        targetRenderer.color = flashColor;
+    }
+
     private IEnumerator FlashRoutine()
     {
         targetRenderer.color = flashColor;
         yield return new WaitForSeconds(flashDuration);
-        targetRenderer.color = originalColor;
+        if (!holdFlash)
+        {
+            targetRenderer.color = originalColor;
+        }
+
         flashRoutine = null;
     }
 
@@ -78,7 +102,7 @@ public class DamageFlash : MonoBehaviour
             flashRoutine = null;
         }
 
-        if (targetRenderer != null)
+        if (!holdFlash && targetRenderer != null)
         {
             targetRenderer.color = originalColor;
         }

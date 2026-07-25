@@ -143,6 +143,7 @@ GameObject:
   - component: {fileID: 977501863693039420}
   - component: {fileID: 7290516601677082126}
   - component: {fileID: 3608511425321821032}
+  - component: {fileID: 5605522116092431599}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -494,8 +495,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HopShadowFeel
   shadow: {fileID: 0}
-  referenceHopHeight: 0.5
   apexShadowScale: 0.55
+--- !u!114 &5605522116092431599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dea59e26c950ee488cd527b71613d7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathFeel
+  visual: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  squashDuration: 0.5
+  fadeDuration: 0.5
+  squashScaleX: 1.15
+  squashScaleY: 0.55
 --- !u!1 &3377715521870805353
 GameObject:
   m_ObjectHideFlags: 0

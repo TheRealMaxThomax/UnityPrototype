@@ -2,7 +2,9 @@ using UnityEngine;
 
 // Orchestrator: owns minion state + movement tunables and the gameplay outcome (velocity + damage).
 // No input layer (commands come from MinionCommandManager). Hit feel: HitSparkOnAttack / AttackLunge / HitStopOnAttack.
+// Death leave-field is Minion (Health.Died → Destroy); this script stops acting while IsDead until destroy.
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Health))]
 public class MinionController : MonoBehaviour
 {
     public enum MinionState
@@ -29,6 +31,7 @@ public class MinionController : MonoBehaviour
     public float AttackDamage => attackDamage;
 
     private Rigidbody2D rb;
+    private Health selfHealth;
     private HitStopLock hitStopLock;
     private HitSparkOnAttack hitSparkOnAttack;
     private AttackLunge attackLunge;
@@ -45,6 +48,7 @@ public class MinionController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        selfHealth = GetComponent<Health>();
         hitStopLock = GetComponent<HitStopLock>();
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         attackLunge = GetComponent<AttackLunge>();
@@ -73,6 +77,7 @@ public class MinionController : MonoBehaviour
     // click, cancelling an in-progress attack to redirect if needed.
     public void SendToPosition(Vector2 worldPosition, bool allowAutoAggro)
     {
+        if (selfHealth != null && selfHealth.IsDead) return;
         if (allowAutoAggro && CurrentState == MinionState.Attacking) return;
 
         commandTarget = worldPosition;
@@ -83,6 +88,7 @@ public class MinionController : MonoBehaviour
     // Called by MinionCommandManager on a right-click recall.
     public void Recall()
     {
+        if (selfHealth != null && selfHealth.IsDead) return;
         CurrentState = MinionState.Returning;
     }
 
@@ -92,6 +98,7 @@ public class MinionController : MonoBehaviour
     // cannot force instant hits.
     public void Attack(Health target)
     {
+        if (selfHealth != null && selfHealth.IsDead) return;
         if (CurrentState == MinionState.Attacking && attackTarget == target) return;
 
         attackTarget = target;
@@ -139,6 +146,12 @@ public class MinionController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (selfHealth != null && selfHealth.IsDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (hitStopLock != null && hitStopLock.IsFrozen)
         {
             rb.linearVelocity = Vector2.zero;

@@ -28,6 +28,7 @@ public class StoneSpecial : MonoBehaviour
     public float HopHeight => hopHeight;
 
     private MinionController minion;
+    private Health selfHealth;
     private Rigidbody2D rb;
     private SpriteHopState hopState;
     private MinionSpecialCharge specialCharge;
@@ -40,6 +41,7 @@ public class StoneSpecial : MonoBehaviour
     private void Awake()
     {
         minion = GetComponent<MinionController>();
+        selfHealth = GetComponent<Health>();
         rb = GetComponent<Rigidbody2D>();
         hopState = GetComponent<SpriteHopState>();
         specialCharge = GetComponent<MinionSpecialCharge>();
@@ -80,6 +82,7 @@ public class StoneSpecial : MonoBehaviour
     public bool TrySpecial()
     {
         if (IsBusy) return false;
+        if (selfHealth != null && selfHealth.IsDead) return false;
         if (specialCharge == null || !specialCharge.IsReady) return false;
         if (!minion.TryGetAttackTarget(out Health target)) return false;
         if (target == null || target.IsDead) return false;
@@ -120,6 +123,7 @@ public class StoneSpecial : MonoBehaviour
         float windupElapsed = 0f;
         while (windupElapsed < windup)
         {
+            if (selfHealth != null && selfHealth.IsDead) yield break;
             windupElapsed += Time.deltaTime;
             rb.linearVelocity = Vector2.zero;
             yield return null;
@@ -134,6 +138,7 @@ public class StoneSpecial : MonoBehaviour
 
         while (elapsed < duration)
         {
+            if (selfHealth != null && selfHealth.IsDead) yield break;
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             rb.MovePosition(Vector2.Lerp(start, landPos, t));
