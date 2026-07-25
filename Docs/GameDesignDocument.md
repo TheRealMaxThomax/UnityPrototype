@@ -83,7 +83,7 @@ All minions share the same basic attack; the special move is what differentiates
 - **Stun:** short post-hit stun (can’t move or attack) after the slam — special-only, not on basics. Default duration short (~0.5s tunable); longer stun = future upgrade. Distinct from shove-window `HitStopLock` freeze (that only covers the knockback itself).
 - **Leap range:** separate tunable (`leapRange`), **not** hard-tied to `aggroRange` or `attackRange`. Default **5** (same starting number as current Stone aggro — retune independently later).
 - **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Hierarchy: root → `SortAnchor` (Sorting Group) → `Visual`; `Shadow` sibling of SortAnchor. Windup crouch → leap → land squash (`StoneLeapFeel`, leap-only). Shadow shrinks with height on leap **and** knockup (`HopShadowFeel`; peak automatic from hop writer). No required rock-overlay art for the slam.
-- **Build order for Stone special:** (A–B2) ~~done / playable~~; (C1) ~~windup + squash/stretch + hop shadow + SortAnchor~~ **done / playable**; (C2) landing dust (art first); charge bar with hold-to-reveal-all stays later.
+- **Build order for Stone special:** (A–C2) ~~done / playable~~ — charge, outline, slam CC, stun stars, leap feel, SortAnchor, landing `stone_special_slam` at feet. Charge bar with hold-to-reveal-all stays later.
 - **Leap feel (locked 2026-07-25):** body squash/stretch = **special-leap only** (intentional slam read). Shadow shrink = any hop (leap + knockup). Windup default **0.15s**.
 
 **Ice special (intent locked 2026-07-25 — not built yet):** combat special slows both **movement speed** and **attack speed** (not move-only). Area gate (freeze water) stays separate from the combat special.
@@ -172,7 +172,7 @@ This design combines a lot of independently complex systems: minion RTS-lite con
 ### Recommended phase order (Built vs. not built — keep current as phases complete)
 1. [x] **Vertical slice (do this first):** WASD player (Stage 1 form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall (run-back), 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
 1.5. [x] **First-pass character art + walk animation:** hand-drawn Player / Stone / Rat sprites in Aseprite + Idle/Walk Animator plumbing. Temporary learning art — expect to remake later. Environment tiles stay free/purchased packs (Kenney Tiny Dungeon for now; proper env packs later to save map-building time). Goal: characters read as characters, not placeholder squares, before combat depth.
-2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, minion death/loss, and a first mini-boss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets.
+2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, minion death/loss, and a first mini-boss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial:** Rat chase/hit + combat presentation + **Stone special A→C2** done. **Next:** minion death/loss (field remove on `Died`; recruitment later in Phase 3). Then dodge / telegraphs / mini-boss.
 3. [ ] **Area 1 complete:** add the main boss, minion-recruitment-at-base, first base upgrade (+1 capacity), and area-gate mechanic (stone wall). *Real level geometry with obstacles shows up around here — this is the point to reconsider direct-move minion steering and evaluate adding NavMeshPlus (Section 12) if minions are getting stuck on terrain.*
 4. [ ] **Second minion type + day/night cycle:** introduce Fire (or whichever is next), the day/night timer, and the mid-boss safe-zone flag.
 5. [ ] **Player form 2 (Stage 2):** parry/stun added once combat depth from steps 2–4 is proven fun.
@@ -201,7 +201,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
-- [x] Stone special move — **resolved 2026-07-24 / stun–C1 2026-07-25** (Section 4.2): leap slam + charge/outline + stun + stun stars + windup/squash + hop shadow + SortAnchor. **A→C1 playable.** C2 = landing dust.
+- [x] Stone special move — **resolved 2026-07-24 / through C2 2026-07-25** (Section 4.2): full Stone special package **A→C2 playable** (including landing slam FX).
 - [x] Minion shared sprite sheet — **locked 2026-07-25** (Section 4.2 / §12): all five types same base sheet/anim; differentiate by colour (optional horns later).
 - [x] Ice combat special slow — **intent locked 2026-07-25** (Section 4.2): slows enemy **move speed + attack speed**. Not built yet.
 - [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
@@ -306,3 +306,6 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-25`: Hop Y-sort fix — **`SortAnchor` + Sorting Group** at feet (Visual under it; Shadow outside) so airborne bodies don’t sort behind enemies south of them.
 - `2026-07-25`: Slice B2 **playable** — stun stars (spin anim); bob left at 0.
 - `2026-07-25`: Slice C1 **playable** — windup crouch (default 0.15s) + leap squash/stretch + land squash; `HopShadowFeel` for leap + knockup; `SpriteHopState.PeakHeight` automatic from writers; Apex Shadow Scale remains tunable.
+- `2026-07-25`: Slice C2 **code** — `StoneSlamDustFeel` spawns `stone_special_slam` at Stone feet on special land.
+- `2026-07-25`: Slice C2 **playable** — landing slam shockwave verified. Stone special A→C2 complete.
+- `2026-07-25`: Phase 2 **next** = minion death/loss (field despawn on death; prove expendable pillar). Base recruitment stays Phase 3.

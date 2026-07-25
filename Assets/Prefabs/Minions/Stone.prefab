@@ -27,6 +27,7 @@ GameObject:
   - component: {fileID: 6413623357487923421}
   - component: {fileID: 4011926158821595887}
   - component: {fileID: 1248762512515634757}
+  - component: {fileID: 1650880229297810329}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -311,7 +312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a25a7e73e66e174cbf6da9e9a221b0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialCharge
-  hitsToFull: 1
+  hitsToFull: 10
 --- !u!114 &6413623357487923421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -360,6 +361,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HopShadowFeel
   shadow: {fileID: 0}
   apexShadowScale: 0.55
+--- !u!114 &1650880229297810329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66b5c5145fc269049b3a3492eca1b92b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoneSlamDustFeel
+  slamDustPrefab: {fileID: 8604989372482651612, guid: 202782cd289780c4d85eddff710e45f7, type: 3}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  destroyAfterSeconds: 0.4
 --- !u!1 &4986071388802160964
 GameObject:
   m_ObjectHideFlags: 0

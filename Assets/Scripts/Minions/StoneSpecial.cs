@@ -34,6 +34,7 @@ public class StoneSpecial : MonoBehaviour
     private HitSparkOnAttack hitSparkOnAttack;
     private HitStopOnAttack hitStopOnAttack;
     private CombatKnockback combatKnockback;
+    private StoneSlamDustFeel slamDustFeel;
     private Coroutine leapRoutine;
 
     private void Awake()
@@ -45,6 +46,7 @@ public class StoneSpecial : MonoBehaviour
         hitSparkOnAttack = GetComponent<HitSparkOnAttack>();
         hitStopOnAttack = GetComponent<HitStopOnAttack>();
         combatKnockback = GetComponent<CombatKnockback>();
+        slamDustFeel = GetComponent<StoneSlamDustFeel>();
 
         if (combatKnockback == null)
         {
@@ -141,6 +143,7 @@ public class StoneSpecial : MonoBehaviour
 
         rb.MovePosition(landPos);
         hopState.Clear();
+        slamDustFeel?.Play(landPos);
 
         if (target != null && !target.IsDead)
         {
