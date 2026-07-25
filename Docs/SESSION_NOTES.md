@@ -4,26 +4,22 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## Last session (2026-07-25)
 
-Phase 2 Stone special **slice A + A2 stun** — code ready; Rat needs `StunState` wired in Editor. Damage flash fixed for Visual-child.
+Phase 2 Stone special **A + A2 stun** playable. Slice B planned / logged — not built yet.
 
-**Built / wired (code)**
+**Built**
 
-- `DamageFlash` — finds body on Visual (skips Shadow).
-- `StunState` — victim timer; refresh on re-apply.
-- `StoneSpecial` — `stunDuration` default 0.5 after slam.
-- `EnemyCombat` — skips chase/bite while stunned.
+- Damage flash (Visual-child fix), `StunState`, Stone slam stun, knockback/knockup.
 
-**Editor still needed**
+**Logged (GDD) — Slice B + art**
 
-- Add `StunState` to **Rat** prefab (see checklist).
+- All minion types: **shared base sprite sheet/anim**; per-type **recolour** (optional horns later).
+- Slice B: `MinionSpecialCharge` + charge-gated `F` + consume on leap start + custom **Shader Graph** ready outline (glow only when full).
+- B2: stun stars. Later: charge bar with hold-to-reveal-all HP.
 
 **Deferred**
 
-- Slice B: charge + ready glow + charge-gated `F` + stun stars VFX.
-- Slice C polish: dust, squash/stretch, apex shadow shrink.
-- PPC feel; hold-all-bars; dodge; death flow; SFX; Tab type filter on specials.
+- Slice B implement; B2 stun stars; Slice C polish; Tab filter; etc.
 
 ## Next step
 
-1. Max: add `StunState` on Rat → Play Mode verify stun.
-2. Then Slice B — charge + ready glow + charge-gated `F` (+ stun stars).
+1. Implement Slice B — charge → gate `F` → Shader Graph ready outline.

@@ -63,14 +63,18 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 **Unlock / area order:** Stone is locked as Area 1 / first minion. Order of Fire / Ice / Lightning / Nature areas may still change. Each area’s colour family matches its minion theme (see `Docs/COLOUR_PALETTE.md`) — not necessarily literal lava/blizzard; hue mood is enough (e.g. Fire area = rust/red foliage).
 
+**Minion art (locked 2026-07-25):** all five minion types share the **same base sprite sheet / silhouette / Idle+Walk set** — differentiated by **type colour** (and later, optionally, small extras like different horns). Same Animator layout / slice sizes across types. Keeps animation and outline-shader work shared; new types are mostly recolour + data.
+
 All minions share the same basic attack; the special move is what differentiates them. Basic attack should be tuned to feel useful on its own — specials are a bonus, not the whole kit.
 
-**Special charge & fire (locked 2026-07-24):**
+**Special charge & fire (locked 2026-07-24; Slice B detail 2026-07-25):**
 - Each minion charges **only itself** by landing basic hits (hit-count fill). Default **hits-to-full = 10** (tunable; may differ per type later).
-- When full, that minion shows a **type-coloured ready glow** (loud outline — Stone orange, Ice blue, etc.; muted body stays muted — see `COLOUR_PALETTE.md`).
+- When full, that minion shows a **type-coloured ready outline** (loud — Stone orange, Ice blue, etc.; muted body stays muted — see `COLOUR_PALETTE.md`). Glow **only when full** — no partial-charge glow. Outline = **custom Sprite Shader Graph + material** (not a duplicate-sprite fake); feel script toggles it on/off.
+- Charge **consumes when the special starts** (e.g. Stone leap begin), not on land.
 - Specials do **not** auto-fire. Dedicated key **`F`** (rebindable later): by default **every ready minion** uses its special; if Tab has narrowed selection to a type (e.g. Stone), **only that type’s ready minions** fire. Lets the player bank specials and dump them on demand.
 - **Must have a combat target** to fire — if a minion isn’t targeting an enemy, it doesn’t use its special on that press.
 - **Area gates are separate** from charged combat specials. Wall-break / vine-burn / water-freeze (etc.) may use their own interaction or custom animation later — they do **not** consume or share special charge.
+- **Later (with hold-to-reveal-all HP bars):** optional second bar (under/over the HP bar) showing special charge fill — not in Slice B.
 
 **Stone special (locked 2026-07-24; stun added 2026-07-25):**
 - **Move:** big leap toward the current attack target, land **just short** of them, slam that **single** enemy (AoE radius = later upgrade, not v1).
@@ -78,9 +82,9 @@ All minions share the same basic attack; the special move is what differentiates
 - **Knockback:** scripted shove **1 tile** (tunable on attacker `CombatKnockback`), direction = **away from Stone along the leap direction**, plus tunable **knockup** (sprite hop / shadow stays grounded — same Visual pattern as the leap).
 - **Stun:** short post-hit stun (can’t move or attack) after the slam — special-only, not on basics. Default duration short (~0.5s tunable); longer stun = future upgrade. Distinct from shove-window `HitStopLock` freeze (that only covers the knockback itself).
 - **Leap range:** separate tunable (`leapRange`), **not** hard-tied to `aggroRange` or `attackRange`. Default **5** (same starting number as current Stone aggro — retune independently later).
-- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Requires a **Visual** child (body SpriteRenderer + Animator) with **Shadow** as sibling. No required rock-overlay art for the slam — leap/land is the tell. Stars/stun VFX deferred to Slice B with charge/glow.
-- **Build order for Stone special:** (A) ~~leap + land hit + knockback~~ **done / playable**; (A2) short stun on slam; (B) charge + ready glow + real charge-gated `F` (+ stun stars VFX); (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
-- **Deferred polish (do not block B):** dust puff on land, squash/stretch, apex shadow shrink, ready outline glow (with charge system), stun stars overlay.
+- **Presentation (v1):** sprite hops up on local Y via shared `SpriteHopState` / `SpriteHopFeel`; **feet/collider + ground shadow stay on the floor**. Requires a **Visual** child (body SpriteRenderer + Animator) with **Shadow** as sibling. No required rock-overlay art for the slam — leap/land is the tell.
+- **Build order for Stone special:** (A) ~~leap + land hit + knockback~~ **done / playable**; (A2) ~~short stun on slam~~ **done**; (B) charge + ready outline (Shader Graph) + charge-gated `F` (consume on leap start); (B2) stun stars VFX; (C) polish later — landing dust, squash/stretch on jump, **shrink shadow at jump apex**.
+- **Deferred polish (do not block B):** dust puff on land, squash/stretch, apex shadow shrink, stun stars (B2), charge bar with hold-to-reveal-all.
 
 **Ice special (intent locked 2026-07-25 — not built yet):** combat special slows both **movement speed** and **attack speed** (not move-only). Area gate (freeze water) stays separate from the combat special.
 
@@ -197,7 +201,8 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
-- [x] Stone special move — **resolved 2026-07-24 / stun 2026-07-25** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir + knockup hop + **short stun**, separate `leapRange` default 5. **Slice A playable; A2 = stun next; Slice B = charge/glow + stun stars.** Polish later: dust, squash/stretch, apex shadow shrink.
+- [x] Stone special move — **resolved 2026-07-24 / stun 2026-07-25** (Section 4.2): leap slam, land just short, single-target, `basicDamage × 1.5` (tunable), knockback 1 tile along leap dir + knockup hop + **short stun**, separate `leapRange` default 5. **A/A2 playable. Slice B = charge + Shader Graph ready outline + gated `F`. B2 = stun stars.** Polish later: dust, squash/stretch, apex shadow shrink.
+- [x] Minion shared sprite sheet — **locked 2026-07-25** (Section 4.2 / §12): all five types same base sheet/anim; differentiate by colour (optional horns later).
 - [x] Ice combat special slow — **intent locked 2026-07-25** (Section 4.2): slows enemy **move speed + attack speed**. Not built yet.
 - [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
@@ -245,6 +250,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
   - `SaveSystem` (plain C# save-data class + Unity `JsonUtility` to read/write a save file; unlocked areas, minion counts/levels, base upgrades, defeated bosses, Essence total) — approach decided now, implementation not needed before Phase 3
 - **Art pipeline (locked 2026-07-18):**
   - **Characters (Player, minions, enemies, bosses):** hand-drawn by Max in Aseprite. Learning pass first; remake later when skill improves. Do not buy character sprite packs for this.
+  - **Minion types (locked 2026-07-25):** shared base sprite sheet / anim set across all five types; per-type **recolour** (optional later: horn/accessory variants). Same slice sizes and Animator parameter layout.
   - **Environment (tiles, props, map building):** free packs for prototyping now (Kenney Tiny Dungeon); plan to buy proper environmental packs later to save map-building time — characters stay custom either way.
   - **Colour mood (locked 2026-07-21): dual-register** — muted world/character bodies; loud strip only for Essence, hit FX, telegraphs, Relic shine, element special peaks. One master palette; areas use subsets (not separate palettes). Rules + ramp checklist: `Docs/COLOUR_PALETTE.md`. Strip: `Assets/Art/Colour Palette/Master_colour_palette.aseprite` (+ `.png`).
   - Import every custom character texture with Sprite Mode `Multiple` (if a spritesheet), Pixels Per Unit `16`, Filter Mode `Point`, Compression `None`; Sprite Editor pivot = `Bottom` (feet). After swapping onto a prefab, reset that character's feet `CircleCollider2D` Offset to `(0, 0)` (see collider convention above).
@@ -289,3 +295,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-24`: Locked **Visual child** convention for hop/knockup characters (body SpriteRenderer + Animator on `Visual`; Shadow sibling). `MinionAnimator`/`EnemyAnimator`/`HitStopLock`/`DirectionalShadow` find Animator on Visual; `DirectionalShadow` rejects body renderer refs (would paint rat as a second shadow).
 - `2026-07-25`: `DamageFlash` resolves body on Visual child (skips Shadow) — flash worked again after Visual-child move.
 - `2026-07-25`: Locked Stone special **+ short stun** (special-only; longer stun = future upgrade). Ice special intent = slow **move + attack speed**. Special status stacking (refresh vs stack) left open in §11. Build order: A2 stun → Slice B charge/glow (+ stun stars VFX).
+- `2026-07-25`: Locked **shared minion sprite sheet** (all types same base/anim; per-type recolour; optional horns later). Slice B detail: custom Sprite Shader Graph ready outline (not fake duplicate sprites); glow only when full; consume charge on special start; stun stars = B2; charge bar later with hold-to-reveal-all HP.

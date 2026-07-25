@@ -266,8 +266,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec9e1d3ed44cc474b8f775c20fe7d702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatKnockback
-  distance: 3
-  duration: 0.12
+  distance: 2.5
+  duration: 0.25
   knockupHeight: 1
 --- !u!114 &7478700042095895440
 MonoBehaviour:

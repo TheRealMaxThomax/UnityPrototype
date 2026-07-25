@@ -8,7 +8,7 @@
 | | Use for |
 |---|---|
 | **Muted** | Bodies, walls, cloth, armour, HP bars, most of the world |
-| **Loud** | Hit sparks, telegraphs, Essence/Relic glow, element *special* peaks, minion **ready-special outline** (type colour — Stone orange, Ice blue, etc.) |
+| **Loud** | Hit sparks, telegraphs, Essence/Relic glow, element *special* peaks, minion **ready-special outline** (type colour — Stone orange, Ice blue, etc.; Shader Graph outline when special full) |
 
 - Pick colours only from the master strip.
 - Shade with **darker swatches on the same row** (grey row = steel/armour/Rat, not universal shadow).
@@ -20,6 +20,8 @@
 
 Stone (Area 1) · Fire · Ice · Lightning · Nature  
 Player: sage cloth mid `#647356`; helmet/armour from cool grey.
+
+**Minions:** same base sprite sheet for all types — swap to that family’s muted body colours (+ loud ready-outline colour when special is full). Optional later: horn/accessory variants per type; silhouette stays shared.
 
 ## Handy swatches
 
