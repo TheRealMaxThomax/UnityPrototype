@@ -221,19 +221,32 @@ public class MinionController : MonoBehaviour
     private bool TryAutoAggro()
     {
         if (!autoAggroEnabled) return false;
-        if (enemyLayerMask.value == 0) return false;
+
+        Health nearest = FindNearestEnemyInAggroRange();
+        if (nearest == null) return false;
+
+        Attack(nearest);
+        return true;
+    }
+
+    // Nearest living enemy within aggroRange, or null. Used by Sweep TryAutoAggro and by
+    // post-kill retarget (UpdateAttacking) — that path ignores autoAggroEnabled so a kill
+    // always chains if something is still in range.
+    private Health FindNearestEnemyInAggroRange()
+    {
+        if (enemyLayerMask.value == 0) return null;
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(rb.position, aggroRange, enemyLayerMask);
-        if (hits.Length == 0) return false;
+        if (hits.Length == 0) return null;
 
         Health nearest = null;
         float nearestDistance = float.MaxValue;
         foreach (Collider2D hit in hits)
         {
-            Health health = hit.GetComponent<Health>();
+            Health health = hit.GetComponentInParent<Health>();
             if (health == null || health.IsDead) continue;
 
-            float distance = Vector2.Distance(rb.position, hit.transform.position);
+            float distance = Vector2.Distance(rb.position, health.transform.position);
             if (distance < nearestDistance)
             {
                 nearestDistance = distance;
@@ -241,19 +254,25 @@ public class MinionController : MonoBehaviour
             }
         }
 
-        if (nearest == null) return false;
-
-        Attack(nearest);
-        return true;
+        return nearest;
     }
 
     private void UpdateAttacking()
     {
-        // Target died (or was destroyed) since we last checked — resume following the player.
+        // Target died (or was destroyed) — chain to the nearest living enemy in aggroRange,
+        // otherwise resume following the player.
         if (attackTarget == null || attackTarget.IsDead)
         {
             attackTarget = null;
-            CurrentState = MinionState.Following;
+            Health next = FindNearestEnemyInAggroRange();
+            if (next != null)
+            {
+                Attack(next);
+            }
+            else
+            {
+                CurrentState = MinionState.Following;
+            }
             return;
         }
 

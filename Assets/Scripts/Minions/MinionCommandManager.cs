@@ -13,7 +13,7 @@ using UnityEngine;
 // they were doing — for picking one priority target out of a crowd.
 //
 // LockedTarget = the enemy committed under Target Lock (outline feel reads this). Cleared when
-// mode turns off, click misses / hits ground while locked, or that enemy dies. Sweep never sets it.
+// mode turns off, click misses / hits ground while locked, recall, or that enemy dies. Sweep never sets it.
 [RequireComponent(typeof(MinionCommandInputReader))]
 public class MinionCommandManager : MonoBehaviour
 {
@@ -121,6 +121,8 @@ public class MinionCommandManager : MonoBehaviour
     private void HandleRecall()
     {
         if (IsPlayerControlLocked) return;
+
+        ClearLockedTarget();
 
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
         {
