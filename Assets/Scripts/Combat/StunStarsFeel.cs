@@ -8,8 +8,8 @@ public class StunStarsFeel : MonoBehaviour
     [SerializeField] private Transform starsVisual;
     [SerializeField] private SpriteRenderer bodyRenderer;
     [SerializeField] private float heightPadding = 0.1f;
-    [SerializeField] private float bobAmplitude = 0.04f;
-    [SerializeField] private float bobSpeed = 10f;
+    [SerializeField] private float bobAmplitude = 0f;
+    [SerializeField] private float bobSpeed = 0f;
 
     private StunState stunState;
     private bool showing;

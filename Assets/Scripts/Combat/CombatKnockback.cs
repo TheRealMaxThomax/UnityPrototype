@@ -7,9 +7,9 @@ using UnityEngine;
 // Victims need SpriteHopState (+ SpriteHopFeel + Visual child) for the air read — not this component.
 public class CombatKnockback : MonoBehaviour
 {
-    [SerializeField] private float distance = 1f;
-    [SerializeField] private float duration = 0.12f;
-    [SerializeField] private float knockupHeight = 0.5f;
+    [SerializeField] private float distance = 2.5f;
+    [SerializeField] private float duration = 0.25f;
+    [SerializeField] private float knockupHeight = 1f;
 
     private Coroutine knockRoutine;
     private Rigidbody2D activeVictimRb;

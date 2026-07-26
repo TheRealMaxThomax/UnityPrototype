@@ -13,7 +13,7 @@ public class DirectionalShadow : MonoBehaviour
     [SerializeField] private Sprite shadowX;
     [SerializeField] private Sprite shadowY;
     [Tooltip("Extra local Y applied only while facing up/down (pixels÷16). Positive = higher.")]
-    [SerializeField] private float verticalFacingOffset;
+    [SerializeField] private float verticalFacingOffset = 0.3125f;
 
     private Vector3 restLocalPosition;
     private bool warnedMissing;

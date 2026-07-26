@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// Feel-only: shared death read for regular enemies + minions (not bosses / player).
+// Feel-only: shared death read for regular enemies + minions + player (not bosses).
 // Sequence: hold killing-blow DamageFlash tint → squash → fade from flash colour to clear.
 // Optional death_puff prefab spawns at body center on Died (detached; survives corpse Destroy).
 // Never writes gameplay truth. SFX later.
@@ -11,8 +11,9 @@ public class DeathFeel : MonoBehaviour
     [SerializeField] private Transform visual;
     [SerializeField] private SpriteRenderer bodyRenderer;
     [Header("Timing")]
-    [SerializeField] private float squashDuration = 0.12f;
-    [SerializeField] private float fadeDuration = 0.2f;
+    // Defaults match Rat/Stone prefabs; Player overrides to longer (2s / 2s).
+    [SerializeField] private float squashDuration = 0.5f;
+    [SerializeField] private float fadeDuration = 0.5f;
     [Header("Squash")]
     [SerializeField] private float squashScaleX = 1.15f;
     [SerializeField] private float squashScaleY = 0.55f;

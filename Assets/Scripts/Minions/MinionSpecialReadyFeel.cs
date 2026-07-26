@@ -8,7 +8,8 @@ public class MinionSpecialReadyFeel : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer targetRenderer;
     [SerializeField] private Material outlineMaterial;
-    [SerializeField] private Color outlineColor = new Color(1f, 0.55f, 0.15f, 1f);
+    // Matches Stone prefab (~#FF9B4F).
+    [SerializeField] private Color outlineColor = new Color(1f, 0.60784316f, 0.30980393f, 1f);
     [SerializeField] private float outlineWidthPixels = 1f;
 
     private MinionSpecialCharge charge;

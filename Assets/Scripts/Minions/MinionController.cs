@@ -20,10 +20,10 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float followStopDistance = 1f;
     [SerializeField] private float commandStopDistance = 0.2f;
-    [SerializeField] private float attackDamage = 2f;
-    [SerializeField] private float attackRange = 0.6f;
-    [SerializeField] private float attackSpeed = 1f;
-    [SerializeField] private float aggroRange = 2f;
+    [SerializeField] private float attackDamage = 1f;
+    [SerializeField] private float attackRange = 1.2f;
+    [SerializeField] private float attackSpeed = 0.3f;
+    [SerializeField] private float aggroRange = 5f;
     [SerializeField] private LayerMask enemyLayerMask;
     [SerializeField] private float idleReturnTimeout = 10f;
 

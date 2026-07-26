@@ -7,7 +7,7 @@ public class HitSparkOnAttack : MonoBehaviour
 {
     [SerializeField] private GameObject hitSparkPrefab;
     [SerializeField] private Vector3 spawnOffset;
-    [SerializeField] private float destroyAfterSeconds = 0.35f;
+    [SerializeField] private float destroyAfterSeconds = 0.25f;
     [Tooltip("If true and both state names are set, picks left/right from attacker vs victim X.")]
     [SerializeField] private bool useDirectionalStates = true;
     [SerializeField] private string rightStateName = "basic_hit_spark_right";

@@ -19,9 +19,9 @@ public class StoneSpecial : MonoBehaviour
     [SerializeField] private float landStopDistance = 0.6f;
     [SerializeField] private float specialDamageMultiplier = 1.5f;
     [SerializeField] private float windupDuration = 0.15f;
-    [SerializeField] private float leapDuration = 0.35f;
-    [SerializeField] private float hopHeight = 0.75f;
-    [SerializeField] private float stunDuration = 0.5f;
+    [SerializeField] private float leapDuration = 0.5f;
+    [SerializeField] private float hopHeight = 2f;
+    [SerializeField] private float stunDuration = 1f;
 
     public bool IsBusy => Phase != LeapPhase.None;
     public LeapPhase Phase { get; private set; } = LeapPhase.None;

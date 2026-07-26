@@ -15,10 +15,10 @@ public class EnemyCombat : MonoBehaviour
     }
 
     [SerializeField] private float moveSpeed = 2.5f;
-    [SerializeField] private float aggroRange = 4f;
-    [SerializeField] private float attackRange = 0.7f;
+    [SerializeField] private float aggroRange = 5f;
+    [SerializeField] private float attackRange = 1.2f;
     [SerializeField] private float attackDamage = 1f;
-    [SerializeField] private float attackSpeed = 0.8f;
+    [SerializeField] private float attackSpeed = 0.3f;
     [SerializeField] private LayerMask targetLayerMask;
 
     public CombatState CurrentState { get; private set; } = CombatState.Idle;

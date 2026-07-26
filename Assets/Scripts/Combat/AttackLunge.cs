@@ -8,7 +8,7 @@ using UnityEngine;
 public class AttackLunge : MonoBehaviour
 {
     [SerializeField] private Transform visual;
-    [SerializeField] private float distance = 0.12f;
+    [SerializeField] private float distance = 0.2f;
     [SerializeField] private float outDuration = 0.04f;
     [SerializeField] private float returnDuration = 0.08f;
 
