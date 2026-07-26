@@ -16,14 +16,17 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 |---|---|
 | `InputSystem_Actions` | Input Actions asset (`Assets/Settings/InputSystem_Actions.inputactions`). `Player` action map holds all gameplay input. |
 | `PlayerInputReader` | Input layer script (`Assets/Scripts/Player/`). Reads the `Move` action, exposes `MoveInput`. Named "Reader" (not "PlayerInput") to avoid colliding with Unity's built-in `UnityEngine.InputSystem.PlayerInput` component. |
-| `PlayerMovement` | Orchestrator script (`Assets/Scripts/Player/`). Owns `moveSpeed` tunable, applies `PlayerInputReader.MoveInput` to the `Rigidbody2D` each `FixedUpdate`. Stops while `HitStopLock.IsFrozen` or sibling `DefeatHandler.IsControlLocked`. |
-| `PlayerAnimator` | Feel-only script (`Assets/Scripts/Player/`). Same Animator contract as `MinionAnimator`: **`IsMoving`**, **`MoveX`**, **`MoveY`**. On `Player` alongside `Animator` + `PlayerMovement`. |
+| `PlayerMovement` | Orchestrator script (`Assets/Scripts/Player/`). Owns `moveSpeed` tunable, applies `PlayerInputReader.MoveInput` to the `Rigidbody2D` each `FixedUpdate`. Stops while `HitStopLock.IsFrozen`, sibling `DefeatHandler.IsControlLocked`, or (when built) sibling `PlayerDodge` is active. |
+| `PlayerDodge` | Orchestrator script (`Assets/Scripts/Player/`) — **planned, not built**. Stage 1 dodge: dash distance/duration, 0.2s i-frames (end before dash ends), 1.0s cooldown, last-facing fallback, pass through `Enemies` during dash. See GDD §3.3. |
+| `PlayerDodgeFeel` | Feel-only script (`Assets/Scripts/Player/`) — **planned, not built**. Afterimages + slight body fade while `PlayerDodge` is active; never writes dodge gameplay truth. |
+| `PlayerAnimator` | Feel-only script (`Assets/Scripts/Player/`). Same Animator contract as `MinionAnimator`: **`IsMoving`**, **`MoveX`**, **`MoveY`**. On `Player` alongside `Animator` + `PlayerMovement`. Remembers last cardinal facing when stopped (dodge uses this when Space with no move input). |
 | `DefeatHandler` | Orchestrator script (`Assets/Scripts/Core/`). On **Player** with `Health`. On `Health.Died`: locks player + minion commands, holds damage flash, starts `DefeatScreenFeel`; when fade finishes, `Time.timeScale = 0`. Stub only — no Essence drop / base return yet. |
 | `PlayerHeartsHud` | Feel-only UI script (`Assets/Scripts/UI/`). On HUD under Screen Space Canvas. Reads player `Health`; spawns full/half/empty heart Images (half-heart = 1 HP). On `Damaged`, only hearts that lost HP tilt/shake (Inspector: degrees / duration / oscillations). Sprites from `Assets/Art/Sprites/General/hearts.png`. |
 | `DefeatScreenFeel` | Feel-only UI script (`Assets/Scripts/UI/`). Full-screen black fade + `YouDied_sprite` Image. Called by `DefeatHandler`; does not freeze time itself. |
 | `YouDied_sprite` | Player defeat title art (`Assets/Art/UI/YouDied_sprite.png`). HUD Image, not world sprite. |
 | `hearts` | Player HUD heart sheet (`Assets/Art/Sprites/General/hearts.png`). Three frames: full / half / empty. |
 | `Move` | Input action (Vector2) — WASD (+ arrow keys), player movement. |
+| `Dodge` | Input action (Button) — default **Space**. Player Stage 1 dodge (see GDD §3.3). **Planned** — add to `InputSystem_Actions` Player map when building dodge. |
 | `Point` | Input action (Vector2) — mouse cursor position, used for aiming minion commands. |
 | `Click` | Input action (Button) — left mouse button, send/attack minions. |
 | `RightClick` | Input action (Button) — right mouse button, recall minions. |

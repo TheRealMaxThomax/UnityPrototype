@@ -45,6 +45,28 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 *Decision needed later, not now — flag as an open question in Section 11.*
 
+### 3.3 Stage 1 Dodge (locked 2026-07-26 — not built yet)
+
+**Role:** personal defense for elites / mini-boss / boss / some ranged specials. Rat-type basics are about spacing and not getting cornered — not the main dodge classroom.
+
+**Input:** `Dodge` action, default **Space**. Ignored while `HitStopLock.IsFrozen` (no queue) or `DefeatHandler.IsControlLocked`.
+
+**Motion:** short dash (~**2 tiles**, ~**0.2s**) along current move input, or **last facing** if standing still. Walls stay solid; **pass through enemies** for the dash. No new dodge animation sheet.
+
+**I-frames:** **0.2s from press**, ending a hair before the dash finishes (small vulnerable tail). Separate from post-hit `Health` invuln (~0.5s). Shorter than Elden Ring medium roll (~0.43s) on purpose — specials use readable telegraphs (Section 11).
+
+**Cooldown:** **1.0s** from press (anti-spam; tune in playtests).
+
+**Feel v1:** sprite afterimages (translucent copies of current player sprite along the path) + slight body fade during the dash. Foot dust later/optional.
+
+**Planned file split (build when Max says go):**
+- `PlayerDodge` — dash, i-frames, cooldown, enemy pass-through
+- `PlayerInputReader` — reads `Dodge`, raises request
+- `PlayerDodgeFeel` — afterimages + body fade (reads state only)
+- `PlayerMovement` — yields while dodge is active
+
+**Parry (Stage 2, later):** shorter window than dodge i-frames; yellow `!` = parry-only (dodge still gets hit). Ranged parry-reflect = upgrade, not base (Section 11).
+
 ## 4. Minions
 
 ### 4.1 The Rule of 5
@@ -225,6 +247,9 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] Minion-vs-enemy-type damage effectiveness (a rock-paper-scissors-style weakness system, e.g. Fire minions deal bonus damage to a "flammable" enemy tag): considered and **rejected for now on scope grounds** — flagged here as a possible future feature to revisit post-launch/polish, not a commitment. Plain per-minion-type and per-enemy-type damage numbers (Section 4.3, Section 10) are enough for now.
 - [ ] Camera-drift-while-moving aim difficulty: `CameraFollow` snaps to the Player's position every frame, so aiming a minion attack-command while simultaneously moving (WASD) makes the world drift under a stationary cursor, on top of the target itself shrinking on-screen at more zoomed-out Reference Resolutions. Standing still to aim has zero drift (camera only moves when the Player does). **Partially defused by adding Sweep mode (Section 3.1)** — the default command no longer needs a precise click on an enemy at all, since minions auto-engage anything within their own aggro range once they arrive. Still fully relevant to **Target Lock mode** specifically (forcing all minions onto one exact enemy still needs a precise click), which is exactly when you'd want it — picking one priority target out of a crowd while everything's moving. Reassess once Phase 2's enemy movement exists to test Target Lock against for real. Cheap levers if it's too hard, none needed yet: lower Reference Resolution (less zoom-out), add lerp/smoothing to `CameraFollow` instead of an instant snap, or nothing at all if it plays fine.
 - [ ] **Pixel Perfect + moving-camera sprite shimmer** (noticed Phase 1.5 on Stone): small characters look shaky while walking *only when the camera is scrolling*; fine when the camera is still. Known Unity Pixel Perfect tradeoff — camera snaps to the pixel grid while physics bodies sit on sub-pixel positions. **Not blocking** — good enough for v1 art. Fix later (feel/polish pass, not Phase 2). Candidate approaches — **pick after a short bake-off, no winner locked yet:** (1) Rigidbody2D **Interpolate** on characters; (2) gameplay root stays floaty, **child sprite** snapped to `1/PPU` for draw only; (3) `CameraFollow` / PPC timing & snap tuning; (4) heavier low-res render-target + sub-pixel pan (Godot-style smooth pixel cam — more setup). Industry default for Unity+PPC+physics is often (1)+(2); Stardew-like soft float is a different rendering model. Revisit when shimmer bothers ship quality.
+- [ ] **Special-attack telegraph language** (elites / mini-boss / boss / some ranged — not Rat basics): **Red `!` = dodge/evade answer**; **Yellow `!` = parry-only** (dodging still gets hit). Red types: (a) lock-on guaranteed hit unless dodge i-frames cover impact; (b) ground AOE (leave the paint **or** dodge the pop). Yellow may later include parryable AOE (leave **or** parry). Floor paint: **yellow for yellow AOE** (match the `!`). **`!` cue locked 2026-07-26:** above the **enemy** (or AOE origin), **two-beat** (appear flash → commit flash), gap/duration **per attack**. Player-head alarm rejected as the main language. Basics stay positioning/swarm, not the dodge/parry classroom. Art/`!` sprites + first wired enemy still TBD (Phase 2 telegraphs / Phase 3 elites).
+- [ ] **Ranged parry reflect** — lean: **not** in base Stage 2 parry; unlock later as an upgrade that lets successful parries return projectiles at the attacker. Log only; don’t design/build yet.
+- [x] **Stage 1 dodge** — full lock in **Section 3.3** (2026-07-26). Defaults: Space; 2 tiles / ~0.2s dash; 0.2s i-frames (end before dash ends); 1.0s CD; last facing if still; through enemies; ignore input during hit-stop; afterimages + body fade. **Not built yet** — wait for Max go.
 
 ## 12. Technical Notes (Unity)
 
@@ -323,3 +348,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-25`: Death feel **playable** — `HoldFlash` through squash, fade from flash tint; shadow fades with body. Verified on Rat + Stone. Next: player HP/death or dodge.
 - `2026-07-26`: Death puff **playable** — shared `death_puff` spawned from `DeathFeel` on kill. Visual death package done for Rat/Stone; SFX with later audio pass.
 - `2026-07-26`: First mini-boss moved out of Phase 2 leftovers → Phase 3 Area 1 (built with real area layout). Phase 2 remaining: dodge / telegraphs (+ full defeat→base later).
+- `2026-07-26`: Locked Stage 1 dodge in Section 3.3 (Space, numbers, feel, file split) — **not built yet**. Special telegraph language in Section 11: red/yellow `!` above enemy, two-beat; ranged parry-reflect = later upgrade.

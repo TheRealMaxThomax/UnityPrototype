@@ -6,26 +6,34 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 **Fixes / polish**
 
-- Recall clears Target Lock outline (`MinionCommandManager.HandleRecall` → `ClearLockedTarget`).
-- Post-kill chain: on target death, `MinionController` engages nearest living enemy in `aggroRange`, else `Following`.
-- `PlayerHeartsHud` damage shake — only hearts that lost HP tilt/wiggle.
+- Recall clears Target Lock outline.
+- Post-kill minion aggro chain.
+- `PlayerHeartsHud` damage shake (only hearts that lost HP).
+- Hit sparks spawn on Visual body center again (`HitSparkOnAttack` was using feet).
 
 **Scheduling**
 
-- First mini-boss moved to **Phase 3 Area 1** (not a Phase 2 leftover).
+- First mini-boss → Phase 3 Area 1 (not Phase 2).
+
+**Logged — Stage 1 dodge (GDD §3.3) — NOT BUILT YET**
+
+- Space; ~2 tiles / ~0.2s dash; 0.2s i-frames (end before dash); 1.0s CD; last facing if still; through enemies; walls solid.
+- Ignore dodge while hit-stop frozen (no queue).
+- Feel: afterimages + slight body fade; no new anim.
+- Split: `PlayerDodge` / `PlayerInputReader` / `PlayerDodgeFeel` / `PlayerMovement` yields.
+- Telegraphs (later): red/yellow `!` above enemy, two-beat; yellow AOE floor = yellow; ranged parry-reflect = upgrade.
 
 **Earlier today (still verified)**
 
-- Player HP / defeat stub playable; C# defaults synced to Rat/Stone prefab tunables.
-- Hearts HUD, shared Health, Player invuln, defeat fade/freeze, Player `DeathFeel`.
+- Player HP / defeat stub; hearts HUD; Rat/Stone combat kit.
 
 **Deferred**
 
 - Death / combat SFX; damage number popups.
 - Real defeat → base / Essence drop.
-- Dodge; telegraphs (Phase 2 leftovers).
+- Build dodge (waiting on Max “go”); then telegraphs.
 - First mini-boss + recruitment → Phase 3 Area 1.
 
 ## Next step
 
-Phase 2 leftover: **dodge** or **telegraphs** — pick when you start again.
+**Wait for Max to say go on dodge implementation.** Then telegraphs.

@@ -53,14 +53,40 @@ public class HitSparkOnAttack : MonoBehaviour
         }
     }
 
+    // Body art usually lives on a Visual child (feet pivot on the root). Root-only
+    // GetComponent misses that and used to spawn at the feet.
     private static Vector3 ResolveSpawnPosition(Health victim)
     {
-        SpriteRenderer renderer = victim.GetComponent<SpriteRenderer>();
-        if (renderer != null)
+        SpriteRenderer body = FindBodyRenderer(victim);
+        if (body != null)
         {
-            return renderer.bounds.center;
+            return body.bounds.center;
         }
 
         return victim.transform.position;
+    }
+
+    private static SpriteRenderer FindBodyRenderer(Health victim)
+    {
+        SpriteRenderer onRoot = victim.GetComponent<SpriteRenderer>();
+        if (onRoot != null && !IsNonBodyObject(onRoot.gameObject))
+        {
+            return onRoot;
+        }
+
+        foreach (SpriteRenderer renderer in victim.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (IsNonBodyObject(renderer.gameObject)) continue;
+            return renderer;
+        }
+
+        return null;
+    }
+
+    private static bool IsNonBodyObject(GameObject go)
+    {
+        if (go == null) return true;
+        string n = go.name;
+        return n == "Shadow" || n == "BlobShadow" || n == "StunStars";
     }
 }
