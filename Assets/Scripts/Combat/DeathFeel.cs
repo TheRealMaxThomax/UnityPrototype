@@ -3,7 +3,8 @@ using UnityEngine;
 
 // Feel-only: shared death read for regular enemies + minions (not bosses / player).
 // Sequence: hold killing-blow DamageFlash tint → squash → fade from flash colour to clear.
-// Never writes gameplay truth. SFX / death FX prefab slots later.
+// Optional death_puff prefab spawns at body center on Died (detached; survives corpse Destroy).
+// Never writes gameplay truth. SFX later.
 [RequireComponent(typeof(Health))]
 public class DeathFeel : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class DeathFeel : MonoBehaviour
     [Header("Squash")]
     [SerializeField] private float squashScaleX = 1.15f;
     [SerializeField] private float squashScaleY = 0.55f;
+    [Header("Puff FX")]
+    [SerializeField] private GameObject deathPuffPrefab;
+    [SerializeField] private Vector3 puffSpawnOffset;
+    [SerializeField] private float puffDestroyAfterSeconds = 0.5f;
 
     // Orchestrators (Enemy / Minion) use this for delayed Destroy.
     public float SequenceDuration =>
@@ -27,6 +32,7 @@ public class DeathFeel : MonoBehaviour
     private Color[] fadeStartColors;
     private Coroutine deathRoutine;
     private bool dying;
+    private bool warnedMissingPuff;
 
     private void Awake()
     {
@@ -95,6 +101,7 @@ public class DeathFeel : MonoBehaviour
         }
 
         CaptureFadeStartColors();
+        SpawnDeathPuff();
 
         Vector3 squash = new Vector3(
             visualRestScale.x * squashScaleX,
@@ -177,6 +184,40 @@ public class DeathFeel : MonoBehaviour
                 fadeStartColors[i] = renderer.color;
             }
         }
+    }
+
+    private void SpawnDeathPuff()
+    {
+        if (deathPuffPrefab == null)
+        {
+            if (!warnedMissingPuff)
+            {
+                warnedMissingPuff = true;
+                Debug.LogWarning(
+                    $"DeathFeel on '{name}' has no Death Puff Prefab — create " +
+                    "Prefabs/Combat/death_puff and assign it so kills play the puff.",
+                    this);
+            }
+
+            return;
+        }
+
+        Vector3 spawnPosition = ResolvePuffSpawnPosition() + puffSpawnOffset;
+        GameObject instance = Instantiate(deathPuffPrefab, spawnPosition, Quaternion.identity);
+        if (puffDestroyAfterSeconds > 0f)
+        {
+            Destroy(instance, puffDestroyAfterSeconds);
+        }
+    }
+
+    private Vector3 ResolvePuffSpawnPosition()
+    {
+        if (bodyRenderer != null)
+        {
+            return bodyRenderer.bounds.center;
+        }
+
+        return transform.position;
     }
 
     private void SilenceConflictingFeel()

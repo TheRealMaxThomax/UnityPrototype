@@ -2,21 +2,22 @@
 
 Day-to-day continuity — where we left off, immediate next step. Not for design decisions (those live in `GameDesignDocument.md` Section 11).
 
-## Last session (2026-07-25)
+## Last session (2026-07-26)
 
-Phase 2 **minion field death + death feel** — playable and verified.
+Phase 2 **death feel** locked for now (pending SFX pass).
 
 **Built / verified**
 
-- `Minion` — field despawn on `Died` (colliders off immediately).
-- `DeathFeel` on Rat + Stone — `HoldFlash` → squash → fade (body + shadow). SFX later.
-- Code name stays `Minion`; UI name (e.g. Figlets) deferred.
+- Field death (`Minion` / `Enemy`) + `DeathFeel` HoldFlash → squash → fade.
+- Shared `death_puff` on kill (Rat + Stone) — reads good; SFX later finishes it.
+- Stunned enemies freeze facing (`EnemyAnimator`) — verified.
+- Essence coalesce-from-body / drops deferred until Essence system milestone.
 
 **Deferred**
 
-- Death SFX / puff FX.
+- Death SFX (with full SFX pass).
 - Player HP bar / player death / defeat return.
-- Squad count UI; dodge; telegraphs; mini-boss; recruitment (Phase 3).
+- Dodge; telegraphs; mini-boss; recruitment (Phase 3).
 
 ## Next step
 

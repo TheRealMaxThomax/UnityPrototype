@@ -2,6 +2,7 @@ using UnityEngine;
 
 // Feel-only: reads Rigidbody2D velocity and drives Idle/Walk + facing (MoveX/MoveY).
 // While EnemyCombat is Chase/Attacking, faces the combat target even when standing still.
+// While StunState.IsStunned, facing is frozen (no turn-to-target / walk facing) — Idle pose held.
 // Never writes gameplay truth — passive single-file exception (no input layer).
 // Same parameter contract as MinionAnimator / PlayerAnimator (IsMoving / MoveX / MoveY). No flipX.
 // Animator may live on a Visual child (with SpriteRenderer) while this script stays on the root.
@@ -17,6 +18,7 @@ public class EnemyAnimator : MonoBehaviour
 
     private Rigidbody2D rb;
     private EnemyCombat enemyCombat;
+    private StunState stunState;
     private float lastMoveX;
     private float lastMoveY = -1f; // default face down
 
@@ -24,6 +26,7 @@ public class EnemyAnimator : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         enemyCombat = GetComponent<EnemyCombat>();
+        stunState = GetComponent<StunState>();
 
         if (animator == null)
         {
@@ -47,6 +50,15 @@ public class EnemyAnimator : MonoBehaviour
     private void Update()
     {
         if (animator == null) return;
+
+        // Stun: keep the facing they had when stunned; don't track target or knockback slide.
+        if (stunState != null && stunState.IsStunned)
+        {
+            animator.SetBool(IsMovingHash, false);
+            animator.SetFloat(MoveXHash, lastMoveX);
+            animator.SetFloat(MoveYHash, lastMoveY);
+            return;
+        }
 
         Vector2 velocity = rb.linearVelocity;
         bool isMoving = velocity.sqrMagnitude > moveSpeedThreshold * moveSpeedThreshold;

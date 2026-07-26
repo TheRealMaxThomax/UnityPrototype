@@ -330,7 +330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
   targetRenderer: {fileID: 0}
-  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  flashColor: {r: 0.54901963, g: 0.19607843, b: 0.16470589, a: 1}
   flashDuration: 0.08
 --- !u!114 &6560501972600906204
 MonoBehaviour:
@@ -514,6 +514,9 @@ MonoBehaviour:
   fadeDuration: 0.5
   squashScaleX: 1.15
   squashScaleY: 0.55
+  deathPuffPrefab: {fileID: 1972091098665786117, guid: 1022713189ad4344c8fd4aadea3fb1d9, type: 3}
+  puffSpawnOffset: {x: 0, y: 0, z: 0}
+  puffDestroyAfterSeconds: 0.5
 --- !u!1 &3377715521870805353
 GameObject:
   m_ObjectHideFlags: 0
