@@ -134,7 +134,7 @@ MonoBehaviour:
   moveSpeed: 4
   followStopDistance: 1
   commandStopDistance: 0.2
-  attackDamage: 2
+  attackDamage: 1
   attackRange: 1.2
   attackSpeed: 0.3
   aggroRange: 5
@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a25a7e73e66e174cbf6da9e9a221b0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialCharge
-  hitsToFull: 1
+  hitsToFull: 10
 --- !u!114 &6413623357487923421
 MonoBehaviour:
   m_ObjectHideFlags: 0

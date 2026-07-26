@@ -4,18 +4,25 @@ using UnityEngine;
 // Shared gameplay-truth component for any actor (player, minion, enemy, boss): plain
 // numeric current/max HP plus damage/heal methods. Presentation (hearts, bars, damage
 // flashes) reads HealthChanged / Damaged / Died — display conventions never live here (Section 5.1).
+// Optional invulnerabilityDuration (0 = off) grants a brief post-hit window that ignores
+// further damage — used on Player (~0.5s); leave 0 on minions/enemies.
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 10f;
+    [Tooltip("Seconds of invulnerability after a hit that applies damage. 0 = none.")]
+    [SerializeField] private float invulnerabilityDuration = 0f;
 
     public float MaxHealth => maxHealth;
     public float CurrentHealth { get; private set; }
     public bool IsDead => CurrentHealth <= 0f;
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
 
     public event Action<float, float> HealthChanged; // (current, max)
     // amount applied, optional world-space hit source (attacker position) for feel facing
     public event Action<float, Vector2?> Damaged;
     public event Action Died;
+
+    private float invulnerableUntil;
 
     private void Awake()
     {
@@ -34,7 +41,7 @@ public class Health : MonoBehaviour
 
     private void TakeDamage(float amount, Vector2? hitSourceWorldPosition)
     {
-        if (IsDead || amount <= 0f) return;
+        if (IsDead || amount <= 0f || IsInvulnerable) return;
 
         float before = CurrentHealth;
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
@@ -44,6 +51,10 @@ public class Health : MonoBehaviour
         if (applied > 0f)
         {
             Damaged?.Invoke(applied, hitSourceWorldPosition);
+            if (invulnerabilityDuration > 0f)
+            {
+                invulnerableUntil = Time.time + invulnerabilityDuration;
+            }
         }
 
         if (CurrentHealth <= 0f)

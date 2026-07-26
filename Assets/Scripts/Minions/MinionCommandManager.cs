@@ -28,10 +28,12 @@ public class MinionCommandManager : MonoBehaviour
     public event Action LockedTargetChanged;
 
     private MinionCommandInputReader inputReader;
+    private DefeatHandler defeatHandler;
 
     private void Awake()
     {
         inputReader = GetComponent<MinionCommandInputReader>();
+        defeatHandler = FindFirstObjectByType<DefeatHandler>();
 
         if (targetCamera == null)
         {
@@ -52,6 +54,9 @@ public class MinionCommandManager : MonoBehaviour
         }
     }
 
+    private bool IsPlayerControlLocked =>
+        defeatHandler != null && defeatHandler.IsControlLocked;
+
     private void OnEnable()
     {
         inputReader.SendCommandRequested += HandleSendCommand;
@@ -71,6 +76,7 @@ public class MinionCommandManager : MonoBehaviour
 
     private void HandleSendCommand(Vector2 screenPosition)
     {
+        if (IsPlayerControlLocked) return;
         if (targetCamera == null) return;
 
         Vector2 worldPosition = targetCamera.ScreenToWorldPoint(screenPosition);
@@ -114,6 +120,8 @@ public class MinionCommandManager : MonoBehaviour
 
     private void HandleRecall()
     {
+        if (IsPlayerControlLocked) return;
+
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
         {
             minion.Recall();
@@ -122,6 +130,8 @@ public class MinionCommandManager : MonoBehaviour
 
     private void HandleTargetLockToggle()
     {
+        if (IsPlayerControlLocked) return;
+
         IsTargetLockActive = !IsTargetLockActive;
         if (!IsTargetLockActive)
         {
@@ -132,6 +142,8 @@ public class MinionCommandManager : MonoBehaviour
     // Slice A: every Stone with a valid in-range attack target leaps (charge gating later).
     private void HandleSpecial()
     {
+        if (IsPlayerControlLocked) return;
+
         foreach (StoneSpecial special in FindObjectsByType<StoneSpecial>(FindObjectsSortMode.None))
         {
             special.TrySpecial();

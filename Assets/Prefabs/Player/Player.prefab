@@ -112,6 +112,7 @@ GameObject:
   - component: {fileID: 6531665571779760175}
   - component: {fileID: 751126486019098795}
   - component: {fileID: 442313553698756949}
+  - component: {fileID: -7742786627487364707}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -331,7 +332,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d9f2f1bb958f748986f21874a6f3d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 10
+  maxHealth: 4
+  invulnerabilityDuration: 0.5
 --- !u!114 &6531665571779760175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,3 +374,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenShakeOnDamaged
   cameraShake: {fileID: 0}
+--- !u!114 &-7742786627487364707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8b5b4a32057cd4d87914d09d28dc71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefeatHandler
+  defeatScreenFeel: {fileID: 0}

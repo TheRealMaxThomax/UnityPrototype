@@ -10,16 +10,24 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerInputReader playerInput;
     private HitStopLock hitStopLock;
+    private DefeatHandler defeatHandler;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         playerInput = GetComponent<PlayerInputReader>();
         hitStopLock = GetComponent<HitStopLock>();
+        defeatHandler = GetComponent<DefeatHandler>();
     }
 
     private void FixedUpdate()
     {
+        if (defeatHandler != null && defeatHandler.IsControlLocked)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (hitStopLock != null && hitStopLock.IsFrozen)
         {
             rb.linearVelocity = Vector2.zero;
