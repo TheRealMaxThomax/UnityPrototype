@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,6 +6,7 @@ using UnityEngine.UI;
 // Feel-only: Zelda/Minecraft-style hearts for the player's Health. Half-heart = 1 HP
 // (Section 5.1). Spawns Image children under Heart Container; never writes Health.
 // Forces top-left layout on Play so a center pivot can't shove hearts off-screen.
+// On Damaged, only hearts that lost HP tilt/shake briefly.
 public class PlayerHeartsHud : MonoBehaviour
 {
     [SerializeField] private Health playerHealth;
@@ -16,8 +18,13 @@ public class PlayerHeartsHud : MonoBehaviour
     [Tooltip("Extra gap between hearts (can be 0 or negative to sit tighter).")]
     [SerializeField] private float heartSpacing = 0f;
     [SerializeField] private Vector2 screenPadding = new Vector2(8f, -8f);
+    [Tooltip("How far damaged hearts tilt (degrees). Positive = tip to the right first.")]
+    [SerializeField] private float damageShakeDegrees = 18f;
+    [SerializeField] private float damageShakeDuration = 0.35f;
+    [SerializeField] private int damageShakeOscillations = 4;
 
     private readonly List<Image> heartImages = new List<Image>();
+    private readonly List<Coroutine> heartShakeRoutines = new List<Coroutine>();
     private RectTransform selfRect;
 
     private void Awake()
@@ -63,6 +70,7 @@ public class PlayerHeartsHud : MonoBehaviour
     {
         if (playerHealth == null) return;
         playerHealth.HealthChanged += HandleHealthChanged;
+        playerHealth.Damaged += HandleDamaged;
     }
 
     private void Start()
@@ -80,11 +88,34 @@ public class PlayerHeartsHud : MonoBehaviour
     {
         if (playerHealth == null) return;
         playerHealth.HealthChanged -= HandleHealthChanged;
+        playerHealth.Damaged -= HandleDamaged;
+        StopAllHeartShakes();
     }
 
     private void HandleHealthChanged(float current, float max)
     {
         Rebuild(current, max);
+    }
+
+    // Health fires HealthChanged then Damaged — Rebuild has already updated sprites.
+    private void HandleDamaged(float amount, Vector2? hitSourceWorldPosition)
+    {
+        if (amount <= 0f || playerHealth == null) return;
+
+        float after = playerHealth.CurrentHealth;
+        float before = after + amount;
+        int heartCount = Mathf.Max(0, Mathf.CeilToInt(playerHealth.MaxHealth / 2f));
+
+        for (int i = 0; i < heartCount && i < heartImages.Count; i++)
+        {
+            float heartMin = i * 2f;
+            float beforeInHeart = Mathf.Clamp(before - heartMin, 0f, 2f);
+            float afterInHeart = Mathf.Clamp(after - heartMin, 0f, 2f);
+            if (afterInHeart < beforeInHeart - 0.001f)
+            {
+                PlayDamageShake(i);
+            }
+        }
     }
 
     private void ApplySafeLayout()
@@ -153,19 +184,13 @@ public class PlayerHeartsHud : MonoBehaviour
             heartGo.layer = gameObject.layer;
             heartGo.transform.SetParent(heartContainer, false);
 
-            RectTransform rt = heartGo.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0f, 1f);
-            rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
-            rt.sizeDelta = new Vector2(heartSize, heartSize);
-            rt.anchoredPosition = new Vector2(index * (heartSize + heartSpacing), 0f);
-            rt.localScale = Vector3.one;
-
             Image image = heartGo.GetComponent<Image>();
             image.raycastTarget = false;
             image.preserveAspect = true;
             image.color = Color.white;
             heartImages.Add(image);
+            heartShakeRoutines.Add(null);
+            LayoutHeart(image.rectTransform, index);
         }
 
         for (int i = 0; i < heartImages.Count; i++)
@@ -173,13 +198,93 @@ public class PlayerHeartsHud : MonoBehaviour
             heartImages[i].gameObject.SetActive(i < heartCount);
             if (i < heartCount)
             {
-                RectTransform rt = heartImages[i].rectTransform;
-                rt.anchorMin = new Vector2(0f, 1f);
-                rt.anchorMax = new Vector2(0f, 1f);
-                rt.pivot = new Vector2(0f, 1f);
-                rt.sizeDelta = new Vector2(heartSize, heartSize);
-                rt.anchoredPosition = new Vector2(i * (heartSize + heartSpacing), 0f);
-                rt.localScale = Vector3.one;
+                LayoutHeart(heartImages[i].rectTransform, i);
+            }
+        }
+    }
+
+    // Center pivot so damage tilt rotates around the heart, not its top-left corner.
+    private void LayoutHeart(RectTransform rt, int index)
+    {
+        rt.anchorMin = new Vector2(0f, 1f);
+        rt.anchorMax = new Vector2(0f, 1f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(heartSize, heartSize);
+        rt.anchoredPosition = new Vector2(
+            index * (heartSize + heartSpacing) + heartSize * 0.5f,
+            -heartSize * 0.5f);
+        rt.localScale = Vector3.one;
+        // Don't zero rotation while a prior shake is mid-flight — Damaged restarts it
+        // after Rebuild on the same hit.
+        if (!IsHeartShaking(index))
+        {
+            rt.localRotation = Quaternion.identity;
+        }
+    }
+
+    private bool IsHeartShaking(int index)
+    {
+        return index >= 0 && index < heartShakeRoutines.Count && heartShakeRoutines[index] != null;
+    }
+
+    private void PlayDamageShake(int index)
+    {
+        if (index < 0 || index >= heartImages.Count) return;
+
+        if (index >= heartShakeRoutines.Count)
+        {
+            while (heartShakeRoutines.Count <= index)
+            {
+                heartShakeRoutines.Add(null);
+            }
+        }
+
+        if (heartShakeRoutines[index] != null)
+        {
+            StopCoroutine(heartShakeRoutines[index]);
+            heartShakeRoutines[index] = null;
+            heartImages[index].rectTransform.localRotation = Quaternion.identity;
+        }
+
+        heartShakeRoutines[index] = StartCoroutine(DamageShakeRoutine(index));
+    }
+
+    private IEnumerator DamageShakeRoutine(int index)
+    {
+        RectTransform rt = heartImages[index].rectTransform;
+        float duration = Mathf.Max(0.01f, damageShakeDuration);
+        int oscillations = Mathf.Max(1, damageShakeOscillations);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float decay = 1f - t;
+            // t=0 → +damageShakeDegrees (tilt right), then oscillate while dying out.
+            float angle = damageShakeDegrees * decay *
+                Mathf.Sin((t * oscillations * Mathf.PI) + (Mathf.PI * 0.5f));
+            rt.localRotation = Quaternion.Euler(0f, 0f, angle);
+            yield return null;
+        }
+
+        rt.localRotation = Quaternion.identity;
+        heartShakeRoutines[index] = null;
+    }
+
+    private void StopAllHeartShakes()
+    {
+        for (int i = 0; i < heartShakeRoutines.Count; i++)
+        {
+            if (heartShakeRoutines[i] != null)
+            {
+                StopCoroutine(heartShakeRoutines[i]);
+                heartShakeRoutines[i] = null;
+            }
+
+            if (i < heartImages.Count)
+            {
+                heartImages[i].rectTransform.localRotation = Quaternion.identity;
             }
         }
     }

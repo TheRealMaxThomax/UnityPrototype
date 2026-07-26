@@ -4,10 +4,15 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## Last session (2026-07-26)
 
-**Fixes / AI**
+**Fixes / polish**
 
 - Recall clears Target Lock outline (`MinionCommandManager.HandleRecall` → `ClearLockedTarget`).
 - Post-kill chain: on target death, `MinionController` engages nearest living enemy in `aggroRange`, else `Following`.
+- `PlayerHeartsHud` damage shake — only hearts that lost HP tilt/wiggle.
+
+**Scheduling**
+
+- First mini-boss moved to **Phase 3 Area 1** (not a Phase 2 leftover).
 
 **Earlier today (still verified)**
 
@@ -18,8 +23,9 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 - Death / combat SFX; damage number popups.
 - Real defeat → base / Essence drop.
-- Dodge; telegraphs; mini-boss; recruitment (Phase 3).
+- Dodge; telegraphs (Phase 2 leftovers).
+- First mini-boss + recruitment → Phase 3 Area 1.
 
 ## Next step
 
-Phase 2 leftover: **dodge** or **telegraphs** / mini-boss — pick when you start again.
+Phase 2 leftover: **dodge** or **telegraphs** — pick when you start again.
