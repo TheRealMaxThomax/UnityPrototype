@@ -45,7 +45,7 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 *Decision needed later, not now — flag as an open question in Section 11.*
 
-### 3.3 Stage 1 Dodge (locked 2026-07-26 — **code ready**, Editor wire-up required)
+### 3.3 Stage 1 Dodge (locked 2026-07-26 — **playable**)
 
 **Role:** personal defense for elites / mini-boss / boss / some ranged specials. Rat-type basics are about spacing and not getting cornered — not the main dodge classroom.
 
@@ -67,7 +67,7 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 ### 4.1 The Rule of 5
 - 5 areas, 5 minions types, 5 main bosses, 5 mid-bosses, max party size 25 (5 per type at full symmetry, though any distribution is allowed).
-- Each minion type is unlocked by defeating that area's main boss (or possibly mid-boss — TBD).
+- Minion-type unlock rule locked 2026-07-26 — see **Unlock / area order** below (not “defeat main boss”).
 
 ### 4.2 Minion Types (working list — abilities/names not final)
 
@@ -79,7 +79,10 @@ Exact creature/theme for the player character is still undecided in detail — s
 | Lightning | Chain damage | Ricochets to nearby enemies (chain count scales with upgrade level) | TBD |
 | Nature | Sustain | Lifesteal on hit | TBD |
 
-**Unlock / area order:** Stone is locked as Area 1 / first minion. Order of Fire / Ice / Lightning / Nature areas may still change. Each area’s colour family matches its minion theme (see `Docs/COLOUR_PALETTE.md`) — not necessarily literal lava/blizzard; hue mood is enough (e.g. Fire area = rust/red foliage).
+**Unlock / area order (locked 2026-07-26):**
+- **Area 1 / Stone:** you start the game with Stone. The whole first area (including mini-boss and main boss) is fought with **Stone only**.
+- **Areas 2–5:** the new type for that area is discovered **in the mid-boss fight** — those minions are already battling the mid-boss when you arrive. A short on-screen guide explains what they do; a few join your team. Same pattern each area after Area 1.
+- Order of Fire / Ice / Lightning / Nature areas may still change. Each area’s colour family matches its minion theme (see `Docs/COLOUR_PALETTE.md`) — not necessarily literal lava/blizzard; hue mood is enough (e.g. Fire area = rust/red foliage).
 
 **Minion art (locked 2026-07-25):** all five minion types share the **same base sprite sheet / silhouette / Idle+Walk set** — differentiated by **type colour** (and later, optionally, small extras like different horns). Same Animator layout / slice sizes across types. Keeps animation and outline-shader work shared; new types are mostly recolour + data.
 
@@ -92,7 +95,7 @@ All minions share the same basic attack; the special move is what differentiates
 - Specials do **not** auto-fire. Dedicated key **`F`** (rebindable later): by default **every ready minion** uses its special; if Tab has narrowed selection to a type (e.g. Stone), **only that type’s ready minions** fire. Lets the player bank specials and dump them on demand.
 - **Must have a combat target** to fire — if a minion isn’t targeting an enemy, it doesn’t use its special on that press.
 - **Area gates are separate** from charged combat specials. Wall-break / vine-burn / water-freeze (etc.) may use their own interaction or custom animation later — they do **not** consume or share special charge.
-- **Later (with hold-to-reveal-all HP bars):** optional second bar (under/over the HP bar) showing special charge fill — not in Slice B.
+- **Charge readout (planned):** while hold-to-reveal (or always on that minion’s bar — TBD), show hit charge as text e.g. **`4/10`** above the HP bar in that type’s ready-outline colour. Not built yet.
 
 **Stone special (locked 2026-07-24; stun added 2026-07-25):**
 - **Move:** big leap toward the current attack target, land **just short** of them, slam that **single** enemy (AoE radius = later upgrade, not v1).
@@ -107,12 +110,15 @@ All minions share the same basic attack; the special move is what differentiates
 **Ice special (intent locked 2026-07-25 — not built yet):** combat special slows both **movement speed** and **attack speed** (not move-only). Area gate (freeze water) stays separate from the combat special.
 
 ### 4.3 Minion Upgrades
-- Each minion type has 5 upgrade levels (per-type, not global), e.g., Lightning ricochet count increases by 1 per level (1 → 5 ricochets).
+- Each minion type has **5 upgrade levels** (per-type, not global), e.g., Lightning ricochet count increases by 1 per level (1 → 5 ricochets). Combat specials are available from type unlock (not gated on the area’s final boss); upgrades can evolve them.
+- **Type Essence** (e.g. Stone Essence, Fire Essence — own sprites; distinct from white common **Essence**): each area’s **main boss** is wielding/stealing that type’s power (Stone boss = strength, Fire boss = fire, etc.). Defeat them to **recover** the Type Essence for your minions (Area 5: find it before the final boss). Return it to base to **unlock that type’s upgrade shrine** (Section 6). Specials stay available before this — Type Essence opens the upgrade tree, not the first special.
+- **Ranks 1–4:** buy with white Essence; cost rises each rank.
+- **Rank 5 (capstone):** gated by a harder **Relic / metroidvania find** (**lean B** — puzzle, side path, or needs other minion types / higher counts). Bigger power jump than 1–4. **Lean C** (extra dedicated boss per type) only if near end of production and time allows — not the default plan.
 - Global minion upgrades also exist (all minions get more HP, base damage, move speed, etc.) via base upgrades — stacks with per-type levels.
-- Upgrades cost limited, scarce materials (Section 6) — not just "grind basic wood infinitely."
 
 ### 4.4 Minion Death & Recruitment
-- Minions that die in combat are **permanently lost** for that run until the player returns to base and "makes more" (mechanism TBD — likely costs a base resource per minion, capped by current max capacity).
+- **First unlock of a type (Areas 2–5):** field join at that area’s mid-boss encounter (Section 4.2) — not purchased at base.
+- **Replacements / capacity:** minions that die in combat are **permanently lost** for that run until the player returns to base and "makes more" (mechanism TBD — likely costs a base resource per minion, capped by current max capacity). Base recruitment is for topping up after losses / expanding capacity — not how you first meet Fire/Ice/etc.
 - This makes the recall (right-click) mechanic meaningfully risky/valuable — losing minions has a real cost.
 - **On the unified defeat/forced-return event (Section 7):** any minions still alive at that moment are auto-recalled safely back to base along with the player — only Essence held at the time is at risk (Section 7), and only minions that had already died in combat *before* that moment are lost. Being forced back by bad timing should never itself cost you minions; only losing them in a fight does.
 
@@ -129,7 +135,7 @@ All minions share the same basic attack; the special move is what differentiates
   - Minions: numeric HP — no persistent per-minion bar by default (fragile/expendable); visible via the hold-to-reveal bars option below, and/or a damage flash. Exact heart-style vs bar chrome still tunable later.
   - Regular enemies: numeric HP, not constrained to "heart" values. **World-space mini HP bar** appears after first damage and **fades after ~2–3s with no further hits** (avoids permanent clutter). Not a full-time HUD element.
   - Bosses: numeric HP, dedicated Elden Ring-style screen-anchored health bar.
-- **Hold-to-reveal all bars** (follow-up after basic fade bars work): a held key shows HP bars for enemies, minions, etc., for players who want full readouts. Same bar widgets, different visibility mode — not required on day one of Phase 2.
+- **Hold-to-reveal all bars** (planned next polish pass): a held key shows HP bars for enemies, minions, etc. Same bar widgets, different visibility mode. Pair with minion special charge text (`4/10` in type ready colour) when revealing.
 - This means enemy/boss HP numbers are never forced to line up with player heart values — a swarm of minions chipping down a boss's health bar and a sword hit taking the player's hearts down are balanced completely independently.
 - Minion-swarm-vs-single-target damage output is balanced via per-hit damage + attack cooldown numbers (not a hard physical crowding cap) — see Section 11 for the related collider-size note.
 - **Heart / damage units (locked 2026-07-26):** half-heart = `1` HP. Attacks deal **one shared damage number** to whoever they hit — no separate player-vs-minion damage conversion. Player fragility comes from a **small max HP**, not a different health class.
@@ -161,13 +167,15 @@ No per-direction attack / hurt / death animation sheets on characters. Character
 
 Two-tier resource economy (Hollow Knight-inspired, reskinned to fit the story), replacing raw multi-material gathering:
 
-1. **Essence** — common currency. Dropped by killing enemies and breaking corrupted environment objects; not "loot," but fragments of the overlord's own stolen life-force/power being reclaimed. Used for frequent, broad upgrades: per-type minion levels, global minion buffs (HP/damage/speed), player HP. Auto-collected on pickup, no inventory management.
-2. **Relics** — rare, named, hand-placed materials. Found in hidden nooks, held by mid-bosses/main bosses, or dropped by unique tougher enemies. Narratively, these are fragments of the overlord's former identity or literal possessions of the 5 adventurers who took the castle (a shard of the old crown, a bound minion core, etc.). Gate the big/limited upgrades (per-type max level, form-specific upgrades). **Their item descriptions double as the game's lore delivery** — no separate lore-note system needed.
+1. **Essence** — common (white) currency. Dropped by killing enemies and breaking corrupted environment objects; fragments of the overlord's stolen life-force being reclaimed. Buys frequent upgrades: per-type ranks 1–4, global minion buffs, player HP. Auto-collected on pickup.
+2. **Type Essence** (Stone / Fire / Ice / Lightning / Nature Essence) — rare typed Relics with **their own sprites**. Main-boss reward for that area (Area 5: pre-final-boss find). Returned to a matching **base shrine** to unlock that type’s upgrade tree. Not the same item as white Essence.
+3. **Other Relics** — rare, named, hand-placed (hidden nooks, optional paths, tougher elites, etc.). Gate capstones (e.g. per-type **rank 5**) and form-specific upgrades. Descriptions double as lore delivery.
 
 Other notes:
-- No inventory/chest UI — everything is either auto-collected (Essence) or a fixed narrative pickup (Relics).
+- No inventory/chest UI — everything is either auto-collected (Essence) or a fixed narrative pickup (Relics / Type Essence).
 - Base upgrades: visual + functional (e.g., +1 max minion capacity, unlock new features), spent from Essence/Relics as above.
-- **Scarcity by design:** Relics are placed 1:1 with what's needed to hit max level for their associated upgrade (not more), and/or gated to later areas — decide per-Relic during content planning, not up front.
+- **Per-type upgrade shrines (locked 2026-07-26):** side hall of **five stone pedestals** — start **broken/inert**. When you return that Type Essence, the pedestal **glows in that type’s ready-outline colour** (Stone orange, Ice blue, etc.) and the **Type Essence sprite floats above** it. Interact to buy that type’s upgrade ranks.
+- **Scarcity by design:** Type Essences and rank-5 Relics are placed 1:1 with what’s needed — decide per item during content planning.
 - No carry-capacity system — replaced by the day/night risk mechanic below, which does the same job (encourages returning to base) without needing a separate limit/UI.
 
 ## 7. Day/Night Cycle
@@ -197,9 +205,9 @@ This design combines a lot of independently complex systems: minion RTS-lite con
 ### Recommended phase order (Built vs. not built — keep current as phases complete)
 1. [x] **Vertical slice (do this first):** WASD player (Stage 1 form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall (run-back), 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
 1.5. [x] **First-pass character art + walk animation:** hand-drawn Player / Stone / Rat sprites in Aseprite + Idle/Walk Animator plumbing. Temporary learning art — expect to remake later. Environment tiles stay free/purchased packs (Kenney Tiny Dungeon for now; proper env packs later to save map-building time). Goal: characters read as characters, not placeholder squares, before combat depth.
-2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, and minion death/loss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial:** Rat chase/hit + combat presentation + **Stone special A→C2** + **minion field death** + **death feel** + **player hearts HUD / 0.5s i-frames / You Died stub** + **dodge code** (Editor wire-up → playable). **Next:** wire dodge in Editor / telegraphs; full defeat→base later. First mini-boss + recruitment stay Phase 3.
-3. [ ] **Area 1 complete:** first mini-boss (as the area is laid out), main boss, minion-recruitment-at-base, first base upgrade (+1 capacity), and area-gate mechanic (stone wall). *Real level geometry with obstacles shows up around here — this is the point to reconsider direct-move minion steering and evaluate adding NavMeshPlus (Section 12) if minions are getting stuck on terrain.*
-4. [ ] **Second minion type + day/night cycle:** introduce Fire (or whichever is next), the day/night timer, and the mid-boss safe-zone flag.
+2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, and minion death/loss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial / playable:** Rat + Stone combat kit, death feel, hearts HUD, You Died stub, **dodge**. **Next polish (before / alongside hub):** combat+death **SFX**, **damage number popups**, **hold-to-reveal HP bars**, minion special charge **`4/10`** text. Telegraphs wait for first special-attack enemy (Area 1+). **Full defeat→base after Main Hub exists.** Tab type-select when second minion type arrives.
+3. [ ] **Main Hub + Area 1:** castle hub / game start → build through Area 1 (Stone only for mini-boss + main boss). Mini-boss, main boss, stone gate, base recruitment (replacements) + first capacity upgrade. Telegraphs with first elite/special enemy. *Real level geometry → reconsider NavMeshPlus (Section 12) if minions stick.*
+4. [ ] **Second minion type + day/night cycle:** Fire (or next) discovered at Area 2 mid-boss (guide popup + join); day/night timer; mid-boss safe-zone flag. Tab type-select around here.
 5. [ ] **Player form 2 (Stage 2):** parry/stun added once combat depth from steps 2–4 is proven fun.
 6. [ ] **Repeat 3–4 pattern for Areas 3–5**, adding remaining minion types, Stage 3 form, and final offensive ability.
 7. [ ] **Content/polish pass:** lore text, environmental storytelling, art pass, balancing.
@@ -232,8 +240,10 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
 - [x] **Stun vs basic attack cooldown** — **resolved 2026-07-25:** pause enemy basic attack cooldown while stunned (remaining wait freezes; does not full-reset). If already ready before stun, still ready after. Implemented in `EnemyCombat`.
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
-- [ ] Minion-type unlock tied to main boss or mid-boss of each area?
-- [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?).
+- [x] **Minion-type unlock** — **resolved 2026-07-26** (Section 4.2 / 4.4): Area 1 = start with Stone, whole area Stone-only. Areas 2–5 = new type found fighting that area’s **mid-boss**; unlock only if mid-boss is **defeated** (die before kill = no unlock). Short guide UI + a few join on success. Base recruitment = replacements / capacity, not first unlock.
+- [x] **Per-type upgrade economy** — **lean 2026-07-26** (Section 4.3 / 6): combat special from type unlock (not main-boss gated). Main boss → **Type Essence** → unlocks that type’s **base shrine**. Ranks **1–4** = white Essence (rising cost). Rank **5** = harder Relic / metroidvania gate (**lean B**; optional extra boss = C only if time later).
+- [x] **Base shrine + Type Essence lore** — **locked 2026-07-26** (Section 4.3 / 6): side-hall **broken stone pedestals** → glow type ready-colour + floating Type Essence when restored. Main bosses **steal/wield** that type’s power; you reclaim Essence for the minions. Art still to draw when hub is built.
+- [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?) — replacements after deaths; first unlock is field join (above).
 - [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 ice were rough examples).
 - [ ] Names/theme/setting specifics (castle name, minion names, overlord's name, etc.), and specific Relic identities/lore text — low priority, can wait until content pass.
 - [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher night danger multiplier, same underlying system with different parameters) — big IF, way in the future, not for initial release.
@@ -346,3 +356,5 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-26`: Death puff **playable** — shared `death_puff` spawned from `DeathFeel` on kill. Visual death package done for Rat/Stone; SFX with later audio pass.
 - `2026-07-26`: First mini-boss moved out of Phase 2 leftovers → Phase 3 Area 1 (built with real area layout). Phase 2 remaining: dodge / telegraphs (+ full defeat→base later).
 - `2026-07-26`: Locked Stage 1 dodge in Section 3.3; **implemented** `PlayerDodge` / `PlayerDodgeFeel` / `Dodge` input + `Health.GrantInvulnerability`. Playable after Editor wire-up. Retuned to 3 / 0.14 / 0.12 / **1.5s CD**. Parry window lean ~0.08s (Section 11).
+- `2026-07-26`: Locked minion unlock — Area 1 Stone-only from start; Areas 2–5 unlock at mid-boss on kill (guide + join). Per-type tree: Type Essence from main boss (boss stole that power) → broken pedestals in hub side hall glow + float Essence; ranks 1–4 white Essence; rank 5 metroidvania Relic (lean B). Next work: SFX → damage numbers → hold-to-reveal + `4/10` → Hub / Area 1.
+- `2026-07-26`: Mid-boss unlock requires defeating the mid-boss (no unlock if you die first).
