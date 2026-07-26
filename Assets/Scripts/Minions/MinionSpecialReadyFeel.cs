@@ -2,13 +2,10 @@ using UnityEngine;
 
 // Feel-only: toggles the ready outline on the body SpriteRenderer when MinionSpecialCharge is full.
 // Never writes charge. Uses MaterialPropertyBlock so per-minion colour/on-off don't share state.
+// Refreshes sprite UV rect while ready so walk-frame changes keep sheet-bleed clamp correct.
 [RequireComponent(typeof(MinionSpecialCharge))]
 public class MinionSpecialReadyFeel : MonoBehaviour
 {
-    private static readonly int OutlineEnabledId = Shader.PropertyToID("_OutlineEnabled");
-    private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
-    private static readonly int OutlineWidthId = Shader.PropertyToID("_OutlineWidth");
-
     [SerializeField] private SpriteRenderer targetRenderer;
     [SerializeField] private Material outlineMaterial;
     [SerializeField] private Color outlineColor = new Color(1f, 0.55f, 0.15f, 1f);
@@ -16,6 +13,8 @@ public class MinionSpecialReadyFeel : MonoBehaviour
 
     private MinionSpecialCharge charge;
     private MaterialPropertyBlock propertyBlock;
+    private Sprite lastSprite;
+    private bool outlineOn;
     private bool warnedMissing;
 
     private void Awake()
@@ -65,6 +64,18 @@ public class MinionSpecialReadyFeel : MonoBehaviour
         ApplyOutline(false);
     }
 
+    private void LateUpdate()
+    {
+        if (!outlineOn || targetRenderer == null) return;
+
+        Sprite sprite = targetRenderer.sprite;
+        if (sprite == lastSprite) return;
+
+        lastSprite = sprite;
+        SpriteOutlineUtil.WriteOutline(
+            targetRenderer, propertyBlock, true, outlineColor, outlineWidthPixels);
+    }
+
     private void OnValidate()
     {
         if (!Application.isPlaying || targetRenderer == null || propertyBlock == null) return;
@@ -80,11 +91,10 @@ public class MinionSpecialReadyFeel : MonoBehaviour
     {
         if (targetRenderer == null) return;
 
-        targetRenderer.GetPropertyBlock(propertyBlock);
-        propertyBlock.SetFloat(OutlineEnabledId, enabled ? 1f : 0f);
-        propertyBlock.SetColor(OutlineColorId, outlineColor);
-        propertyBlock.SetFloat(OutlineWidthId, Mathf.Max(0f, outlineWidthPixels));
-        targetRenderer.SetPropertyBlock(propertyBlock);
+        outlineOn = enabled;
+        lastSprite = targetRenderer.sprite;
+        SpriteOutlineUtil.WriteOutline(
+            targetRenderer, propertyBlock, enabled, outlineColor, outlineWidthPixels);
     }
 
     private void ResolveTargetRenderer()

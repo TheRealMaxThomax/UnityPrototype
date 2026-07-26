@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Orchestrator: turns raw command-input events into gameplay outcomes — telling minions
@@ -10,6 +11,9 @@ using UnityEngine;
 // to engage along the way — good for clearing a general area without precise per-enemy clicks.
 // Target Lock ON forces every minion onto the exact enemy under the cursor, overriding whatever
 // they were doing — for picking one priority target out of a crowd.
+//
+// LockedTarget = the enemy committed under Target Lock (outline feel reads this). Cleared when
+// mode turns off, click misses / hits ground while locked, or that enemy dies. Sweep never sets it.
 [RequireComponent(typeof(MinionCommandInputReader))]
 public class MinionCommandManager : MonoBehaviour
 {
@@ -17,6 +21,11 @@ public class MinionCommandManager : MonoBehaviour
     [SerializeField] private LayerMask enemyLayerMask;
 
     public bool IsTargetLockActive { get; private set; }
+
+    // Enemy Health currently designated by Target Lock click. Null in Sweep / when cleared.
+    public Health LockedTarget { get; private set; }
+
+    public event Action LockedTargetChanged;
 
     private MinionCommandInputReader inputReader;
 
@@ -57,6 +66,7 @@ public class MinionCommandManager : MonoBehaviour
         inputReader.RecallRequested -= HandleRecall;
         inputReader.TargetLockToggleRequested -= HandleTargetLockToggle;
         inputReader.SpecialRequested -= HandleSpecial;
+        ClearLockedTarget();
     }
 
     private void HandleSendCommand(Vector2 screenPosition)
@@ -74,6 +84,16 @@ public class MinionCommandManager : MonoBehaviour
             // (default) mode this check is skipped entirely — every click is just a move order.
             Collider2D hit = Physics2D.OverlapPoint(worldPosition, enemyLayerMask);
             targetHealth = hit != null ? hit.GetComponent<Health>() : null;
+
+            if (targetHealth != null)
+            {
+                SetLockedTarget(targetHealth);
+            }
+            else
+            {
+                // Clicked empty ground (or left the enemy) while Target Lock is on.
+                ClearLockedTarget();
+            }
         }
 
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
@@ -103,6 +123,10 @@ public class MinionCommandManager : MonoBehaviour
     private void HandleTargetLockToggle()
     {
         IsTargetLockActive = !IsTargetLockActive;
+        if (!IsTargetLockActive)
+        {
+            ClearLockedTarget();
+        }
     }
 
     // Slice A: every Stone with a valid in-range attack target leaps (charge gating later).
@@ -112,5 +136,34 @@ public class MinionCommandManager : MonoBehaviour
         {
             special.TrySpecial();
         }
+    }
+
+    private void SetLockedTarget(Health target)
+    {
+        if (LockedTarget == target) return;
+
+        if (LockedTarget != null)
+        {
+            LockedTarget.Died -= HandleLockedTargetDied;
+        }
+
+        LockedTarget = target;
+
+        if (LockedTarget != null)
+        {
+            LockedTarget.Died += HandleLockedTargetDied;
+        }
+
+        LockedTargetChanged?.Invoke();
+    }
+
+    private void ClearLockedTarget()
+    {
+        SetLockedTarget(null);
+    }
+
+    private void HandleLockedTargetDied()
+    {
+        ClearLockedTarget();
     }
 }

@@ -1,14 +1,16 @@
 using System.Collections;
 using UnityEngine;
 
-// Feel-only: white (or tinted) flash on the victim's body SpriteRenderer when Health.Damaged fires.
+// Feel-only: red body tint on the victim's SpriteRenderer when Health.Damaged fires.
 // Never writes gameplay truth. Overlapping hits restart the flash timer.
 // Body may live on a Visual child (SpriteHop convention) — auto-find skips Shadow / BlobShadow.
+// (Hit-spark overlay FX stay white — different system.)
 [RequireComponent(typeof(Health))]
 public class DamageFlash : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer targetRenderer;
-    [SerializeField] private Color flashColor = Color.white;
+    // Matches Rat/Stone/Player Inspector — palette HP-missing red #8c322a.
+    [SerializeField] private Color flashColor = new Color(0.549f, 0.196f, 0.165f, 1f);
     [SerializeField] private float flashDuration = 0.08f;
 
     public float FlashDuration => flashDuration;

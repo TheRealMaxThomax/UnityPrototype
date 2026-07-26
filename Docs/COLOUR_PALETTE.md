@@ -30,6 +30,8 @@ Player: sage cloth mid `#647356`; helmet/armour from cool grey.
 | HP healthy | `#408060` |
 | HP missing | `#8c322a` |
 | Hit spark | White |
+| Damage flash (body tint) | `#8c322a` (same swatch as HP missing — locked; not Fire peak) |
+| Target Lock outline | White (steady; not a minion-type ready colour) |
 | Fire peak | `#cc2d1f` |
 | Lightning / temp telegraph | `#e6c317` |
 | Nature peak | `#24b36b` |

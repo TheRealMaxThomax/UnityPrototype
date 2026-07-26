@@ -4,18 +4,18 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## Last session (2026-07-26)
 
-Phase 2 **death feel** locked for now (pending SFX pass).
+Phase 2 polish: death feel + Target Lock outline + outline bleed fix — verified.
 
 **Built / verified**
 
-- Field death (`Minion` / `Enemy`) + `DeathFeel` HoldFlash → squash → fade.
-- Shared `death_puff` on kill (Rat + Stone) — reads good; SFX later finishes it.
-- Stunned enemies freeze facing (`EnemyAnimator`) — verified.
-- Essence coalesce-from-body / drops deferred until Essence system milestone.
+- Death feel + `death_puff` (SFX later).
+- Stun facing freeze on enemies.
+- Target Lock white outline (`LockedTarget` + `TargetLockOutlineFeel` on CommandCentre).
+- `MinionReadyOutline` — 4-neighbor + **UV clamp** (no packed-sheet bleed). Damage flash logged as red `#8c322a`.
 
 **Deferred**
 
-- Death SFX (with full SFX pass).
+- Death / combat SFX pass.
 - Player HP bar / player death / defeat return.
 - Dodge; telegraphs; mini-boss; recruitment (Phase 3).
 

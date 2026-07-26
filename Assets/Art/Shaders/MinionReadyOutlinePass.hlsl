@@ -9,6 +9,8 @@ float4 _Color;
 float4 _OutlineColor;
 float _OutlineWidth;
 float _OutlineEnabled;
+float4 _SpriteUVMin;
+float4 _SpriteUVMax;
 
 TEXTURE2D(_MainTex);
 SAMPLER(sampler_MainTex);
@@ -53,6 +55,13 @@ Varyings UnlitVertex(Attributes input)
 
 float SampleAlpha(float2 uv)
 {
+    // Ignore neighbors outside this sprite's UV rect (packed sheet bleed).
+    if (uv.x < _SpriteUVMin.x || uv.x > _SpriteUVMax.x ||
+        uv.y < _SpriteUVMin.y || uv.y > _SpriteUVMax.y)
+    {
+        return 0.0;
+    }
+
     return SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).a;
 }
 
@@ -64,16 +73,13 @@ float4 UnlitFragment(Varyings input) : SV_Target
     // Props kept outside UnityPerMaterial CBUFFER so MaterialPropertyBlock toggles reliably.
     if (_OutlineEnabled > 0.5 && color.a < 0.1)
     {
+        // Cardinal-only (no diagonals) — avoids 1px "raised" bumps on noses/corners.
         float2 px = _MainTex_TexelSize.xy * max(0.0, _OutlineWidth);
         float outlineAlpha = 0.0;
         outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2( px.x,  0)));
         outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2(-px.x,  0)));
         outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2( 0,  px.y)));
         outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2( 0, -px.y)));
-        outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2( px.x,  px.y)));
-        outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2(-px.x,  px.y)));
-        outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2( px.x, -px.y)));
-        outlineAlpha = max(outlineAlpha, SampleAlpha(input.uv + float2(-px.x, -px.y)));
 
         if (outlineAlpha > 0.1)
         {

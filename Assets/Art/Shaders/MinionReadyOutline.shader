@@ -7,6 +7,8 @@ Shader "Custom/MinionReadyOutline"
         _OutlineColor ("Outline Color", Color) = (1, 0.55, 0.15, 1)
         _OutlineWidth ("Outline Width (px)", Float) = 1
         [HideInInspector] _OutlineEnabled ("Outline Enabled", Float) = 0
+        [HideInInspector] _SpriteUVMin ("Sprite UV Min", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _SpriteUVMax ("Sprite UV Max", Vector) = (1, 1, 0, 0)
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
         [HideInInspector] _Flip ("Flip", Vector) = (1,1,1,1)
         [HideInInspector] _AlphaTex ("External Alpha", 2D) = "white" {}
