@@ -45,27 +45,23 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 *Decision needed later, not now — flag as an open question in Section 11.*
 
-### 3.3 Stage 1 Dodge (locked 2026-07-26 — not built yet)
+### 3.3 Stage 1 Dodge (locked 2026-07-26 — **code ready**, Editor wire-up required)
 
 **Role:** personal defense for elites / mini-boss / boss / some ranged specials. Rat-type basics are about spacing and not getting cornered — not the main dodge classroom.
 
 **Input:** `Dodge` action, default **Space**. Ignored while `HitStopLock.IsFrozen` (no queue) or `DefeatHandler.IsControlLocked`.
 
-**Motion:** short dash (~**2 tiles**, ~**0.2s**) along current move input, or **last facing** if standing still. Walls stay solid; **pass through enemies** for the dash. No new dodge animation sheet.
+**Motion:** short dash (~**3 tiles**, dash duration default **0.14s**) along current move input (diagonals OK), or **last cardinal facing** if standing still. Walls stay solid; **pass through enemies** for the dash. No new dodge animation sheet.
 
-**I-frames:** **0.2s from press**, ending a hair before the dash finishes (small vulnerable tail). Separate from post-hit `Health` invuln (~0.5s). Shorter than Elden Ring medium roll (~0.43s) on purpose — specials use readable telegraphs (Section 11).
+**I-frames:** **0.12s from press** via `Health.GrantInvulnerability` — ends before dash finishes (small vulnerable tail). Separate from post-hit `Health` invuln (~0.5s). Tuned 2026-07-26 after playtest (was 2 / 0.22 / 0.2 — felt like a faded walk).
 
-**Cooldown:** **1.0s** from press (anti-spam; tune in playtests).
+**Cooldown:** **1.5s** from press (anti-spam; tuned 2026-07-26 — 1.0 felt too spammy).
 
-**Feel v1:** sprite afterimages (translucent copies of current player sprite along the path) + slight body fade during the dash. Foot dust later/optional.
+**Feel v1:** `PlayerDodgeFeel` — sprite afterimages + slight body fade. Foot dust later/optional.
 
-**Planned file split (build when Max says go):**
-- `PlayerDodge` — dash, i-frames, cooldown, enemy pass-through
-- `PlayerInputReader` — reads `Dodge`, raises request
-- `PlayerDodgeFeel` — afterimages + body fade (reads state only)
-- `PlayerMovement` — yields while dodge is active
+**Scripts:** `PlayerDodge` + `PlayerDodgeFeel` + `PlayerInputReader` (`DodgeRequested`) + `PlayerMovement` yields while `IsDodging`.
 
-**Parry (Stage 2, later):** shorter window than dodge i-frames; yellow `!` = parry-only (dodge still gets hit). Ranged parry-reflect = upgrade, not base (Section 11).
+**Parry (Stage 2, later):** shorter window than dodge i-frames (**lean ~0.06–0.08s** active — see Section 11); yellow `!` = parry-only (dodge still gets hit). Ranged parry-reflect = upgrade, not base.
 
 ## 4. Minions
 
@@ -201,7 +197,7 @@ This design combines a lot of independently complex systems: minion RTS-lite con
 ### Recommended phase order (Built vs. not built — keep current as phases complete)
 1. [x] **Vertical slice (do this first):** WASD player (Stage 1 form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall (run-back), 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
 1.5. [x] **First-pass character art + walk animation:** hand-drawn Player / Stone / Rat sprites in Aseprite + Idle/Walk Animator plumbing. Temporary learning art — expect to remake later. Environment tiles stay free/purchased packs (Kenney Tiny Dungeon for now; proper env packs later to save map-building time). Goal: characters read as characters, not placeholder squares, before combat depth.
-2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, and minion death/loss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial:** Rat chase/hit + combat presentation + **Stone special A→C2** + **minion field death** + **death feel** + **player hearts HUD / 0.5s i-frames / You Died stub** (**playable**). **Next:** dodge / telegraphs; full defeat→base later. First mini-boss + recruitment stay Phase 3 (built with Area 1, not as a Phase 2 leftover).
+2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, and minion death/loss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial:** Rat chase/hit + combat presentation + **Stone special A→C2** + **minion field death** + **death feel** + **player hearts HUD / 0.5s i-frames / You Died stub** + **dodge code** (Editor wire-up → playable). **Next:** wire dodge in Editor / telegraphs; full defeat→base later. First mini-boss + recruitment stay Phase 3.
 3. [ ] **Area 1 complete:** first mini-boss (as the area is laid out), main boss, minion-recruitment-at-base, first base upgrade (+1 capacity), and area-gate mechanic (stone wall). *Real level geometry with obstacles shows up around here — this is the point to reconsider direct-move minion steering and evaluate adding NavMeshPlus (Section 12) if minions are getting stuck on terrain.*
 4. [ ] **Second minion type + day/night cycle:** introduce Fire (or whichever is next), the day/night timer, and the mid-boss safe-zone flag.
 5. [ ] **Player form 2 (Stage 2):** parry/stun added once combat depth from steps 2–4 is proven fun.
@@ -249,7 +245,8 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] **Pixel Perfect + moving-camera sprite shimmer** (noticed Phase 1.5 on Stone): small characters look shaky while walking *only when the camera is scrolling*; fine when the camera is still. Known Unity Pixel Perfect tradeoff — camera snaps to the pixel grid while physics bodies sit on sub-pixel positions. **Not blocking** — good enough for v1 art. Fix later (feel/polish pass, not Phase 2). Candidate approaches — **pick after a short bake-off, no winner locked yet:** (1) Rigidbody2D **Interpolate** on characters; (2) gameplay root stays floaty, **child sprite** snapped to `1/PPU` for draw only; (3) `CameraFollow` / PPC timing & snap tuning; (4) heavier low-res render-target + sub-pixel pan (Godot-style smooth pixel cam — more setup). Industry default for Unity+PPC+physics is often (1)+(2); Stardew-like soft float is a different rendering model. Revisit when shimmer bothers ship quality.
 - [ ] **Special-attack telegraph language** (elites / mini-boss / boss / some ranged — not Rat basics): **Red `!` = dodge/evade answer**; **Yellow `!` = parry-only** (dodging still gets hit). Red types: (a) lock-on guaranteed hit unless dodge i-frames cover impact; (b) ground AOE (leave the paint **or** dodge the pop). Yellow may later include parryable AOE (leave **or** parry). Floor paint: **yellow for yellow AOE** (match the `!`). **`!` cue locked 2026-07-26:** above the **enemy** (or AOE origin), **two-beat** (appear flash → commit flash), gap/duration **per attack**. Player-head alarm rejected as the main language. Basics stay positioning/swarm, not the dodge/parry classroom. Art/`!` sprites + first wired enemy still TBD (Phase 2 telegraphs / Phase 3 elites).
 - [ ] **Ranged parry reflect** — lean: **not** in base Stage 2 parry; unlock later as an upgrade that lets successful parries return projectiles at the attacker. Log only; don’t design/build yet.
-- [x] **Stage 1 dodge** — full lock in **Section 3.3** (2026-07-26). Defaults: Space; 2 tiles / ~0.2s dash; 0.2s i-frames (end before dash ends); 1.0s CD; last facing if still; through enemies; ignore input during hit-stop; afterimages + body fade. **Not built yet** — wait for Max go.
+- [ ] **Parry active window** — lean **~0.08s** start (tighter than dodge’s 0.12s i-frames; try **0.06** if 0.08 feels too safe). Yellow `!` + commit flash do the fairness work. Not built (Stage 2).
+- [x] **Stage 1 dodge** — locked + **playable** (2026-07-26). See §3.3. Defaults after feel tune: **3 tiles / 0.14s dash / 0.12s i-frames / 1.5s CD**.
 
 ## 12. Technical Notes (Unity)
 
@@ -348,4 +345,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-25`: Death feel **playable** — `HoldFlash` through squash, fade from flash tint; shadow fades with body. Verified on Rat + Stone. Next: player HP/death or dodge.
 - `2026-07-26`: Death puff **playable** — shared `death_puff` spawned from `DeathFeel` on kill. Visual death package done for Rat/Stone; SFX with later audio pass.
 - `2026-07-26`: First mini-boss moved out of Phase 2 leftovers → Phase 3 Area 1 (built with real area layout). Phase 2 remaining: dodge / telegraphs (+ full defeat→base later).
-- `2026-07-26`: Locked Stage 1 dodge in Section 3.3 (Space, numbers, feel, file split) — **not built yet**. Special telegraph language in Section 11: red/yellow `!` above enemy, two-beat; ranged parry-reflect = later upgrade.
+- `2026-07-26`: Locked Stage 1 dodge in Section 3.3; **implemented** `PlayerDodge` / `PlayerDodgeFeel` / `Dodge` input + `Health.GrantInvulnerability`. Playable after Editor wire-up. Retuned to 3 / 0.14 / 0.12 / **1.5s CD**. Parry window lean ~0.08s (Section 11).

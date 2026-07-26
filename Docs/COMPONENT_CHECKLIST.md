@@ -4,8 +4,10 @@ Scripts Max must manually add to a GameObject/prefab in the Unity Editor. Check 
 
 | Script | Add to (GameObject/Prefab) | If missing... | Startup warning? |
 |---|---|---|---|
-| `PlayerInputReader` | `Player` GameObject | No movement input is read; player never moves. | Yes — logs a warning naming the GameObject if the "Move Action Reference" slot is unassigned. |
+| `PlayerInputReader` | `Player` GameObject | No movement input is read; player never moves. If **Dodge** slot empty, Space does nothing (move still works). | Yes — warns if Move unassigned; separate warning if Dodge unassigned. |
 | `PlayerMovement` | `Player` GameObject (same object as `PlayerInputReader`). Add `HitStopLock` so Rat bites can freeze the player briefly. | N/A — `[RequireComponent]` on `Rigidbody2D` and `PlayerInputReader` means Unity auto-adds them if missing, and logs its own error if that's not possible. Without `HitStopLock`, player never freezes on hit (others still can). | No custom warning; relies on Unity's `RequireComponent` errors. |
+| `PlayerDodge` | `Player` (same object as `PlayerMovement` / `Health`). | Space does nothing / no dash. | Yes — warns if Enemies layer missing (can't pass through). |
+| `PlayerDodgeFeel` | `Player` (same object as `PlayerDodge`). Optional: assign **Body Renderer** = Visual. | Dodge works but no afterimages / body fade. | Yes — warns if no body SpriteRenderer. |
 | `PlayerAnimator` | `Player` GameObject — also needs an **`Animator`** with `IsMoving` / `MoveX` / `MoveY` (same blend-tree setup as Stone) | Player moves but stays on a static sprite. | No — fails silently if `Animator` or parameters are missing/wrong. |
 | `DefeatHandler` | `Player` (same object as `Health`). Optional: drag HUD `DefeatScreenFeel` into **Defeat Screen Feel**. | Player HP hits 0 but no control lock / no You Died / no freeze (or immediate freeze with warning if feel missing). | Yes — warns if no `DefeatScreenFeel` in scene. |
 | `PlayerHeartsHud` | HUD GameObject under Screen Space Canvas (e.g. `Hearts`). Assign Player **Health**, **Heart Container**, Full/Half/Empty sprites from `hearts`. | No hearts on screen; damage still applies. | Yes — warns if Health / container / sprites missing. |

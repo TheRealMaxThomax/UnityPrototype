@@ -114,6 +114,8 @@ GameObject:
   - component: {fileID: 442313553698756949}
   - component: {fileID: -7742786627487364707}
   - component: {fileID: -5323713124179937202}
+  - component: {fileID: -7772984622166990338}
+  - component: {fileID: 5434259973039527161}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -237,6 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
   moveActionReference: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  dodgeActionReference: {fileID: -3484466540984963410, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &2620233604057086237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,3 +412,36 @@ MonoBehaviour:
   deathPuffPrefab: {fileID: 1972091098665786117, guid: 1022713189ad4344c8fd4aadea3fb1d9, type: 3}
   puffSpawnOffset: {x: 0, y: 0, z: 0}
   puffDestroyAfterSeconds: 0.5
+--- !u!114 &-7772984622166990338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e36ac157d732c4cb82a85a65ea4a23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDodge
+  dashDistance: 3
+  dashDuration: 0.14
+  invulnerabilityDuration: 0.12
+  cooldown: 1.5
+--- !u!114 &5434259973039527161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9187771a6654caf46ba7d093931f8b9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDodgeFeel
+  bodyRenderer: {fileID: 0}
+  bodyFadeAlpha: 0.55
+  afterimageInterval: 0.04
+  afterimageLifetime: 0.18
+  afterimageStartAlpha: 0.45

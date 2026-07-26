@@ -70,4 +70,12 @@ public class Health : MonoBehaviour
         CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
+
+    // Extends invulnerability to at least now + duration (dodge i-frames, etc.).
+    // Does not shorten an existing longer window (e.g. post-hit 0.5s).
+    public void GrantInvulnerability(float duration)
+    {
+        if (duration <= 0f) return;
+        invulnerableUntil = Mathf.Max(invulnerableUntil, Time.time + duration);
+    }
 }
