@@ -144,6 +144,7 @@ GameObject:
   - component: {fileID: 7290516601677082126}
   - component: {fileID: 3608511425321821032}
   - component: {fileID: 5605522116092431599}
+  - component: {fileID: -6872310244879476035}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -264,6 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 5
+  invulnerabilityDuration: 0
 --- !u!114 &8799065000291142033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -517,6 +519,20 @@ MonoBehaviour:
   deathPuffPrefab: {fileID: 1972091098665786117, guid: 1022713189ad4344c8fd4aadea3fb1d9, type: 3}
   puffSpawnOffset: {x: 0, y: 0, z: 0}
   puffDestroyAfterSeconds: 0.5
+--- !u!114 &-6872310244879476035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c7667ff58712244eb9450f01451e7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxOnDamaged
+  clip: {fileID: 8300000, guid: f1512c37576257e4f83c2afce422ba7a, type: 3}
+  volume: 1
 --- !u!1 &3377715521870805353
 GameObject:
   m_ObjectHideFlags: 0

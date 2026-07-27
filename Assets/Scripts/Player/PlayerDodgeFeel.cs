@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// Feel-only: afterimages + slight body fade while PlayerDodge is active.
+// Feel-only: afterimages + slight body fade + optional dodge SFX while PlayerDodge is active.
 // Never writes dodge gameplay truth.
 [RequireComponent(typeof(PlayerDodge))]
 public class PlayerDodgeFeel : MonoBehaviour
@@ -11,11 +11,15 @@ public class PlayerDodgeFeel : MonoBehaviour
     [SerializeField] private float afterimageInterval = 0.04f;
     [SerializeField] private float afterimageLifetime = 0.18f;
     [SerializeField] [Range(0.05f, 1f)] private float afterimageStartAlpha = 0.45f;
+    [Header("SFX")]
+    [SerializeField] private AudioClip dodgeSfx;
+    [SerializeField] [Range(0f, 1f)] private float dodgeSfxVolume = 1f;
 
     private PlayerDodge playerDodge;
     private Color bodyOriginalColor = Color.white;
     private Coroutine afterimageRoutine;
     private bool fadingBody;
+    private bool warnedMissingDodgeSfx;
 
     private void Awake()
     {
@@ -32,6 +36,15 @@ public class PlayerDodgeFeel : MonoBehaviour
         else
         {
             bodyOriginalColor = bodyRenderer.color;
+        }
+
+        if (dodgeSfx == null)
+        {
+            warnedMissingDodgeSfx = true;
+            Debug.LogWarning(
+                $"PlayerDodgeFeel on '{name}' has no Dodge Sfx — assign player_dash " +
+                "(Assets/Audio/SFX/Combat/) so dodge plays a whoosh.",
+                this);
         }
     }
 
@@ -56,9 +69,29 @@ public class PlayerDodgeFeel : MonoBehaviour
 
     private void HandleDodgeStarted()
     {
+        PlayDodgeSfx();
         ApplyBodyFade();
         StopAfterimages();
         afterimageRoutine = StartCoroutine(AfterimageLoop());
+    }
+
+    private void PlayDodgeSfx()
+    {
+        if (dodgeSfx == null)
+        {
+            if (!warnedMissingDodgeSfx)
+            {
+                warnedMissingDodgeSfx = true;
+                Debug.LogWarning(
+                    $"PlayerDodgeFeel on '{name}' has no Dodge Sfx — assign player_dash " +
+                    "(Assets/Audio/SFX/Combat/) so dodge plays a whoosh.",
+                    this);
+            }
+
+            return;
+        }
+
+        AudioSource.PlayClipAtPoint(dodgeSfx, transform.position, dodgeSfxVolume);
     }
 
     private void HandleDodgeEnded()

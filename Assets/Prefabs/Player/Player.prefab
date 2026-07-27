@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: -5323713124179937202}
   - component: {fileID: -7772984622166990338}
   - component: {fileID: 5434259973039527161}
+  - component: {fileID: 4031703952556992447}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -336,7 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d9f2f1bb958f748986f21874a6f3d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 4
+  maxHealth: 2
   invulnerabilityDuration: 0.5
 --- !u!114 &6531665571779760175
 MonoBehaviour:
@@ -445,3 +446,19 @@ MonoBehaviour:
   afterimageInterval: 0.04
   afterimageLifetime: 0.18
   afterimageStartAlpha: 0.45
+  dodgeSfx: {fileID: 8300000, guid: 07320ba061935de47a922372a0e6d8d6, type: 3}
+  dodgeSfxVolume: 1
+--- !u!114 &4031703952556992447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c7667ff58712244eb9450f01451e7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxOnDamaged
+  clip: {fileID: 8300000, guid: 133007126a247a747809946b79e432d1, type: 3}
+  volume: 1

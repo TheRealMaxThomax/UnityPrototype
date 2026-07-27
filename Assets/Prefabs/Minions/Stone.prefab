@@ -12,24 +12,25 @@ GameObject:
   - component: {fileID: 6886767665213710463}
   - component: {fileID: 6646552299051788729}
   - component: {fileID: 8465102063700836209}
+  - component: {fileID: 8236702251887266646}
   - component: {fileID: 6352381680031829926}
   - component: {fileID: 8382446809104538021}
-  - component: {fileID: 8236702251887266646}
   - component: {fileID: 1502781742345288682}
-  - component: {fileID: 2418395631767718984}
   - component: {fileID: -771703881158678320}
+  - component: {fileID: 2418395631767718984}
   - component: {fileID: -5399105405481191863}
   - component: {fileID: 4780705097619932484}
   - component: {fileID: 8896358860160321920}
-  - component: {fileID: 1415869291889093297}
-  - component: {fileID: 7478700042095895440}
-  - component: {fileID: 2843381296185809977}
   - component: {fileID: 8889819550168856295}
   - component: {fileID: 6413623357487923421}
+  - component: {fileID: 1415869291889093297}
   - component: {fileID: 4011926158821595887}
+  - component: {fileID: 7478700042095895440}
+  - component: {fileID: 2843381296185809977}
   - component: {fileID: 1248762512515634757}
   - component: {fileID: 1650880229297810329}
   - component: {fileID: -3005347527306261010}
+  - component: {fileID: -8619077319686555454}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -137,11 +138,23 @@ MonoBehaviour:
   attackDamage: 1
   attackRange: 1.2
   attackSpeed: 0.3
-  aggroRange: 5
+  aggroRange: 1
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 256
   idleReturnTimeout: 10
+--- !u!114 &8236702251887266646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdab5fe76e4cc254a880487f62f18dbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Minion
 --- !u!114 &6352381680031829926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,18 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 10
---- !u!114 &8236702251887266646
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdab5fe76e4cc254a880487f62f18dbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Minion
+  invulnerabilityDuration: 0
 --- !u!114 &1502781742345288682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,6 +198,22 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   flashColor: {r: 0.54901963, g: 0.19607843, b: 0.16470589, a: 1}
   flashDuration: 0.08
+--- !u!114 &-771703881158678320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbae0cd9d408dc54b9a34b185be6bcfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackLunge
+  visual: {fileID: 0}
+  distance: 0.2
+  outDuration: 0.04
+  returnDuration: 0.08
 --- !u!114 &2418395631767718984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,22 +232,6 @@ MonoBehaviour:
   useDirectionalStates: 1
   rightStateName: basic_hit_spark_right
   leftStateName: basic_hit_spark_left
---- !u!114 &-771703881158678320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbae0cd9d408dc54b9a34b185be6bcfd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackLunge
-  visual: {fileID: 0}
-  distance: 0.2
-  outDuration: 0.04
-  returnDuration: 0.08
 --- !u!114 &-5399105405481191863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,6 +276,37 @@ MonoBehaviour:
   leapDuration: 0.5
   hopHeight: 2
   stunDuration: 1
+--- !u!114 &8889819550168856295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a25a7e73e66e174cbf6da9e9a221b0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialCharge
+  hitsToFull: 1
+--- !u!114 &6413623357487923421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2139c5e50e1024c93e3769340308de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialReadyFeel
+  targetRenderer: {fileID: 0}
+  outlineMaterial: {fileID: 2100000, guid: d4a8f1c23e5b47a09c6e8d2f1b4a7c35, type: 2}
+  outlineColor: {r: 1, g: 0.60784316, b: 0.30980393, a: 1}
+  outlineWidthPixels: 1
+  readySfx: {fileID: 8300000, guid: d5cb8f2326cd78d48aa725728dcacd21, type: 3}
+  readySfxVolume: 0.2
 --- !u!114 &1415869291889093297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,6 +322,24 @@ MonoBehaviour:
   distance: 2.5
   duration: 0.25
   knockupHeight: 1
+--- !u!114 &4011926158821595887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3dfe79b418bbaa4fa23d4e7d5ac6f67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoneLeapFeel
+  visual: {fileID: 0}
+  apexScaleX: 0.94
+  apexScaleY: 1.2
+  landSquashX: 1.07
+  landSquashY: 0.8
+  landSquashDuration: 0.2
 --- !u!114 &7478700042095895440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,53 +365,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteHopFeel
   visual: {fileID: 879256690410867484}
---- !u!114 &8889819550168856295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a25a7e73e66e174cbf6da9e9a221b0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialCharge
-  hitsToFull: 10
---- !u!114 &6413623357487923421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a2139c5e50e1024c93e3769340308de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MinionSpecialReadyFeel
-  targetRenderer: {fileID: 0}
-  outlineMaterial: {fileID: 2100000, guid: d4a8f1c23e5b47a09c6e8d2f1b4a7c35, type: 2}
-  outlineColor: {r: 1, g: 0.60784316, b: 0.30980393, a: 1}
-  outlineWidthPixels: 1
---- !u!114 &4011926158821595887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 899341204256665704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3dfe79b418bbaa4fa23d4e7d5ac6f67, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StoneLeapFeel
-  visual: {fileID: 0}
-  apexScaleX: 0.94
-  apexScaleY: 1.2
-  landSquashX: 1.07
-  landSquashY: 0.8
-  landSquashDuration: 0.2
 --- !u!114 &1248762512515634757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -411,6 +415,20 @@ MonoBehaviour:
   deathPuffPrefab: {fileID: 1972091098665786117, guid: 1022713189ad4344c8fd4aadea3fb1d9, type: 3}
   puffSpawnOffset: {x: 0, y: 0, z: 0}
   puffDestroyAfterSeconds: 0.5
+--- !u!114 &-8619077319686555454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c7667ff58712244eb9450f01451e7a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SfxOnDamaged
+  clip: {fileID: 8300000, guid: f1512c37576257e4f83c2afce422ba7a, type: 3}
+  volume: 1
 --- !u!1 &4986071388802160964
 GameObject:
   m_ObjectHideFlags: 0

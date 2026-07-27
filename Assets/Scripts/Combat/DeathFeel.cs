@@ -4,7 +4,7 @@ using UnityEngine;
 // Feel-only: shared death read for regular enemies + minions + player (not bosses).
 // Sequence: hold killing-blow DamageFlash tint → squash → fade from flash colour to clear.
 // Optional death_puff prefab spawns at body center on Died (detached; survives corpse Destroy).
-// Never writes gameplay truth. SFX later.
+// Never writes gameplay truth. Death SFX lives on death_puff via OneShotSfx.
 [RequireComponent(typeof(Health))]
 public class DeathFeel : MonoBehaviour
 {

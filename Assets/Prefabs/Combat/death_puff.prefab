@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 638498288242744962}
   - component: {fileID: 424253258055554205}
   - component: {fileID: 5635662204963397856}
+  - component: {fileID: 2320681289966239483}
   m_Layer: 0
   m_Name: death_puff
   m_TagString: Untagged
@@ -115,3 +116,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2320681289966239483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972091098665786117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cdc1274b853b9543b3068bc23264613, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneShotSfx
+  clip: {fileID: 8300000, guid: dccf7ccc0cdd90d49aab8c897011a481, type: 3}
+  volume: 1
