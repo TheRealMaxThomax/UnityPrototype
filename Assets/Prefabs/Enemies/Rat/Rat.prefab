@@ -145,6 +145,7 @@ GameObject:
   - component: {fileID: 3608511425321821032}
   - component: {fileID: 5605522116092431599}
   - component: {fileID: -6872310244879476035}
+  - component: {fileID: -7106395000624125069}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -533,6 +534,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SfxOnDamaged
   clip: {fileID: 8300000, guid: f1512c37576257e4f83c2afce422ba7a, type: 3}
   volume: 1
+--- !u!114 &-7106395000624125069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d00a14c47f7754aac61f916c82b697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageNumberFeel
+  damageNumberPrefab: {fileID: 2801211636716701493, guid: f500407a0f9313d499e4a8bb53bb1bbb, type: 3}
+  bodyRenderer: {fileID: 0}
+  spawnOffset: {x: 0, y: 0.35, z: 0}
+  randomOffsetX: 0.2
 --- !u!1 &3377715521870805353
 GameObject:
   m_ObjectHideFlags: 0

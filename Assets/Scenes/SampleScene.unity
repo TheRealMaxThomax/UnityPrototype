@@ -3109,6 +3109,9 @@ MonoBehaviour:
   heartSize: 14
   heartSpacing: -5
   screenPadding: {x: 0, y: 4}
+  damageShakeDegrees: 18
+  damageShakeDuration: 0.35
+  damageShakeOscillations: 4
 --- !u!222 &1068419783
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -117,6 +117,7 @@ GameObject:
   - component: {fileID: -7772984622166990338}
   - component: {fileID: 5434259973039527161}
   - component: {fileID: 4031703952556992447}
+  - component: {fileID: -6223017974494637241}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -462,3 +463,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SfxOnDamaged
   clip: {fileID: 8300000, guid: 133007126a247a747809946b79e432d1, type: 3}
   volume: 1
+--- !u!114 &-6223017974494637241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d00a14c47f7754aac61f916c82b697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageNumberFeel
+  damageNumberPrefab: {fileID: 2801211636716701493, guid: f500407a0f9313d499e4a8bb53bb1bbb, type: 3}
+  bodyRenderer: {fileID: 0}
+  spawnOffset: {x: 0, y: 0.35, z: 0}
+  randomOffsetX: 0.2

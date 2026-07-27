@@ -129,4 +129,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OneShotSfx
   clip: {fileID: 8300000, guid: dccf7ccc0cdd90d49aab8c897011a481, type: 3}
-  volume: 1
+  volume: 0.6

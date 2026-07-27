@@ -6,6 +6,7 @@ using UnityEngine;
 // flashes) reads HealthChanged / Damaged / Died — display conventions never live here (Section 5.1).
 // Optional invulnerabilityDuration (0 = off) grants a brief post-hit window that ignores
 // further damage — used on Player (~0.5s); leave 0 on minions/enemies.
+// Combat amounts are whole numbers only: half-up round (≥.5 up, <.5 down) before apply.
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 10f;
@@ -26,6 +27,7 @@ public class Health : MonoBehaviour
 
     private void Awake()
     {
+        maxHealth = Mathf.Max(1f, RoundCombatAmount(maxHealth));
         CurrentHealth = maxHealth;
     }
 
@@ -43,8 +45,11 @@ public class Health : MonoBehaviour
     {
         if (IsDead || amount <= 0f || IsInvulnerable) return;
 
+        float whole = RoundCombatAmount(amount);
+        if (whole <= 0f) return;
+
         float before = CurrentHealth;
-        CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - whole);
         float applied = before - CurrentHealth;
 
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
@@ -67,7 +72,10 @@ public class Health : MonoBehaviour
     {
         if (IsDead || amount <= 0f) return;
 
-        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        float whole = RoundCombatAmount(amount);
+        if (whole <= 0f) return;
+
+        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + whole);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
@@ -77,5 +85,12 @@ public class Health : MonoBehaviour
     {
         if (duration <= 0f) return;
         invulnerableUntil = Mathf.Max(invulnerableUntil, Time.time + duration);
+    }
+
+    // Half-up for positive combat amounts: 1.4 → 1, 1.5 → 2. No fractional HP in combat.
+    public static float RoundCombatAmount(float amount)
+    {
+        if (amount <= 0f) return 0f;
+        return Mathf.Floor(amount + 0.5f);
     }
 }

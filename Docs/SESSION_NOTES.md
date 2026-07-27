@@ -4,23 +4,20 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 ## This session (2026-07-27) — wrapped
 
-**Combat SFX pass — good enough / playable**
+**Shipped / playable**
 
-- Death puff (`OneShotSfx` + Death Splat on `death_puff`)
-- Hits: Rat/Stone `basic_hit`, Player `player_hit` via `SfxOnDamaged`
-- Dodge `player_dash` on `PlayerDodgeFeel`
-- Special ready `minion_special_charge` on `MinionSpecialReadyFeel`
-- Stone slam `stone_special_slam.wav` on `stone_special_slam` via `OneShotSfx`
-- Clips amplified in Audacity (recommended peak). Prototype loudness OK; not final release mix.
-- Tooling: ChipTone for SFX; FL later for music / You Died; SFXCreator optional later
+- Combat SFX pass (good enough) — Audio Mixer + volume sliders deferred
+- Damage numbers — `DamageNumberFeel` + `DamageNumberPopup` + **m5x7** (3D TextMeshPro, not Canvas)
+- `PixelSnap` (PPU 16) on damage number spawn/rise
 
-**Still deferred SFX:** You Died stinger, UI/command clicks (not needed for combat).
+**Design locked**
+
+- **Whole-number combat (2026-07-27):** no fractional HP in combat. `Health.RoundCombatAmount` half-up — `1.4`→`1`, `1.5`→`2` (and same for heal). Multipliers may stay fractional in data (e.g. Stone `×1.5`); **landed** damage is always whole. Popup shows that whole amount. GDD §5.1 + changelog.
 
 ## Next session (priority order)
 
-1. **Damage number popups** (Stardew-style float digits on hit — GDD §5.2)
-2. **Hold-to-reveal HP bars** + minion special charge text e.g. **`4/10`** (type ready colour)
-3. Then **Main castle hub / game start** → work through **Area 1**
+1. **Hold-to-reveal HP bars** + minion special charge text e.g. **`4/10`** (m5x7)
+2. Then **Main castle hub / game start** → Area 1
 
 ## Deferred
 
@@ -28,7 +25,7 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 - Tab type-select (with 2nd minion type)
 - Real defeat → base (after Hub)
 - Mini-boss + recruitment systems in Area 1 / Phase 3
-- **Audio Mixer master** + player volume sliders (Master / SFX / Music) — boost past raw clip level; rewire off bare `PlayClipAtPoint` into mixer groups. Post-combat-polish / settings work.
-- You Died / defeat SFX (maybe FL Studio)
-- UI / command SFX (send/recall) — optional polish
-- **Optional tool:** Unity **SFXCreator** (~$10) — ChipTone-like inside Unity; skip while ChipTone is enough
+- **Audio Mixer master** + player volume sliders
+- You Died / UI command SFX
+- Optional **SFXCreator** tool
+- Character sprite shimmer while camera scrolls (GDD §11)

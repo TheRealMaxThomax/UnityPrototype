@@ -31,6 +31,7 @@ GameObject:
   - component: {fileID: 1650880229297810329}
   - component: {fileID: -3005347527306261010}
   - component: {fileID: -8619077319686555454}
+  - component: {fileID: 1971306496898118732}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -429,6 +430,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SfxOnDamaged
   clip: {fileID: 8300000, guid: f1512c37576257e4f83c2afce422ba7a, type: 3}
   volume: 1
+--- !u!114 &1971306496898118732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d00a14c47f7754aac61f916c82b697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageNumberFeel
+  damageNumberPrefab: {fileID: 2801211636716701493, guid: f500407a0f9313d499e4a8bb53bb1bbb, type: 3}
+  bodyRenderer: {fileID: 0}
+  spawnOffset: {x: 0, y: 0.35, z: 0}
+  randomOffsetX: 0.2
 --- !u!1 &4986071388802160964
 GameObject:
   m_ObjectHideFlags: 0
