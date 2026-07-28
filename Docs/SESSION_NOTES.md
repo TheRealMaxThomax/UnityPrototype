@@ -13,14 +13,16 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 
 - **Castle-centred radial world** — GDD §11.
 - **Forced day/night pressure dropped** — GDD §7.
+- **Multi-height elevation** — sorting + **per-elevation collision in v1** (low: wall 1–2 tiles short of cliff lip so you tuck behind the face; high: wall at the real lip). Custom build, not a store pack. GDD §11.
 
 **Art / hub (in progress — Max)**
 
-- Bought **Fantasy Dreamland** (ElvGames). Next: pick a lean tile subset → recolour in Aseprite to master palette → import → paint **Hub/Castle v1** (iterate later). Characters stay custom; ignore pack characters.
+- Bought **Fantasy Dreamland** (ElvGames; gitignored). Layout first, recolour later. Player CircleCollider radius **0.4** (~¾ tile, Stardew-ish). GroundOverlay for stairs; east rims = Foreground + solid lip.
 
 ## Next session (priority order)
 
-1. Finish Hub/Castle v1 layout (throne beat + south exit stub) → then scene/game-start wiring as needed
+1. **Elevation system v1** — zones + actor elevation + sort feel + dual cliff colliders (low vs high) → verify on hub south cliff + stairs
+2. Then continue Hub/Castle layout with elevation in place
 
 ## Deferred
 
@@ -28,3 +30,4 @@ Day-to-day continuity — where we left off, immediate next step. Not for design
 - Telegraphs / Tab type-select / real defeat→hub / recruitment / mini-boss
 - Audio Mixer + volume sliders; You Died / UI SFX; SFXCreator
 - Sprite shimmer; optional cosmetic day/night
+
