@@ -4,7 +4,7 @@
 
 ## 1. Pitch
 
-Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as the ghost of a betrayed overlord, reclaiming your castle and powers by commanding minions to fight and clear the way while you dodge, parry, and eventually fight back yourself. Tone/lore inspiration: Elden Ring (environmental storytelling, minimal dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (day/night loop, base upgrades), Hollow Knight (currency + rare relic progression economy).
+Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as the ghost of a betrayed overlord, reclaiming your castle and powers by commanding minions to fight and clear the way while you dodge, parry, and eventually fight back yourself. Tone/lore inspiration: Elden Ring (environmental storytelling, minimal dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (base upgrades / return-to-hub loop — **not** forced day/night pressure), Hollow Knight (currency + rare relic progression economy).
 
 Solo developer project. **Scope discipline is a first-class design constraint**, not an afterthought — see Section 9.
 
@@ -127,7 +127,7 @@ All minions share the same basic attack; the special move is what differentiates
 - Point-and-click targeting for minions; player must reposition minions away from incoming AoE telegraphs to avoid losses, or recall them into a tight defensive formation.
 - Enemies also directly threaten the player, independent of minions — player must simultaneously manage minion positioning and their own dodging/parrying.
 - Tab-cycling minion types applies in combat too, enabling "combat puzzles" (e.g., a boss arena requires routing 5 fire minions to a specific object mid-fight to progress the encounter).
-- Bosses: 5 main bosses (end of each area) + 5 mid-bosses (midpoint of each area, gate the "night becomes safe" flag for that area — see Section 7). Both boss types are permanently removed once defeated.
+- Bosses: 5 main bosses (end of each area) + 5 mid-bosses (midpoint of each area — unlock that area’s new minion type on kill for Areas 2–5; see Section 4.2). Both boss types are permanently removed once defeated.
 
 ### 5.1 Health model
 - **One shared underlying health system for every actor** (player, minions, regular enemies, bosses) — a plain numeric current/max HP value with a damage method, not per-actor-type health logic. What differs is purely *display*, not data:
@@ -176,21 +176,17 @@ Other notes:
 - Base upgrades: visual + functional (e.g., +1 max minion capacity, unlock new features), spent from Essence/Relics as above.
 - **Per-type upgrade shrines (locked 2026-07-26):** side hall of **five stone pedestals** — start **broken/inert**. When you return that Type Essence, the pedestal **glows in that type’s ready-outline colour** (Stone orange, Ice blue, etc.) and the **Type Essence sprite floats above** it. Interact to buy that type’s upgrade ranks.
 - **Scarcity by design:** Type Essences and rank-5 Relics are placed 1:1 with what’s needed — decide per item during content planning.
-- No carry-capacity system — replaced by the day/night risk mechanic below, which does the same job (encourages returning to base) without needing a separate limit/UI.
+- No carry-capacity system — return-to-hub pressure comes from recruitment, upgrades, and Essence drop on defeat (Section 7), not a timed night lockout.
 
-## 7. Day/Night Cycle
+## 7. Defeat, return-to-hub, and (optional) day/night look
 
-- **Model: discrete state, not a continuous simulation clock.** Day=safe, Night=dangerous (conventional — reads well for free, no extra art-direction burden needed). A day timer counts down; on reaching zero, a global `IsNight` flag flips on (enemies stronger, Essence-loss rule active). Night does **not** keep escalating the longer it continues — it's a flat danger state that holds until the player rests at base (new Day begins) or dies/gets caught (also forced back to base, new Day begins). There is no way to simply "wait out" the night; returning to base is the only exit. This is a deliberate simplification over a continuously-ticking Stardew-style clock — far smaller balancing surface (two rulesets and one transition, not a real-time day/night-length curve).
-- **Clock pauses during boss/mid-boss encounters** (and likely fully-interior dungeon rooms) so a long fight can't flip Day→Night mid-encounter and unfairly buff the enemy under the player.
-- Enemy threat source for "night is dangerous": the Knight's guards hunt at night because minions are naturally nocturnal — that's when minions (and thus the overlord, by extension) are most active and most worth hunting. Ties the danger directly to the minion-command theme rather than being an arbitrary "monsters come out at night" trope.
-- If caught out at night, must return to base or risk defeat.
-- **Unified defeat/forced-return event:** there is no separate "night death" rule — running out of HP in combat (day or night) and getting overwhelmed while caught out at night both trigger the exact same single outcome. No traditional game-over screen; defeat is a soft, recoverable setback, not a hard fail state.
-- **Essence loss on defeat (Souls-like, recoverable):** being defeated drops all currently-held (uncollected) Essence at that location, and immediately ends the day. The player wakes at base on the next day. Any minions still alive at the moment of defeat are auto-recalled safely with the player (Section 4.4) — only Essence is at risk, never minions that hadn't already died in combat. Regular enemies respawn (see below), so recovering the dropped Essence means fighting back through a freshly-repopulated area to reach it — this alone provides the risk/challenge, without needing a separate "permanent loss" rule. (A stricter permanent-loss mode is a possible future difficulty option, not planned for initial release — low priority, see Section 11.)
-- Each area's **mid-boss**, once defeated, permanently removes the night-danger for the whole path from base up to that area's frontier (players can freely explore that stretch at any time after). Keep this regardless of the model above — without it, the well-trodden path back to base (walked constantly, by design) would stay dangerous forever, taxing routine backtracking for no gameplay benefit.
-- Returning to base at night forces rest until the next day (no leaving again until day resets).
-- Resting respawns regular enemies, but not mid-bosses or main bosses once defeated.
-- Minion recruitment only happens at base (Section 4.4), which is already a strong incentive to return independent of the Essence mechanic above — if minions have died, the player is meaningfully weaker until they head back, regardless of any Essence risk.
-- Because of the day/night pressure, unlocked shortcuts (from progression) are important for keeping later areas reachable within a day — treat shortcut placement as a core level-design task, not a nice-to-have.
+**Forced Stardew-style night pressure — dropped 2026-07-28.** Players already have strong reasons to return to the castle: recruit replacements, spend Essence at shrines, restock capacity. A timer that flips the world dangerous and *forces* you home added systems (clock, safe-zone flags, forced rest) without fitting the reclaim-the-castle fantasy as well as Hollow Knight–style exploration risk.
+
+- **Return incentives (the real loop):** dead minions → weaker until base recruitment; Essence/Relics → spend at hub shrines; defeat → wake at hub (below). Shortcuts home (Section 11 world layout) make long runs feel good, not mandatory for a day timer.
+- **Unified defeat → hub:** no traditional game-over. On player HP 0: drop held (uncollected) Essence at the death site, auto-recall surviving minions safely with the player (Section 4.4), wake at the castle hub. Recovering Essence means fighting back through respawned regulars — same Souls-like risk without a night lockout. (Stricter permanent-loss mode = possible future difficulty option only — Section 11.)
+- **Enemy respawn:** resting / returning to hub / defeat wake can respawn regular enemies; mid-bosses and main bosses stay dead once defeated.
+- **Optional cosmetic day/night (lean, not required for v1):** lighting / ambience that cycles for mood is fine later. Night must **not** buff enemies, force return, end the “day,” or block leaving the hub. If it never ships, no problem.
+- **Mid-boss role (no night safe-zone):** unlock that area’s minion type (Areas 2–5), permanently remove the mid-boss, and often open or hint a **shortcut toward home** — not “this path is safe at night.”
 
 ## 8. Story & Lore
 
@@ -200,17 +196,17 @@ Other notes:
 
 ## 9. Scope Strategy (solo-dev reality check)
 
-This design combines a lot of independently complex systems: minion RTS-lite control/AI, multi-form action combat, 25 unique ability variants (5 types × 5 levels), 10 boss fights, base building, a day/night difficulty ramp with per-area safe-zone flags, gathering/scarcity economy, and permanent-death recruitment. That's a legitimate amount of scope — comparable to a small studio's first commercial release, not a weekend project. It is **achievable solo**, but only if built in strict phases, each one validated before adding the next layer of complexity.
+This design combines a lot of independently complex systems: minion RTS-lite control/AI, multi-form action combat, 25 unique ability variants (5 types × 5 levels), 10 boss fights, base building, optional cosmetic day/night look, gathering/scarcity economy, and permanent-death recruitment. That's a legitimate amount of scope — comparable to a small studio's first commercial release, not a weekend project. It is **achievable solo**, but only if built in strict phases, each one validated before adding the next layer of complexity.
 
 ### Recommended phase order (Built vs. not built — keep current as phases complete)
 1. [x] **Vertical slice (do this first):** WASD player (Stage 1 form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall (run-back), 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
 1.5. [x] **First-pass character art + walk animation:** hand-drawn Player / Stone / Rat sprites in Aseprite + Idle/Walk Animator plumbing. Temporary learning art — expect to remake later. Environment tiles stay free/purchased packs (Kenney Tiny Dungeon for now; proper env packs later to save map-building time). Goal: characters read as characters, not placeholder squares, before combat depth.
 2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, and minion death/loss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial / playable:** Rat + Stone combat kit, death feel, hearts HUD, You Died stub, **dodge**, **combat SFX**, **damage numbers**, **hold-to-reveal HP bars** (Left Shift). Telegraphs wait for first special-attack enemy (Area 1+). **Full defeat→base after Main Hub exists.** Tab type-select when second minion type arrives. *Deferred:* minion special charge `4/10` text; Audio Mixer master + volume sliders; You Died / UI SFX.
 3. [ ] **Main Hub + Area 1:** castle hub / game start → build through Area 1 (Stone only for mini-boss + main boss). Mini-boss, main boss, stone gate, base recruitment (replacements) + first capacity upgrade. Telegraphs with first elite/special enemy. *Real level geometry → reconsider NavMeshPlus (Section 12) if minions stick.*
-4. [ ] **Second minion type + day/night cycle:** Fire (or next) discovered at Area 2 mid-boss (guide popup + join); day/night timer; mid-boss safe-zone flag. Tab type-select around here.
+4. [ ] **Second minion type:** Fire (or next) discovered at Area 2 mid-boss (guide popup + join); Tab type-select around here. *(Forced day/night pressure dropped — see Section 7.)*
 5. [ ] **Player form 2 (Stage 2):** parry/stun added once combat depth from steps 2–4 is proven fun.
 6. [ ] **Repeat 3–4 pattern for Areas 3–5**, adding remaining minion types, Stage 3 form, and final offensive ability.
-7. [ ] **Content/polish pass:** lore text, environmental storytelling, art pass, balancing.
+7. [ ] **Content/polish pass:** lore text, environmental storytelling, art pass, balancing. Optional cosmetic day/night look if desired.
 
 Do not build all 5 minion types, all 3 player forms, or the full base upgrade tree before the vertical slice (step 1) feels good. If the core loop isn't fun with 1 minion type, more minion types won't fix that — better to find out early.
 
@@ -232,6 +228,8 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 ## 11. Open Questions / Decisions Needed Later
 
+- [x] **World layout — castle-centred radial** — **locked 2026-07-28:** castle hub is the **geographic centre**; Areas 1–5 sit around it and interconnect back home. **Not** a courtyard with five obvious locked doors. Early: **one clear exit** into Area 1; other area approaches are discovered over time. **Global north stays consistent** across scene loads (no 180° camera flips so “explore is always up”). Shortcuts home are core level design — example leans (not locked content): Stone gate (e.g. ~5 Stones smash a cave wall into the castle); inert castle device + matching Lightning-area pad powered by many Lightning minions → two-way **teleporter** to hub. Macro-sketch connections before painting full areas.
+- [x] **Forced day/night pressure** — **dropped 2026-07-28** (Section 7): no timer, no night enemy buff, no forced return / forced rest. Hub pull = recruitment + upgrades + defeat→hub. Optional cosmetic day/night ambience later only.
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
 - [x] Stone special move — **resolved 2026-07-24 / through C2 2026-07-25** (Section 4.2): full Stone special package **A→C2 playable** (including landing slam FX).
@@ -246,7 +244,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?) — replacements after deaths; first unlock is field join (above).
 - [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 ice were rough examples).
 - [ ] Names/theme/setting specifics (castle name, minion names, overlord's name, etc.), and specific Relic identities/lore text — low priority, can wait until content pass.
-- [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher night danger multiplier, same underlying system with different parameters) — big IF, way in the future, not for initial release.
+- [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher combat — same systems, tougher parameters) — big IF, way in the future, not for initial release. *(Old “harsher night” wording retired with forced night.)*
 - [ ] Player character's exact creature/theme — see Section 3.2. **Lean (2026-07-21):** small armoured figure whose Stage 1/2/3 forms add visible armour (helmet → pants+shield → torso completes the set). Body muted brown/grey/green; helmet stays dark blue-grey. Exact hues after master palette exists — doesn't block architecture.
 - [x] Exact heart count/HP for player and minions — see Section 5.1 (**locked 2026-07-26:** half-heart = 1 HP; player start 2 hearts / `maxHealth 4`; shared damage numbers; small upgrade/enemy nudges). Minion display: no persistent bars by default; hold-to-reveal covers inspection. Remaining tune: exact later-enemy damages + heal sources in playtests.
 - [ ] Minion collider size/shape for swarm crowding: once there's an enemy for minions to actually cluster around, tune collider size (likely shrink to a small `CircleCollider2D` covering just the feet, smaller than the sprite) so several minions can nestle tightly around one small target without looking like they're perfectly overlapping. **Do not disable `Minions`-vs-`Minions` physics collision** — with no flocking/formation logic built, it's currently the only thing stopping minions converging on the same target point from stacking pixel-perfectly on top of each other. NavMeshPlus (when added later) solves pathfinding around obstacles, not this — it's a separate concern.
@@ -282,9 +280,9 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
   - `MinionController` (state machine: Idle/Following/MovingToCommand/Attacking/Returning — "Returning" now covers both right-click recall (runs back, no instant snap) and auto-recall-to-base on the defeat event)
   - `MinionCommandManager` (handles click targeting — defaults to all active minions; Tab narrows to a single selected type; issuing move/attack/recall orders)
   - `Health`/`Damageable` shared component for player, minions, enemies
-  - `GameClock` (day/night timer, safe-zone flags per area)
+  - ~~`GameClock` (day/night timer, safe-zone flags)~~ — **removed from plan** with forced night (2026-07-28). Optional later ambience does not need this system.
   - `BaseResources` (Essence balance, Relic inventory, upgrade tree data)
-  - `DefeatHandler` (unified fail-state: triggers on player HP loss or night-overwhelm alike — drops held Essence, force-returns player + surviving minions to base, ends the day)
+  - `DefeatHandler` (fail-state: on player HP 0 — drops held Essence, force-returns player + surviving minions to castle hub; no night-overwhelm path)
   - `AttackTelegraph` (generic pre-attack warning visual, reused by all enemies/bosses — Section 10)
   - `MinionGate` (generic area-obstacle component: required minion type/count — Section 10)
   - `SaveSystem` (plain C# save-data class + Unity `JsonUtility` to read/write a save file; unlocked areas, minion counts/levels, base upgrades, defeated bosses, Essence total) — approach decided now, implementation not needed before Phase 3
@@ -361,3 +359,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-07-27`: Combat **SFX pass** playable (death/hit/dodge/ready/slam/player hurt; ChipTone + Audacity). Loudness good enough for prototype — **Audio Mixer master + volume sliders** deferred. You Died / UI SFX deferred.
 - `2026-07-27`: **Damage number** scripts + m5x7 TMP; 3D TextMeshPro (not Canvas). **Whole-number combat** locked — `Health` half-up-rounds damage/heal (`1.5` → `2`). Next: hold-to-reveal + `4/10` → Hub / Area 1.
 - `2026-07-28`: **Hold-to-reveal HP bars** playable — `RevealHealthBars` (Left Shift) + `HealthBarReveal` + `FadeHealthBar` force-show. Charge `4/10` text deferred. Next: Main Hub / Area 1.
+- `2026-07-28`: Locked **castle-centred radial world** (Section 11) — hub centre, Area 1 first clear exit, discovered approaches, consistent global north, shortcuts home (Stone wall / Lightning teleporter leans). **Dropped forced day/night pressure** (Section 7 rewritten) — hub pull = recruitment / upgrades / defeat→hub; cosmetic day/night optional only. Phase 4 no longer bundles a night cycle.
