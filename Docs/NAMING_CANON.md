@@ -16,7 +16,7 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | Name | Job |
 |---|---|
 | `InputSystem_Actions` | Input Actions asset (`Assets/Settings/InputSystem_Actions.inputactions`). `Player` action map holds all gameplay input. |
-| `PlayerInputReader` | Input layer script (`Assets/Scripts/Player/`). Reads `Move` + `Dodge`; exposes `MoveInput` and `DodgeRequested`. Named "Reader" (not "PlayerInput") to avoid colliding with Unity's built-in `UnityEngine.InputSystem.PlayerInput` component. |
+| `PlayerInputReader` | Input layer script (`Assets/Scripts/Player/`). Reads `Move` + `Dodge` + `RevealHealthBars`; exposes `MoveInput`, `DodgeRequested`, and `IsRevealingHealthBars`. Writes `HealthBarReveal.SetHeld` while Left Shift is held. Named "Reader" (not "PlayerInput") to avoid colliding with Unity's built-in `UnityEngine.InputSystem.PlayerInput` component. |
 | `PlayerMovement` | Orchestrator script (`Assets/Scripts/Player/`). Owns `moveSpeed` tunable, applies `PlayerInputReader.MoveInput` to the `Rigidbody2D` each `FixedUpdate`. Stops while `HitStopLock.IsFrozen` or sibling `DefeatHandler.IsControlLocked`; yields while sibling `PlayerDodge.IsDodging`. |
 | `PlayerDodge` | Orchestrator script (`Assets/Scripts/Player/`). Stage 1 dodge (GDD §3.3): dash ~3 tiles / ~0.14s, `Health.GrantInvulnerability(0.12)` (ends before dash), 1.5s cooldown, last cardinal facing if still, `Physics2D.IgnoreLayerCollision` Player↔Enemies while dashing. Exposes `IsDodging`, `DodgeStarted` / `DodgeEnded`. |
 | `PlayerDodgeFeel` | Feel-only script (`Assets/Scripts/Player/`). On Player with `PlayerDodge`. Afterimages + slight body fade + optional **Dodge Sfx** (`player_dash`) on `DodgeStarted`; never writes dodge gameplay truth. |
@@ -29,6 +29,8 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | `hearts` | Player HUD heart sheet (`Assets/Art/Sprites/General/hearts.png`). Three frames: full / half / empty. |
 | `Move` | Input action (Vector2) — WASD (+ arrow keys), player movement. |
 | `Dodge` | Input action (Button) — default **Space**. Player Stage 1 dodge (GDD §3.3). In `InputSystem_Actions` Player map; wire into `PlayerInputReader` Dodge slot. |
+| `RevealHealthBars` | Input action (Button) — default **Left Shift** (hold). Forces mini HP bars visible while held. In `InputSystem_Actions` Player map; wire into `PlayerInputReader` Reveal Health Bars slot. |
+| `HealthBarReveal` | Static presentation flag (`Assets/Scripts/Combat/`). `IsHeld` + `Changed`; written by `PlayerInputReader`, read by `FadeHealthBar`. No MonoBehaviour. |
 | `Point` | Input action (Vector2) — mouse cursor position, used for aiming minion commands. |
 | `Click` | Input action (Button) — left mouse button, send/attack minions. |
 | `RightClick` | Input action (Button) — right mouse button, recall minions. |
@@ -93,7 +95,7 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | `Shadows` (Sorting Layer) | Draws under `Characters` (order: Ground → Walls → Shadows → Characters). Used by blob shadow SpriteRenderers. |
 | `basic_shadow` / `rat_shadow_x` / `rat_shadow_y` | Ground shadow sprites (`Assets/Art/Sprites/General/Shadows/`). Round basic for Player/Stone; Rat uses separate X (wide) and Y (tall) ovals swapped by `DirectionalShadow`. |
 | `AttackTelegraph` | Feel-only script (`Assets/Scripts/Combat/`). Generic pre-attack warning visual (loud yellow `#e6c317`). **Not used by basic `EnemyCombat`** — reserved for later specials / AoE / boss moves that call `Show` / `Hide`. Requires an assigned child **Telegraph Renderer** (circle/mark sprite ~1 world-unit across). |
-| `FadeHealthBar` | Feel-only script (`Assets/Scripts/Combat/`). On **`MiniHealthBar`**: World Space Canvas + UI `Image` fillAmount (green `#408060` left→right over red `#8c322a`). Finds parent `Health`; shows after damage, hides after ~3s. Position = local offset `anchorHeight + heightPadding` above feet (not sprite bounds). |
+| `FadeHealthBar` | Feel-only script (`Assets/Scripts/Combat/`). On **`MiniHealthBar`**: World Space Canvas + UI `Image` fillAmount (green `#408060` left→right over red `#8c322a`). Finds parent `Health`; shows after damage (~3s fade), or while `HealthBarReveal` is held (Left Shift). Post-damage timer pauses during reveal. Position = local offset `anchorHeight + heightPadding` above feet (not sprite bounds). |
 | `MiniHealthBar` | Shared prefab (`Assets/Prefabs/Combat/Health/`). Child under any actor with `Health`. World Space Canvas + Background/Fill Images + `FadeHealthBar`. |
 
 ## Enemies / Bosses

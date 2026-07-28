@@ -242,6 +242,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputReader
   moveActionReference: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   dodgeActionReference: {fileID: -3484466540984963410, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  revealHealthBarsActionReference: {fileID: 2701042066075535577, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &2620233604057086237
 MonoBehaviour:
   m_ObjectHideFlags: 0

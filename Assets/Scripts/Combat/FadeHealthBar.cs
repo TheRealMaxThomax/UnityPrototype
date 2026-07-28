@@ -3,7 +3,8 @@ using UnityEngine.UI;
 
 // Feel-only: world-space mini HP bar via World Space Canvas + UI Image fillAmount
 // (avoids SpriteRenderer scale jitter under Pixel Perfect). Lives on MiniHealthBar under
-// an actor with Health. Green fill left→right; red background. Hidden until damage.
+// an actor with Health. Green fill left→right; red background. Hidden until damage,
+// or forced visible while HealthBarReveal is held (hold Left Shift).
 public class FadeHealthBar : MonoBehaviour
 {
     [SerializeField] private Image background;
@@ -57,42 +58,63 @@ public class FadeHealthBar : MonoBehaviour
 
     private void OnEnable()
     {
-        if (health == null) return;
+        if (health != null)
+        {
+            health.Damaged += HandleDamaged;
+            health.HealthChanged += HandleHealthChanged;
+        }
 
-        health.Damaged += HandleDamaged;
-        health.HealthChanged += HandleHealthChanged;
+        HealthBarReveal.Changed += RefreshVisibility;
+        RefreshVisibility();
     }
 
     private void OnDisable()
     {
-        if (health == null) return;
+        if (health != null)
+        {
+            health.Damaged -= HandleDamaged;
+            health.HealthChanged -= HandleHealthChanged;
+        }
 
-        health.Damaged -= HandleDamaged;
-        health.HealthChanged -= HandleHealthChanged;
+        HealthBarReveal.Changed -= RefreshVisibility;
     }
 
     private void LateUpdate()
     {
-        if (!isVisible) return;
-
-        hideTimer -= Time.deltaTime;
-        if (hideTimer <= 0f)
+        // Pause the post-damage fade while reveal is held so releasing Shift doesn't
+        // instantly hide a bar that was mid-timer.
+        if (!HealthBarReveal.IsHeld && hideTimer > 0f)
         {
-            SetVisible(false);
+            hideTimer -= Time.deltaTime;
+            if (hideTimer <= 0f)
+            {
+                hideTimer = 0f;
+                RefreshVisibility();
+            }
         }
     }
 
     private void HandleDamaged(float amount, Vector2? hitSourceWorldPosition)
     {
-        UpdateFill();
-        SetVisible(true);
         hideTimer = hideAfterSeconds;
+        RefreshVisibility();
     }
 
     private void HandleHealthChanged(float current, float max)
     {
         if (!isVisible) return;
         UpdateFill();
+    }
+
+    private void RefreshVisibility()
+    {
+        bool show = HealthBarReveal.IsHeld || hideTimer > 0f;
+        if (show)
+        {
+            UpdateFill();
+        }
+
+        SetVisible(show);
     }
 
     private void UpdateFill()

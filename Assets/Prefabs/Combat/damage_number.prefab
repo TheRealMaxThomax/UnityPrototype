@@ -195,6 +195,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageNumberPopup
   label: {fileID: 1390847727110940032}
-  riseDistance: 0.55
-  duration: 0.65
+  riseDistance: 0.3
+  duration: 1
   textColor: {r: 1, g: 1, b: 1, a: 1}

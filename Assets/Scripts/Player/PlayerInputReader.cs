@@ -9,13 +9,17 @@ public class PlayerInputReader : MonoBehaviour
 {
     [SerializeField] private InputActionReference moveActionReference;
     [SerializeField] private InputActionReference dodgeActionReference;
+    [SerializeField] private InputActionReference revealHealthBarsActionReference;
 
     public Vector2 MoveInput { get; private set; }
+
+    public bool IsRevealingHealthBars { get; private set; }
 
     public event Action DodgeRequested;
 
     private InputAction moveAction;
     private InputAction dodgeAction;
+    private InputAction revealHealthBarsAction;
 
     private void Awake()
     {
@@ -39,12 +43,24 @@ public class PlayerInputReader : MonoBehaviour
         {
             dodgeAction = dodgeActionReference.action;
         }
+
+        if (revealHealthBarsActionReference == null)
+        {
+            Debug.LogWarning($"PlayerInputReader on '{name}' has no Reveal Health Bars action assigned — drag the " +
+                "'RevealHealthBars' action (InputSystem_Actions > Player > RevealHealthBars, Left Shift) into the " +
+                "Reveal Health Bars Action Reference slot. Hold-to-reveal HP bars won't work until wired.", this);
+        }
+        else
+        {
+            revealHealthBarsAction = revealHealthBarsActionReference.action;
+        }
     }
 
     private void OnEnable()
     {
         moveAction?.Enable();
         dodgeAction?.Enable();
+        revealHealthBarsAction?.Enable();
         if (dodgeAction != null)
         {
             dodgeAction.performed += OnDodgePerformed;
@@ -60,11 +76,19 @@ public class PlayerInputReader : MonoBehaviour
 
         moveAction?.Disable();
         dodgeAction?.Disable();
+        revealHealthBarsAction?.Disable();
+
+        IsRevealingHealthBars = false;
+        HealthBarReveal.SetHeld(false);
     }
 
     private void Update()
     {
         MoveInput = moveAction?.ReadValue<Vector2>() ?? Vector2.zero;
+
+        bool revealing = revealHealthBarsAction != null && revealHealthBarsAction.IsPressed();
+        IsRevealingHealthBars = revealing;
+        HealthBarReveal.SetHeld(revealing);
     }
 
     private void OnDodgePerformed(InputAction.CallbackContext context)
