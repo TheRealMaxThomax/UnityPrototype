@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: cfe05e8130f7d8544abc8604b38ad719
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3330058316112567129
+    second: FDR_Castle_Tiles_original_0
+  - first:
+      213: 4017580407196261425
+    second: FDR_Castle_Tiles_original_1
+  - first:
+      213: 8744367470646578367
+    second: FDR_Castle_Tiles_original_2
+  - first:
+      213: 197598578513767034
+    second: FDR_Castle_Tiles_original_3
+  - first:
+      213: -2534627401716114267
+    second: FDR_Castle_Tiles_original_4
+  - first:
+      213: 3762967587689635133
+    second: FDR_Castle_Tiles_original_5
+  - first:
+      213: -7547583738886198473
+    second: FDR_Castle_Tiles_original_6
+  - first:
+      213: -9181123761378176399
+    second: FDR_Castle_Tiles_original_7
+  - first:
+      213: -8512440257587959672
+    second: FDR_Castle_Tiles_original_8
+  - first:
+      213: -4957695113827944742
+    second: FDR_Castle_Tiles_original_9
+  - first:
+      213: 8772524783508572286
+    second: FDR_Castle_Tiles_original_10
+  - first:
+      213: 8511686708026280117
+    second: FDR_Castle_Tiles_original_11
+  - first:
+      213: 1653308791416807965
+    second: FDR_Castle_Tiles_original_12
+  - first:
+      213: 6640498784260250840
+    second: FDR_Castle_Tiles_original_13
+  - first:
+      213: 4205709116264022992
+    second: FDR_Castle_Tiles_original_14
+  - first:
+      213: -4714096213206700334
+    second: FDR_Castle_Tiles_original_15
+  - first:
+      213: -7319621641552606155
+    second: FDR_Castle_Tiles_original_16
+  - first:
+      213: -2226426588408609378
+    second: FDR_Castle_Tiles_original_17
+  - first:
+      213: -756906238475679827
+    second: FDR_Castle_Tiles_original_18
+  - first:
+      213: 2826019045252256898
+    second: FDR_Castle_Tiles_original_19
+  - first:
+      213: 8728768423491333811
+    second: FDR_Castle_Tiles_original_20
+  - first:
+      213: -4167462246345688933
+    second: FDR_Castle_Tiles_original_21
+  - first:
+      213: 7351506876943781123
+    second: FDR_Castle_Tiles_original_22
+  - first:
+      213: -3330457534464005074
+    second: FDR_Castle_Tiles_original_23
+  - first:
+      213: 4497416796379872474
+    second: FDR_Castle_Tiles_original_24
+  - first:
+      213: -5494779416631803999
+    second: FDR_Castle_Tiles_original_25
+  - first:
+      213: -4216737663539214045
+    second: FDR_Castle_Tiles_original_26
+  - first:
+      213: -8444151257002908638
+    second: FDR_Castle_Tiles_original_27
+  - first:
+      213: -4005307023887925907
+    second: FDR_Castle_Tiles_original_28
+  - first:
+      213: 1400079089564036217
+    second: FDR_Castle_Tiles_original_29
+  - first:
+      213: 859680239339806764
+    second: FDR_Castle_Tiles_original_30
+  - first:
+      213: -5208917506860779003
+    second: FDR_Castle_Tiles_original_31
+  - first:
+      213: -7792160009785459361
+    second: FDR_Castle_Tiles_original_32
+  - first:
+      213: 1029779279352646843
+    second: FDR_Castle_Tiles_original_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 97
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a466cada9149c1d0800000000000000
+      internalID: -3330058316112567129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_1
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 239
+        width: 82
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c9083281051c730800000000000000
+      internalID: 4017580407196261425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_2
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 223
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcce5982eb3a5970800000000000000
+      internalID: 8744367470646578367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_3
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 160
+        width: 130
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a6f683cd20eb200800000000000000
+      internalID: 197598578513767034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_4
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 239
+        width: 82
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac5db2aec133dcd0800000000000000
+      internalID: -2534627401716114267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_5
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 223
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d9c8d751fb83430800000000000000
+      internalID: 3762967587689635133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_6
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 144
+        width: 82
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b6c2b0498914790800000000000000
+      internalID: -7547583738886198473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_7
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 151
+        width: 32
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172d72c2598169080800000000000000
+      internalID: -9181123761378176399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_8
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 144
+        width: 82
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8882cb2cfacbdd980800000000000000
+      internalID: -8512440257587959672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_9
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 151
+        width: 32
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6789b9f8ab23bb0800000000000000
+      internalID: -4957695113827944742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_10
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 175
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78c650dfc44eb970800000000000000
+      internalID: 8772524783508572286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 47
+        width: 512
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8025fc6f59f1670800000000000000
+      internalID: 8511686708026280117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12ed60169bb1f610800000000000000
+      internalID: 1653308791416807965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_13
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dcde3f167ac72c50800000000000000
+      internalID: 6640498784260250840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_14
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d30a8f882ead5a30800000000000000
+      internalID: 4205709116264022992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_15
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2deecce687a249eb0800000000000000
+      internalID: -4714096213206700334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_16
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 40
+        width: 82
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ccef4e5ea7b6a90800000000000000
+      internalID: -7319621641552606155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_17
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e958b6f50d42a11e0800000000000000
+      internalID: -2226426588408609378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_18
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7416f49cdee75f0800000000000000
+      internalID: -756906238475679827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_19
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284dfb84959083720800000000000000
+      internalID: 2826019045252256898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_20
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bee8d852a0d22970800000000000000
+      internalID: 8728768423491333811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_21
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 40
+        width: 82
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98b6b7ca233a26c0800000000000000
+      internalID: -4167462246345688933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d431cfd8cc50660800000000000000
+      internalID: 7351506876943781123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_23
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2cefb69486d7c1d0800000000000000
+      internalID: -3330457534464005074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_24
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcf81b7fb80a6e30800000000000000
+      internalID: 4497416796379872474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_25
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af7880bb3f9eb3b0800000000000000
+      internalID: -5494779416631803999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_26
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 0
+        width: 146
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3290cbdaf632b75c0800000000000000
+      internalID: -4216737663539214045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_27
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 0
+        width: 18
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2246ca8bb2950da80800000000000000
+      internalID: -8444151257002908638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_28
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d78c89b7a4a68c0800000000000000
+      internalID: -4005307023887925907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_29
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97caae693841e6310800000000000000
+      internalID: 1400079089564036217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_30
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20a5467f923eeb00800000000000000
+      internalID: 859680239339806764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_31
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 11
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50aff33202536b7b0800000000000000
+      internalID: -5208917506860779003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_32
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 0
+        width: 146
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5dbbb771cfacd390800000000000000
+      internalID: -7792160009785459361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Tiles_original_33
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 0
+        width: 18
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc4fde6cc28a4e00800000000000000
+      internalID: 1029779279352646843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FDR_Castle_Tiles_original_0: -3330058316112567129
+      FDR_Castle_Tiles_original_1: 4017580407196261425
+      FDR_Castle_Tiles_original_10: 8772524783508572286
+      FDR_Castle_Tiles_original_11: 8511686708026280117
+      FDR_Castle_Tiles_original_12: 1653308791416807965
+      FDR_Castle_Tiles_original_13: 6640498784260250840
+      FDR_Castle_Tiles_original_14: 4205709116264022992
+      FDR_Castle_Tiles_original_15: -4714096213206700334
+      FDR_Castle_Tiles_original_16: -7319621641552606155
+      FDR_Castle_Tiles_original_17: -2226426588408609378
+      FDR_Castle_Tiles_original_18: -756906238475679827
+      FDR_Castle_Tiles_original_19: 2826019045252256898
+      FDR_Castle_Tiles_original_2: 8744367470646578367
+      FDR_Castle_Tiles_original_20: 8728768423491333811
+      FDR_Castle_Tiles_original_21: -4167462246345688933
+      FDR_Castle_Tiles_original_22: 7351506876943781123
+      FDR_Castle_Tiles_original_23: -3330457534464005074
+      FDR_Castle_Tiles_original_24: 4497416796379872474
+      FDR_Castle_Tiles_original_25: -5494779416631803999
+      FDR_Castle_Tiles_original_26: -4216737663539214045
+      FDR_Castle_Tiles_original_27: -8444151257002908638
+      FDR_Castle_Tiles_original_28: -4005307023887925907
+      FDR_Castle_Tiles_original_29: 1400079089564036217
+      FDR_Castle_Tiles_original_3: 197598578513767034
+      FDR_Castle_Tiles_original_30: 859680239339806764
+      FDR_Castle_Tiles_original_31: -5208917506860779003
+      FDR_Castle_Tiles_original_32: -7792160009785459361
+      FDR_Castle_Tiles_original_33: 1029779279352646843
+      FDR_Castle_Tiles_original_4: -2534627401716114267
+      FDR_Castle_Tiles_original_5: 3762967587689635133
+      FDR_Castle_Tiles_original_6: -7547583738886198473
+      FDR_Castle_Tiles_original_7: -9181123761378176399
+      FDR_Castle_Tiles_original_8: -8512440257587959672
+      FDR_Castle_Tiles_original_9: -4957695113827944742
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

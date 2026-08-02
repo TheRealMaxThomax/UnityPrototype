@@ -1,0 +1,5304 @@
+fileFormatVersion: 2
+guid: 1b5afa4246e64764d983ec57f6eebf5d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4933296357726719159
+    second: FD_Mountains_original_0
+  - first:
+      213: -2716854020057395510
+    second: FD_Mountains_original_1
+  - first:
+      213: -5275574469792237915
+    second: FD_Mountains_original_2
+  - first:
+      213: 3824897497139510807
+    second: FD_Mountains_original_3
+  - first:
+      213: -1634741764273885930
+    second: FD_Mountains_original_4
+  - first:
+      213: -7671599577407003290
+    second: FD_Mountains_original_5
+  - first:
+      213: -5880609709873719122
+    second: FD_Mountains_original_6
+  - first:
+      213: -2900135185094849483
+    second: FD_Mountains_original_7
+  - first:
+      213: 8692684723479539279
+    second: FD_Mountains_original_8
+  - first:
+      213: -6578366751497529542
+    second: FD_Mountains_original_9
+  - first:
+      213: 3320732929272086765
+    second: FD_Mountains_original_10
+  - first:
+      213: 3837530938257434360
+    second: FD_Mountains_original_11
+  - first:
+      213: -1928175211763274983
+    second: FD_Mountains_original_12
+  - first:
+      213: -3058412433216836939
+    second: FD_Mountains_original_13
+  - first:
+      213: 3754062702862862441
+    second: FD_Mountains_original_14
+  - first:
+      213: -6483735078295358829
+    second: FD_Mountains_original_15
+  - first:
+      213: 8843167537784138236
+    second: FD_Mountains_original_16
+  - first:
+      213: -1278946004236456227
+    second: FD_Mountains_original_17
+  - first:
+      213: 8348860359531880852
+    second: FD_Mountains_original_18
+  - first:
+      213: 8103140971256897166
+    second: FD_Mountains_original_19
+  - first:
+      213: -2254126791908324874
+    second: FD_Mountains_original_20
+  - first:
+      213: 1837199537707266930
+    second: FD_Mountains_original_21
+  - first:
+      213: -4036733394920771176
+    second: FD_Mountains_original_22
+  - first:
+      213: 19992855725102705
+    second: FD_Mountains_original_23
+  - first:
+      213: 5424295007252637290
+    second: FD_Mountains_original_24
+  - first:
+      213: 5553240370045632954
+    second: FD_Mountains_original_25
+  - first:
+      213: 7878104907349946633
+    second: FD_Mountains_original_26
+  - first:
+      213: -6720772660611209948
+    second: FD_Mountains_original_27
+  - first:
+      213: -4343024033639775200
+    second: FD_Mountains_original_28
+  - first:
+      213: 8751695818481774096
+    second: FD_Mountains_original_29
+  - first:
+      213: -205525698184901981
+    second: FD_Mountains_original_30
+  - first:
+      213: 6078373072579944048
+    second: FD_Mountains_original_31
+  - first:
+      213: -5368781635207892052
+    second: FD_Mountains_original_32
+  - first:
+      213: -8673476522732017403
+    second: FD_Mountains_original_33
+  - first:
+      213: -2526431251994215841
+    second: FD_Mountains_original_34
+  - first:
+      213: -7107513248311369395
+    second: FD_Mountains_original_35
+  - first:
+      213: 8361670401631291199
+    second: FD_Mountains_original_36
+  - first:
+      213: 5553663981922123772
+    second: FD_Mountains_original_37
+  - first:
+      213: -7036511391583908448
+    second: FD_Mountains_original_38
+  - first:
+      213: -3123622001608550306
+    second: FD_Mountains_original_39
+  - first:
+      213: 5526858354176838511
+    second: FD_Mountains_original_40
+  - first:
+      213: -431220364529408121
+    second: FD_Mountains_original_41
+  - first:
+      213: -808812908549762549
+    second: FD_Mountains_original_42
+  - first:
+      213: -1797234425703828234
+    second: FD_Mountains_original_43
+  - first:
+      213: 5191388709278389754
+    second: FD_Mountains_original_44
+  - first:
+      213: -7377836649164817219
+    second: FD_Mountains_original_45
+  - first:
+      213: -2603787760839680903
+    second: FD_Mountains_original_46
+  - first:
+      213: 6366267513939992120
+    second: FD_Mountains_original_47
+  - first:
+      213: 7490690151383840204
+    second: FD_Mountains_original_48
+  - first:
+      213: 1225712482648526392
+    second: FD_Mountains_original_49
+  - first:
+      213: 6617225388974715759
+    second: FD_Mountains_original_50
+  - first:
+      213: -8115859790970989255
+    second: FD_Mountains_original_51
+  - first:
+      213: -2283989296602717133
+    second: FD_Mountains_original_52
+  - first:
+      213: 7849055430735033307
+    second: FD_Mountains_original_53
+  - first:
+      213: 6598479928290749172
+    second: FD_Mountains_original_54
+  - first:
+      213: 7441008037324077185
+    second: FD_Mountains_original_55
+  - first:
+      213: 2525987291019048618
+    second: FD_Mountains_original_56
+  - first:
+      213: -7379251899957904847
+    second: FD_Mountains_original_57
+  - first:
+      213: -9121093148715442892
+    second: FD_Mountains_original_58
+  - first:
+      213: 2679274237901380938
+    second: FD_Mountains_original_59
+  - first:
+      213: 6483599642472400918
+    second: FD_Mountains_original_60
+  - first:
+      213: -3774372112787212179
+    second: FD_Mountains_original_61
+  - first:
+      213: 936217936260424284
+    second: FD_Mountains_original_62
+  - first:
+      213: 8300710584284959788
+    second: FD_Mountains_original_63
+  - first:
+      213: 8250326385645860800
+    second: FD_Mountains_original_64
+  - first:
+      213: -5744477884141551646
+    second: FD_Mountains_original_65
+  - first:
+      213: 4380975775801939528
+    second: FD_Mountains_original_66
+  - first:
+      213: -583233763150396677
+    second: FD_Mountains_original_67
+  - first:
+      213: 6124314256784924846
+    second: FD_Mountains_original_68
+  - first:
+      213: -1465577520869205273
+    second: FD_Mountains_original_69
+  - first:
+      213: -4567737385428756610
+    second: FD_Mountains_original_70
+  - first:
+      213: -5930174855699353344
+    second: FD_Mountains_original_71
+  - first:
+      213: -1740167483620275265
+    second: FD_Mountains_original_72
+  - first:
+      213: -513675484405581466
+    second: FD_Mountains_original_73
+  - first:
+      213: 7088184249823639764
+    second: FD_Mountains_original_74
+  - first:
+      213: 2087580840292781087
+    second: FD_Mountains_original_75
+  - first:
+      213: 7087760280346650661
+    second: FD_Mountains_original_76
+  - first:
+      213: 3923037284899661797
+    second: FD_Mountains_original_77
+  - first:
+      213: 6347505667134472750
+    second: FD_Mountains_original_78
+  - first:
+      213: 4104410858749790109
+    second: FD_Mountains_original_79
+  - first:
+      213: 8177485305942286808
+    second: FD_Mountains_original_80
+  - first:
+      213: -5366056696805396746
+    second: FD_Mountains_original_81
+  - first:
+      213: -8164615548134154323
+    second: FD_Mountains_original_82
+  - first:
+      213: 4121158900901991384
+    second: FD_Mountains_original_83
+  - first:
+      213: 6866117453214703187
+    second: FD_Mountains_original_84
+  - first:
+      213: -8347202354076994818
+    second: FD_Mountains_original_85
+  - first:
+      213: -2286341645733537301
+    second: FD_Mountains_original_86
+  - first:
+      213: -7782814265386931327
+    second: FD_Mountains_original_87
+  - first:
+      213: 5827549912504911905
+    second: FD_Mountains_original_88
+  - first:
+      213: 1562823346750065624
+    second: FD_Mountains_original_89
+  - first:
+      213: 5666778662179273593
+    second: FD_Mountains_original_90
+  - first:
+      213: 441837512413709439
+    second: FD_Mountains_original_91
+  - first:
+      213: -8813528920611851693
+    second: FD_Mountains_original_92
+  - first:
+      213: -8316888581684247432
+    second: FD_Mountains_original_93
+  - first:
+      213: -5448766707163254085
+    second: FD_Mountains_original_94
+  - first:
+      213: -5953628325219931470
+    second: FD_Mountains_original_95
+  - first:
+      213: -6368190473089529319
+    second: FD_Mountains_original_96
+  - first:
+      213: 6230151282803441874
+    second: FD_Mountains_original_97
+  - first:
+      213: -3610662940147451861
+    second: FD_Mountains_original_98
+  - first:
+      213: -537155328459315257
+    second: FD_Mountains_original_99
+  - first:
+      213: 1799806010855461112
+    second: FD_Mountains_original_100
+  - first:
+      213: 8791941264937229910
+    second: FD_Mountains_original_101
+  - first:
+      213: 5168501120491911400
+    second: FD_Mountains_original_102
+  - first:
+      213: -7910220544013847377
+    second: FD_Mountains_original_103
+  - first:
+      213: -5461483950621759611
+    second: FD_Mountains_original_104
+  - first:
+      213: -1662265430190071428
+    second: FD_Mountains_original_105
+  - first:
+      213: -1684370888971971849
+    second: FD_Mountains_original_106
+  - first:
+      213: -434729025647775550
+    second: FD_Mountains_original_107
+  - first:
+      213: -8299130157150842377
+    second: FD_Mountains_original_108
+  - first:
+      213: -4840998104939155309
+    second: FD_Mountains_original_109
+  - first:
+      213: 5939802000827976213
+    second: FD_Mountains_original_110
+  - first:
+      213: -6667385089900308833
+    second: FD_Mountains_original_111
+  - first:
+      213: 4634728622980438244
+    second: FD_Mountains_original_112
+  - first:
+      213: 3188253971704457188
+    second: FD_Mountains_original_113
+  - first:
+      213: -6109824952530724238
+    second: FD_Mountains_original_114
+  - first:
+      213: -8149881347974046573
+    second: FD_Mountains_original_115
+  - first:
+      213: 7324732122728687243
+    second: FD_Mountains_original_116
+  - first:
+      213: 6351595644389630873
+    second: FD_Mountains_original_117
+  - first:
+      213: -3406738729092937995
+    second: FD_Mountains_original_118
+  - first:
+      213: -3984976502383628327
+    second: FD_Mountains_original_119
+  - first:
+      213: 2806204278632062523
+    second: FD_Mountains_original_120
+  - first:
+      213: -8820114291066729685
+    second: FD_Mountains_original_121
+  - first:
+      213: -2768390830980409452
+    second: FD_Mountains_original_122
+  - first:
+      213: -9107159404935295241
+    second: FD_Mountains_original_123
+  - first:
+      213: 8323299870017379939
+    second: FD_Mountains_original_124
+  - first:
+      213: 5414916627919362956
+    second: FD_Mountains_original_125
+  - first:
+      213: 8953692734768838084
+    second: FD_Mountains_original_126
+  - first:
+      213: 3368834409707368275
+    second: FD_Mountains_original_127
+  - first:
+      213: -3098747079158805590
+    second: FD_Mountains_original_128
+  - first:
+      213: 5515322446421897602
+    second: FD_Mountains_original_129
+  - first:
+      213: -5540690285024161506
+    second: FD_Mountains_original_130
+  - first:
+      213: -7968277175813686862
+    second: FD_Mountains_original_131
+  - first:
+      213: 5843317145516760807
+    second: FD_Mountains_original_132
+  - first:
+      213: 7452309558944827949
+    second: FD_Mountains_original_133
+  - first:
+      213: -3169243647478553798
+    second: FD_Mountains_original_134
+  - first:
+      213: -7498433538273472205
+    second: FD_Mountains_original_135
+  - first:
+      213: 9188799503874192072
+    second: FD_Mountains_original_136
+  - first:
+      213: 8327548561538687187
+    second: FD_Mountains_original_137
+  - first:
+      213: 356708451583622487
+    second: FD_Mountains_original_138
+  - first:
+      213: 777853297144102123
+    second: FD_Mountains_original_139
+  - first:
+      213: -6017853183389944179
+    second: FD_Mountains_original_140
+  - first:
+      213: -4708268607996022561
+    second: FD_Mountains_original_141
+  - first:
+      213: -609264618926932424
+    second: FD_Mountains_original_142
+  - first:
+      213: -1188781469106153637
+    second: FD_Mountains_original_143
+  - first:
+      213: 676141732890641498
+    second: FD_Mountains_original_144
+  - first:
+      213: 9035540705292216002
+    second: FD_Mountains_original_145
+  - first:
+      213: -648083767138039614
+    second: FD_Mountains_original_146
+  - first:
+      213: -1094080700111818036
+    second: FD_Mountains_original_147
+  - first:
+      213: -7127671573971595371
+    second: FD_Mountains_original_148
+  - first:
+      213: -2972269233936594550
+    second: FD_Mountains_original_149
+  - first:
+      213: -5486100476144961245
+    second: FD_Mountains_original_150
+  - first:
+      213: -1200419494027543131
+    second: FD_Mountains_original_151
+  - first:
+      213: -3431594489803432779
+    second: FD_Mountains_original_152
+  - first:
+      213: -2970748380244978275
+    second: FD_Mountains_original_153
+  - first:
+      213: -4737151901703967762
+    second: FD_Mountains_original_154
+  - first:
+      213: -8741088496536896800
+    second: FD_Mountains_original_155
+  - first:
+      213: -4288652797337683075
+    second: FD_Mountains_original_156
+  - first:
+      213: -7877357482332682705
+    second: FD_Mountains_original_157
+  - first:
+      213: -8760931374833536022
+    second: FD_Mountains_original_158
+  - first:
+      213: -2419518880214395844
+    second: FD_Mountains_original_159
+  - first:
+      213: -7978319088751895495
+    second: FD_Mountains_original_160
+  - first:
+      213: 8759065606561634016
+    second: FD_Mountains_original_161
+  - first:
+      213: 6392079023716429201
+    second: FD_Mountains_original_162
+  - first:
+      213: -7849863861939761016
+    second: FD_Mountains_original_163
+  - first:
+      213: -3242964917511343595
+    second: FD_Mountains_original_164
+  - first:
+      213: 7829573084486301062
+    second: FD_Mountains_original_165
+  - first:
+      213: 8932372666252333546
+    second: FD_Mountains_original_166
+  - first:
+      213: 5359775758421192924
+    second: FD_Mountains_original_167
+  - first:
+      213: 1551191818493423031
+    second: FD_Mountains_original_168
+  - first:
+      213: -7138474700267627817
+    second: FD_Mountains_original_169
+  - first:
+      213: -2491848868734867193
+    second: FD_Mountains_original_170
+  - first:
+      213: -5036192231318606217
+    second: FD_Mountains_original_171
+  - first:
+      213: -6994741927241570998
+    second: FD_Mountains_original_172
+  - first:
+      213: 6569185791938973929
+    second: FD_Mountains_original_173
+  - first:
+      213: -7510881915379836613
+    second: FD_Mountains_original_174
+  - first:
+      213: 9138405697133358616
+    second: FD_Mountains_original_175
+  - first:
+      213: 7791065890312263243
+    second: FD_Mountains_original_176
+  - first:
+      213: 3374363600837090752
+    second: FD_Mountains_original_177
+  - first:
+      213: 844811281040363190
+    second: FD_Mountains_original_178
+  - first:
+      213: -6877265116694410461
+    second: FD_Mountains_original_179
+  - first:
+      213: 9146710689779886900
+    second: FD_Mountains_original_180
+  - first:
+      213: 7349292809891870937
+    second: FD_Mountains_original_181
+  - first:
+      213: -6158465266336561233
+    second: FD_Mountains_original_182
+  - first:
+      213: -5794084722672686711
+    second: FD_Mountains_original_183
+  - first:
+      213: 4219659484823691979
+    second: FD_Mountains_original_184
+  - first:
+      213: -5338835445533769698
+    second: FD_Mountains_original_185
+  - first:
+      213: 6260848130341530091
+    second: FD_Mountains_original_186
+  - first:
+      213: -7802194524357639520
+    second: FD_Mountains_original_187
+  - first:
+      213: 4965983587231450568
+    second: FD_Mountains_original_188
+  - first:
+      213: -5281487074928574411
+    second: FD_Mountains_original_189
+  - first:
+      213: -9154020777588456319
+    second: FD_Mountains_original_190
+  - first:
+      213: 1454810460701930685
+    second: FD_Mountains_original_191
+  - first:
+      213: 5013771722001906220
+    second: FD_Mountains_original_192
+  - first:
+      213: -7754904649534882128
+    second: FD_Mountains_original_193
+  - first:
+      213: -5422652813595982582
+    second: FD_Mountains_original_194
+  - first:
+      213: 6050297563904981658
+    second: FD_Mountains_original_195
+  - first:
+      213: 7549559873706925073
+    second: FD_Mountains_original_196
+  - first:
+      213: -7690571931789774361
+    second: FD_Mountains_original_197
+  - first:
+      213: 9016843821990444858
+    second: FD_Mountains_original_198
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FD_Mountains_original_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 335
+        width: 225
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc870e46e6967440800000000000000
+      internalID: 4933296357726719159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_1
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 581
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace03ebc9abcb4ad0800000000000000
+      internalID: -2716854020057395510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 581
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6f9ed88f469c6b0800000000000000
+      internalID: -5275574469792237915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_3
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 576
+        width: 73
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ef74b2204c41530800000000000000
+      internalID: 3824897497139510807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_4
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 584
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61da5f0d60b3059e0800000000000000
+      internalID: -1634741764273885930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_5
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 576
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6656e9984d0098590800000000000000
+      internalID: -7671599577407003290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_6
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 584
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8934c20a0e36ea0800000000000000
+      internalID: -5880609709873719122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_7
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 576
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c4fcb2a66a0c7d0800000000000000
+      internalID: -2900135185094849483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_8
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 584
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e667f33be92a870800000000000000
+      internalID: 8692684723479539279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_9
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 584
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37dfbe0b42f4b4a0800000000000000
+      internalID: -6578366751497529542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_10
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 584
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de08433510d951e20800000000000000
+      internalID: 3320732929272086765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_11
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 576
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6e7656e06a14530800000000000000
+      internalID: 3837530938257434360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_12
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 576
+        width: 97
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91be22e5cdebd35e0800000000000000
+      internalID: -1928175211763274983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_13
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 569
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bae87d98165e85d0800000000000000
+      internalID: -3058412433216836939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_14
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 565
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9680fac632c191430800000000000000
+      internalID: 3754062702862862441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_15
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 565
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39237707c452506a0800000000000000
+      internalID: -6483735078295358829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_16
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 565
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9a3e2c50e39ba70800000000000000
+      internalID: 8843167537784138236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_17
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 570
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddea492a265404ee0800000000000000
+      internalID: -1278946004236456227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_18
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 560
+        width: 73
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491ec39434c1dd370800000000000000
+      internalID: 8348860359531880852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_19
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 568
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e5ea4f7c3247070800000000000000
+      internalID: 8103140971256897166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_20
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 568
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f90d9920abb7b0e0800000000000000
+      internalID: -2254126791908324874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_21
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 554
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273bd82ee3b0f7910800000000000000
+      internalID: 1837199537707266930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_22
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 560
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8917ac66d54aaf7c0800000000000000
+      internalID: -4036733394920771176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_23
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 527
+        width: 66
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1765a877567074000800000000000000
+      internalID: 19992855725102705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_24
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 560
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66e738e197f64b40800000000000000
+      internalID: 5424295007252637290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_25
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 552
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1cde8b1b2111d40800000000000000
+      internalID: 5553240370045632954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_26
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 560
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901fad95ca6a45d60800000000000000
+      internalID: 7878104907349946633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_27
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 560
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425ac149fd40bb2a0800000000000000
+      internalID: -6720772660611209948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_28
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 560
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024cae7d6aa7ab3c0800000000000000
+      internalID: -4343024033639775200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_29
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 552
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ea0ea7af4447970800000000000000
+      internalID: 8751695818481774096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_30
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 560
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa89776773d52df0800000000000000
+      internalID: -205525698184901981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_31
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 544
+        width: 97
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e5d6bda18ba5450800000000000000
+      internalID: 6078373072579944048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_32
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 552
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3facc3c814e75b0800000000000000
+      internalID: -5368781635207892052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_33
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 546
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5092ede7e0f91a780800000000000000
+      internalID: -8673476522732017403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_34
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 546
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a7073792050fcd0800000000000000
+      internalID: -2526431251994215841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_35
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 552
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41a40e9b5a0d5d90800000000000000
+      internalID: -7107513248311369395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_36
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 550
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f378122adee9a0470800000000000000
+      internalID: 8361670401631291199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_37
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 552
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff795c87f3921d40800000000000000
+      internalID: 5553663981922123772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_38
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 544
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0adc6ae9b2a495e90800000000000000
+      internalID: -7036511391583908448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_39
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 544
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e581785d65aa6a4d0800000000000000
+      internalID: -3123622001608550306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_40
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 511
+        width: 16
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b4c9cf36853bc40800000000000000
+      internalID: 5526858354176838511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_41
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 545
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7876f48fc5ff30af0800000000000000
+      internalID: -431220364529408121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_42
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 536
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b021428e1f486c4f0800000000000000
+      internalID: -808812908549762549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_43
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 536
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4f1dddfc0fe07e0800000000000000
+      internalID: -1797234425703828234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_44
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 536
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af51383a6848b0840800000000000000
+      internalID: 5191388709278389754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_45
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 537
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc3ca338a8ac9990800000000000000
+      internalID: -7377836649164817219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_46
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 530
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c14a4b3dc7ddbd0800000000000000
+      internalID: -2603787760839680903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_47
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 528
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e9081f296895850800000000000000
+      internalID: 6366267513939992120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_48
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 528
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc530cb510744f760800000000000000
+      internalID: 7490690151383840204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_49
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 529
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e0705420b920110800000000000000
+      internalID: 1225712482648526392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_50
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 399
+        width: 194
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f63b8848e6b15db50800000000000000
+      internalID: 6617225388974715759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_51
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 529
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9355c40158cae5f80800000000000000
+      internalID: -8115859790970989255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_52
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 529
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3346339f5d3ad40e0800000000000000
+      internalID: -2283989296602717133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_53
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 512
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd3ff4304527dec60800000000000000
+      internalID: 7849055430735033307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_54
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 512
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4faa057d882829b50800000000000000
+      internalID: 6598479928290749172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_55
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 512
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1883783c265c34760800000000000000
+      internalID: 7441008037324077185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_56
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 489
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa67754de0c1e0320800000000000000
+      internalID: 2525987291019048618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_57
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 463
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13af1e27e71a79990800000000000000
+      internalID: -7379251899957904847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_58
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 479
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d119b5b1e5b6180800000000000000
+      internalID: -9121093148715442892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_59
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 431
+        width: 16
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d97f559b1be2520800000000000000
+      internalID: 2679274237901380938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_60
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 383
+        width: 98
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618ca63f58f5af950800000000000000
+      internalID: 6483599642472400918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_61
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 409
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d687d279f8cbe9bc0800000000000000
+      internalID: -3774372112787212179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_62
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 335
+        width: 97
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c52e623b04d1efc00800000000000000
+      internalID: 936217936260424284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_63
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 351
+        width: 16
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2451af1c4c023370800000000000000
+      internalID: 8300710584284959788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_64
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 351
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c73479b22c0f7270800000000000000
+      internalID: 8250326385645860800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_65
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 351
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2efb7a7ccc38740b0800000000000000
+      internalID: -5744477884141551646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_66
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 351
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8461446b14a5ccc30800000000000000
+      internalID: 4380975775801939528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_67
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 325
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf208668bffe7e7f0800000000000000
+      internalID: -583233763150396677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_68
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 325
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea0a6885e5fedf450800000000000000
+      internalID: 6124314256784924846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_69
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 320
+        width: 73
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea1bcd720939abe0800000000000000
+      internalID: -1465577520869205273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_70
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e775f328c032c90c0800000000000000
+      internalID: -4567737385428756610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_71
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 320
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001361e5369c3bda0800000000000000
+      internalID: -5930174855699353344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_72
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbbc029b4eea9d7e0800000000000000
+      internalID: -1740167483620275265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_73
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 320
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669bd265ede0fd8f0800000000000000
+      internalID: -513675484405581466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_74
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8b149350a4e5260800000000000000
+      internalID: 7088184249823639764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_75
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c0099b6b398fc10800000000000000
+      internalID: 2087580840292781087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_76
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5286f232c68cc5260800000000000000
+      internalID: 7087760280346650661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_77
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 320
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7ae0f10ad617630800000000000000
+      internalID: 3923037284899661797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_78
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 320
+        width: 98
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22445316ced61850800000000000000
+      internalID: 6347505667134472750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_79
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 325
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9789001eebc5f830800000000000000
+      internalID: 4104410858749790109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_80
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 325
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d1aaa04f834c7170800000000000000
+      internalID: 8177485305942286808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_81
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 320
+        width: 73
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6feee466ddfe785b0800000000000000
+      internalID: -5366056696805396746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_82
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf15ddba6571be80800000000000000
+      internalID: -8164615548134154323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_83
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 320
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3d33f7f2c413930800000000000000
+      internalID: 4121158900901991384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_84
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ed8f80279594f50800000000000000
+      internalID: 6866117453214703187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_85
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 320
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2bfe03fa7c82c80800000000000000
+      internalID: -8347202354076994818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_86
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9ded203684540e0800000000000000
+      internalID: -2286341645733537301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_87
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18be4c629a3edf390800000000000000
+      internalID: -7782814265386931327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_88
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 328
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128c6bd05cd9fd050800000000000000
+      internalID: 5827549912504911905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_89
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 320
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db89bdbd8340b510800000000000000
+      internalID: 1562823346750065624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_90
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 320
+        width: 97
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b75fb5b2174ae40800000000000000
+      internalID: 5666778662179273593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_91
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 309
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f748cd760e8b12600800000000000000
+      internalID: 441837512413709439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_92
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 309
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3527c4d842e00b580800000000000000
+      internalID: -8813528920611851693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_93
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 312
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874453456e9749c80800000000000000
+      internalID: -8316888581684247432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_94
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 304
+        width: 73
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb23f837c871264b0800000000000000
+      internalID: -5448766707163254085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_95
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 312
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2baef86f496706da0800000000000000
+      internalID: -5953628325219931470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_96
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 312
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ac87d3184af97a0800000000000000
+      internalID: -6368190473089529319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_97
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 309
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0817c3591f57650800000000000000
+      internalID: 6230151282803441874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_98
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 309
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b28f7d0af2954edc0800000000000000
+      internalID: -3610662940147451861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_99
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 309
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c769f12314ab88f0800000000000000
+      internalID: -537155328459315257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_100
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 314
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f017a5f7023af810800000000000000
+      internalID: 1799806010855461112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_101
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 304
+        width: 73
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e9eaeafff330a70800000000000000
+      internalID: 8791941264937229910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_102
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 312
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e8f02c92643ab740800000000000000
+      internalID: 5168501120491911400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_103
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 312
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4be0b4350493290800000000000000
+      internalID: -7910220544013847377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_104
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 306
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58761b87849e434b0800000000000000
+      internalID: -5461483950621759611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_105
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71eb17f5627ee8e0800000000000000
+      internalID: -1662265430190071428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_106
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f211d4c999ef98e0800000000000000
+      internalID: -1684370888971971849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_107
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c076b4214887f9f0800000000000000
+      internalID: -434729025647775550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_108
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1da4eb71193dc80800000000000000
+      internalID: -8299130157150842377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_109
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39033cc4fd151dcb0800000000000000
+      internalID: -4840998104939155309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_110
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 288
+        width: 98
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a8187037a6e6250800000000000000
+      internalID: 5939802000827976213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_111
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 304
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9691c70690b873a0800000000000000
+      internalID: -6667385089900308833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_112
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e89513702dd15040800000000000000
+      internalID: 4634728622980438244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_113
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e72c2d5814fe3c20800000000000000
+      internalID: 3188253971704457188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_114
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a9690b39a853ba0800000000000000
+      internalID: -6109824952530724238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_115
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cdc6c081ec5ee80800000000000000
+      internalID: -8149881347974046573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_116
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 304
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86e22abe0da6a560800000000000000
+      internalID: 7324732122728687243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_117
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 288
+        width: 97
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99323cc1696652850800000000000000
+      internalID: 6351595644389630873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_118
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 294
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f689d1fc25d8b0d0800000000000000
+      internalID: -3406738729092937995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_119
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 296
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df25210cf482b8c0800000000000000
+      internalID: -3984976502383628327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_120
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 298
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e9b0b6ce3a1f620800000000000000
+      internalID: 2806204278632062523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_121
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 296
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b0f9288c8a89580800000000000000
+      internalID: -8820114291066729685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_122
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 293
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497d6ffe433b499d0800000000000000
+      internalID: -2768390830980409452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_123
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 298
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe49f3e5cedc9180800000000000000
+      internalID: -9107159404935295241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_124
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 271
+        width: 66
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ed07f022d428370800000000000000
+      internalID: 8323299870017379939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_125
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 296
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b5d7fcbf5a52b40800000000000000
+      internalID: 5414916627919362956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_126
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 296
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c574e38a18e14c70800000000000000
+      internalID: 8953692734768838084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_127
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 296
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f68b9fb0180ce20800000000000000
+      internalID: 3368834409707368275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_128
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 298
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabc5f903f90ff4d0800000000000000
+      internalID: -3098747079158805590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_129
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 296
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28137b82b8c5a8c40800000000000000
+      internalID: 5515322446421897602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_130
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 294
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e115da6aa838b13b0800000000000000
+      internalID: -5540690285024161506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_131
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 296
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9b5c7502efa6190800000000000000
+      internalID: -7968277175813686862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_132
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 271
+        width: 66
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eed9701cf1a71150800000000000000
+      internalID: 5843317145516760807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_133
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 296
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a87215f0ceb6760800000000000000
+      internalID: 7452309558944827949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_134
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 296
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33a069a1b59404d0800000000000000
+      internalID: -3169243647478553798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_135
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 289
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3319553ec6630f790800000000000000
+      internalID: -7498433538273472205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_136
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 290
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2f4b4e67c258f70800000000000000
+      internalID: 9188799503874192072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_137
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 288
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d02454ab45619370800000000000000
+      internalID: 8327548561538687187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_138
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 288
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d7501627843f400800000000000000
+      internalID: 356708451583622487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_139
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 288
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: becf3a7d37d7bca00800000000000000
+      internalID: 777853297144102123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_140
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 290
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86b695e96a4c7ca0800000000000000
+      internalID: -6017853183389944179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_141
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 290
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0364185aed8aeb0800000000000000
+      internalID: -4708268607996022561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_142
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 289
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e75ae9e057b87f0800000000000000
+      internalID: -609264618926932424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_143
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 288
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b575c526d89908fe0800000000000000
+      internalID: -1188781469106153637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_144
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5483ced253226900800000000000000
+      internalID: 676141732890641498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_145
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 280
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6668c2660b46d70800000000000000
+      internalID: 9035540705292216002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_146
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 281
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c84a0b5f3b8107f0800000000000000
+      internalID: -648083767138039614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_147
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 280
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc27932666b01d0f0800000000000000
+      internalID: -1094080700111818036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_148
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 274
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f06cda77c651d90800000000000000
+      internalID: -7127671573971595371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_149
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89036621e060c6d0800000000000000
+      internalID: -2972269233936594550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_150
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 280
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329374dfea47dd3b0800000000000000
+      internalID: -5486100476144961245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_151
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 272
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adb80d84d0475fe0800000000000000
+      internalID: -1200419494027543131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_152
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 280
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc141e2ef68060d0800000000000000
+      internalID: -3431594489803432779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_153
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 280
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d955e6e7618c5c6d0800000000000000
+      internalID: -2970748380244978275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_154
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 281
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb6ed3a171424eb0800000000000000
+      internalID: -4737151901703967762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_155
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 274
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea3aad135a61b680800000000000000
+      internalID: -8741088496536896800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_156
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bb3b9c005ab74c0800000000000000
+      internalID: -4288652797337683075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_157
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 280
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f268bc81b110ea290800000000000000
+      internalID: -7877357482332682705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_158
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 272
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3f87df45bea6680800000000000000
+      internalID: -8760931374833536022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_159
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 273
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c345879c5642c6ed0800000000000000
+      internalID: -2419518880214395844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_160
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 143
+        width: 194
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c993a4f01574190800000000000000
+      internalID: -7978319088751895495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_161
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 273
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6927bf2c37e8970800000000000000
+      internalID: 8759065606561634016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_162
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 273
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19de7d0610a35b850800000000000000
+      internalID: 6392079023716429201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_163
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 256
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88097ed686eaf0390800000000000000
+      internalID: -7849863861939761016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_164
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 256
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512bea8e69caef2d0800000000000000
+      internalID: -3242964917511343595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_165
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 256
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685f3cbcc3b38ac60800000000000000
+      internalID: 7829573084486301062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_166
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 273
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1116d3d9926fb70800000000000000
+      internalID: 8932372666252333546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_167
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 143
+        width: 194
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0f17ca7afb16a40800000000000000
+      internalID: 5359775758421192924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_168
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 273
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdeac78db0f68510800000000000000
+      internalID: 1551191818493423031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_169
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 273
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da5f64d41b0fec90800000000000000
+      internalID: -7138474700267627817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_170
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 256
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709691108ac2b6dd0800000000000000
+      internalID: -2491848868734867193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_171
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 256
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e2ca739d9db1ab0800000000000000
+      internalID: -5036192231318606217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_172
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 256
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a452c33e64fadee90800000000000000
+      internalID: -6994741927241570998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_173
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 207
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0d0183caf6a2b50800000000000000
+      internalID: 6569185791938973929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_174
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 223
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3911eb31bcf3c790800000000000000
+      internalID: -7510881915379836613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_175
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 207
+        width: 14
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e2a0f609322de70800000000000000
+      internalID: 9138405697133358616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_176
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 223
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4699bdf52d6f1c60800000000000000
+      internalID: 7791065890312263243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_177
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 97
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd17ea11d524de20800000000000000
+      internalID: 3374363600837090752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_178
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 95
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be47a4526f59bb00800000000000000
+      internalID: 844811281040363190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_179
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 95
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b8e3d40db0f80a0800000000000000
+      internalID: -6877265116694410461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_180
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 79
+        width: 194
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b299739e4afee70800000000000000
+      internalID: 9146710689779886900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_181
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 95
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d8ffe35fdeedf560800000000000000
+      internalID: 7349292809891870937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_182
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 79
+        width: 97
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa78d6e187cb88aa0800000000000000
+      internalID: -6158465266336561233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_183
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 95
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989a392a4a6479fa0800000000000000
+      internalID: -5794084722672686711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_184
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 49
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2260ad1fd3f8a30800000000000000
+      internalID: 4219659484823691979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_185
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 49
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1002bad275a8e5b0800000000000000
+      internalID: -5338835445533769698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_186
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 0
+        width: 42
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9eca1043003e650800000000000000
+      internalID: 6260848130341530091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_187
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 49
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a24a2bfa6909b390800000000000000
+      internalID: -7802194524357639520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_188
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 49
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c5c95df2c7bae440800000000000000
+      internalID: 4965983587231450568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_189
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 0
+        width: 14
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530c015ec7364b6b0800000000000000
+      internalID: -5281487074928574411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_190
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 49
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1848b455a9266f080800000000000000
+      internalID: -9154020777588456319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_191
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 49
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db439a5f766803410800000000000000
+      internalID: 1454810460701930685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_192
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 15
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a72da21de749540800000000000000
+      internalID: 5013771722001906220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_193
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 49
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0beb279fe4b016490800000000000000
+      internalID: -7754904649534882128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_194
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 49
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05c6591ffddeb4b0800000000000000
+      internalID: -5422652813595982582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_195
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 0
+        width: 46
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ab7f91499f6f350800000000000000
+      internalID: 6050297563904981658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_196
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 0
+        width: 97
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c18d2b4bc65c860800000000000000
+      internalID: 7549559873706925073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_197
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1b41e0399954590800000000000000
+      internalID: -7690571931789774361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FD_Mountains_original_198
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f7aeccea3422d70800000000000000
+      internalID: 9016843821990444858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FD_Mountains_original_0: 4933296357726719159
+      FD_Mountains_original_1: -2716854020057395510
+      FD_Mountains_original_10: 3320732929272086765
+      FD_Mountains_original_100: 1799806010855461112
+      FD_Mountains_original_101: 8791941264937229910
+      FD_Mountains_original_102: 5168501120491911400
+      FD_Mountains_original_103: -7910220544013847377
+      FD_Mountains_original_104: -5461483950621759611
+      FD_Mountains_original_105: -1662265430190071428
+      FD_Mountains_original_106: -1684370888971971849
+      FD_Mountains_original_107: -434729025647775550
+      FD_Mountains_original_108: -8299130157150842377
+      FD_Mountains_original_109: -4840998104939155309
+      FD_Mountains_original_11: 3837530938257434360
+      FD_Mountains_original_110: 5939802000827976213
+      FD_Mountains_original_111: -6667385089900308833
+      FD_Mountains_original_112: 4634728622980438244
+      FD_Mountains_original_113: 3188253971704457188
+      FD_Mountains_original_114: -6109824952530724238
+      FD_Mountains_original_115: -8149881347974046573
+      FD_Mountains_original_116: 7324732122728687243
+      FD_Mountains_original_117: 6351595644389630873
+      FD_Mountains_original_118: -3406738729092937995
+      FD_Mountains_original_119: -3984976502383628327
+      FD_Mountains_original_12: -1928175211763274983
+      FD_Mountains_original_120: 2806204278632062523
+      FD_Mountains_original_121: -8820114291066729685
+      FD_Mountains_original_122: -2768390830980409452
+      FD_Mountains_original_123: -9107159404935295241
+      FD_Mountains_original_124: 8323299870017379939
+      FD_Mountains_original_125: 5414916627919362956
+      FD_Mountains_original_126: 8953692734768838084
+      FD_Mountains_original_127: 3368834409707368275
+      FD_Mountains_original_128: -3098747079158805590
+      FD_Mountains_original_129: 5515322446421897602
+      FD_Mountains_original_13: -3058412433216836939
+      FD_Mountains_original_130: -5540690285024161506
+      FD_Mountains_original_131: -7968277175813686862
+      FD_Mountains_original_132: 5843317145516760807
+      FD_Mountains_original_133: 7452309558944827949
+      FD_Mountains_original_134: -3169243647478553798
+      FD_Mountains_original_135: -7498433538273472205
+      FD_Mountains_original_136: 9188799503874192072
+      FD_Mountains_original_137: 8327548561538687187
+      FD_Mountains_original_138: 356708451583622487
+      FD_Mountains_original_139: 777853297144102123
+      FD_Mountains_original_14: 3754062702862862441
+      FD_Mountains_original_140: -6017853183389944179
+      FD_Mountains_original_141: -4708268607996022561
+      FD_Mountains_original_142: -609264618926932424
+      FD_Mountains_original_143: -1188781469106153637
+      FD_Mountains_original_144: 676141732890641498
+      FD_Mountains_original_145: 9035540705292216002
+      FD_Mountains_original_146: -648083767138039614
+      FD_Mountains_original_147: -1094080700111818036
+      FD_Mountains_original_148: -7127671573971595371
+      FD_Mountains_original_149: -2972269233936594550
+      FD_Mountains_original_15: -6483735078295358829
+      FD_Mountains_original_150: -5486100476144961245
+      FD_Mountains_original_151: -1200419494027543131
+      FD_Mountains_original_152: -3431594489803432779
+      FD_Mountains_original_153: -2970748380244978275
+      FD_Mountains_original_154: -4737151901703967762
+      FD_Mountains_original_155: -8741088496536896800
+      FD_Mountains_original_156: -4288652797337683075
+      FD_Mountains_original_157: -7877357482332682705
+      FD_Mountains_original_158: -8760931374833536022
+      FD_Mountains_original_159: -2419518880214395844
+      FD_Mountains_original_16: 8843167537784138236
+      FD_Mountains_original_160: -7978319088751895495
+      FD_Mountains_original_161: 8759065606561634016
+      FD_Mountains_original_162: 6392079023716429201
+      FD_Mountains_original_163: -7849863861939761016
+      FD_Mountains_original_164: -3242964917511343595
+      FD_Mountains_original_165: 7829573084486301062
+      FD_Mountains_original_166: 8932372666252333546
+      FD_Mountains_original_167: 5359775758421192924
+      FD_Mountains_original_168: 1551191818493423031
+      FD_Mountains_original_169: -7138474700267627817
+      FD_Mountains_original_17: -1278946004236456227
+      FD_Mountains_original_170: -2491848868734867193
+      FD_Mountains_original_171: -5036192231318606217
+      FD_Mountains_original_172: -6994741927241570998
+      FD_Mountains_original_173: 6569185791938973929
+      FD_Mountains_original_174: -7510881915379836613
+      FD_Mountains_original_175: 9138405697133358616
+      FD_Mountains_original_176: 7791065890312263243
+      FD_Mountains_original_177: 3374363600837090752
+      FD_Mountains_original_178: 844811281040363190
+      FD_Mountains_original_179: -6877265116694410461
+      FD_Mountains_original_18: 8348860359531880852
+      FD_Mountains_original_180: 9146710689779886900
+      FD_Mountains_original_181: 7349292809891870937
+      FD_Mountains_original_182: -6158465266336561233
+      FD_Mountains_original_183: -5794084722672686711
+      FD_Mountains_original_184: 4219659484823691979
+      FD_Mountains_original_185: -5338835445533769698
+      FD_Mountains_original_186: 6260848130341530091
+      FD_Mountains_original_187: -7802194524357639520
+      FD_Mountains_original_188: 4965983587231450568
+      FD_Mountains_original_189: -5281487074928574411
+      FD_Mountains_original_19: 8103140971256897166
+      FD_Mountains_original_190: -9154020777588456319
+      FD_Mountains_original_191: 1454810460701930685
+      FD_Mountains_original_192: 5013771722001906220
+      FD_Mountains_original_193: -7754904649534882128
+      FD_Mountains_original_194: -5422652813595982582
+      FD_Mountains_original_195: 6050297563904981658
+      FD_Mountains_original_196: 7549559873706925073
+      FD_Mountains_original_197: -7690571931789774361
+      FD_Mountains_original_198: 9016843821990444858
+      FD_Mountains_original_2: -5275574469792237915
+      FD_Mountains_original_20: -2254126791908324874
+      FD_Mountains_original_21: 1837199537707266930
+      FD_Mountains_original_22: -4036733394920771176
+      FD_Mountains_original_23: 19992855725102705
+      FD_Mountains_original_24: 5424295007252637290
+      FD_Mountains_original_25: 5553240370045632954
+      FD_Mountains_original_26: 7878104907349946633
+      FD_Mountains_original_27: -6720772660611209948
+      FD_Mountains_original_28: -4343024033639775200
+      FD_Mountains_original_29: 8751695818481774096
+      FD_Mountains_original_3: 3824897497139510807
+      FD_Mountains_original_30: -205525698184901981
+      FD_Mountains_original_31: 6078373072579944048
+      FD_Mountains_original_32: -5368781635207892052
+      FD_Mountains_original_33: -8673476522732017403
+      FD_Mountains_original_34: -2526431251994215841
+      FD_Mountains_original_35: -7107513248311369395
+      FD_Mountains_original_36: 8361670401631291199
+      FD_Mountains_original_37: 5553663981922123772
+      FD_Mountains_original_38: -7036511391583908448
+      FD_Mountains_original_39: -3123622001608550306
+      FD_Mountains_original_4: -1634741764273885930
+      FD_Mountains_original_40: 5526858354176838511
+      FD_Mountains_original_41: -431220364529408121
+      FD_Mountains_original_42: -808812908549762549
+      FD_Mountains_original_43: -1797234425703828234
+      FD_Mountains_original_44: 5191388709278389754
+      FD_Mountains_original_45: -7377836649164817219
+      FD_Mountains_original_46: -2603787760839680903
+      FD_Mountains_original_47: 6366267513939992120
+      FD_Mountains_original_48: 7490690151383840204
+      FD_Mountains_original_49: 1225712482648526392
+      FD_Mountains_original_5: -7671599577407003290
+      FD_Mountains_original_50: 6617225388974715759
+      FD_Mountains_original_51: -8115859790970989255
+      FD_Mountains_original_52: -2283989296602717133
+      FD_Mountains_original_53: 7849055430735033307
+      FD_Mountains_original_54: 6598479928290749172
+      FD_Mountains_original_55: 7441008037324077185
+      FD_Mountains_original_56: 2525987291019048618
+      FD_Mountains_original_57: -7379251899957904847
+      FD_Mountains_original_58: -9121093148715442892
+      FD_Mountains_original_59: 2679274237901380938
+      FD_Mountains_original_6: -5880609709873719122
+      FD_Mountains_original_60: 6483599642472400918
+      FD_Mountains_original_61: -3774372112787212179
+      FD_Mountains_original_62: 936217936260424284
+      FD_Mountains_original_63: 8300710584284959788
+      FD_Mountains_original_64: 8250326385645860800
+      FD_Mountains_original_65: -5744477884141551646
+      FD_Mountains_original_66: 4380975775801939528
+      FD_Mountains_original_67: -583233763150396677
+      FD_Mountains_original_68: 6124314256784924846
+      FD_Mountains_original_69: -1465577520869205273
+      FD_Mountains_original_7: -2900135185094849483
+      FD_Mountains_original_70: -4567737385428756610
+      FD_Mountains_original_71: -5930174855699353344
+      FD_Mountains_original_72: -1740167483620275265
+      FD_Mountains_original_73: -513675484405581466
+      FD_Mountains_original_74: 7088184249823639764
+      FD_Mountains_original_75: 2087580840292781087
+      FD_Mountains_original_76: 7087760280346650661
+      FD_Mountains_original_77: 3923037284899661797
+      FD_Mountains_original_78: 6347505667134472750
+      FD_Mountains_original_79: 4104410858749790109
+      FD_Mountains_original_8: 8692684723479539279
+      FD_Mountains_original_80: 8177485305942286808
+      FD_Mountains_original_81: -5366056696805396746
+      FD_Mountains_original_82: -8164615548134154323
+      FD_Mountains_original_83: 4121158900901991384
+      FD_Mountains_original_84: 6866117453214703187
+      FD_Mountains_original_85: -8347202354076994818
+      FD_Mountains_original_86: -2286341645733537301
+      FD_Mountains_original_87: -7782814265386931327
+      FD_Mountains_original_88: 5827549912504911905
+      FD_Mountains_original_89: 1562823346750065624
+      FD_Mountains_original_9: -6578366751497529542
+      FD_Mountains_original_90: 5666778662179273593
+      FD_Mountains_original_91: 441837512413709439
+      FD_Mountains_original_92: -8813528920611851693
+      FD_Mountains_original_93: -8316888581684247432
+      FD_Mountains_original_94: -5448766707163254085
+      FD_Mountains_original_95: -5953628325219931470
+      FD_Mountains_original_96: -6368190473089529319
+      FD_Mountains_original_97: 6230151282803441874
+      FD_Mountains_original_98: -3610662940147451861
+      FD_Mountains_original_99: -537155328459315257
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

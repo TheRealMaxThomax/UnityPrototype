@@ -48,7 +48,7 @@ Not under Grid (siblings in scene):
 | `ElevationColliders` | `CliffLow_South`, `CliffLow_West`, `CliffHigh_South`, `CliffHigh_West` |
 | `ElevationZones` | Stair zones (e.g. `Zone_Stairs_Low`, …) |
 
-**Not in scene yet:** `YSortProps` (add when doing walk-behind boulders / SE castle corners after recolour).
+**`YSortProps`:** Max started this 2026-08-02 (boulder feet-collision pass worked). Confirm it still exists under `Grid`; use for SE castle corners next (`SESSION_NOTES.md`).
 
 ### `CliffFaces` — delete?
 
@@ -172,16 +172,16 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 
 ## 7. Hub checklist (current practice)
 
-- [ ] Final / recoloured tilesheet imported (PPU 16, Point, no compression)
+- [x] Hub recolour in place: `FD_Mountains`, Reborn `FDR_Castle_Tiles` + `FDR_Castle_Props` (§8)
 - [x] Sorting stack: … `Foreground` → `Shadows_High` → `Characters_High` → `High_Foreground`
 - [x] Hub Grid tilemaps logged (§1b); `High_Foreground` + `High_ForegroundOverlay` in use
 - [ ] Delete empty `CliffFaces` (optional cleanup)
 - [x] Player: `ActorElevation` + `ElevationSortFeel` (shadow layers wired)
 - [x] Cliff dual colliders + stair zones verified (south / west as painted)
-- [ ] `YSortProps` exists for walk-behind props
-- [ ] Boulders moved off full `Walls` → Y-sort + feet physics shapes
-- [ ] Castle SE corner tiles: Y-sort + south-nudged pivot (after final art)
+- [x] `YSortProps` started — boulder feet physics shape pass worked
+- [ ] Castle SE corner tiles: Y-sort + south-nudged pivot (**next** — see §5 / `SESSION_NOTES`)
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
+- [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
 
 ---
 
@@ -211,6 +211,19 @@ Bought packs stay in their own folders (e.g. `Art/Tiny Dungeon/`, Fantasy Dreaml
 6. Paint the scene with that palette. Do **Custom Physics Shape / custom pivots** only after this sheet is final.
 
 Palette = the paintbrush UI. PNG = the pixels. They live in the **same area folder**, not under `Sprites`.
+
+### Fastest path when the map is already painted (ElvGames / any pack)
+
+**Do not** Select-All sprites into a new palette — that loses the pack’s object layout (e.g. 2×2 boulder shown whole).
+
+1. Recolour the sheet in Aseprite (**same canvas size** as the pack PNG).
+2. Overwrite the pack texture in place, e.g.  
+   `Assets/ElvGames/Fantasy Dreamland/Tilesets/Mountains/FD_Mountains.png`  
+   Keep the `.meta`. Leave the `.prefab` palette alone.
+3. Unity refreshes → organised palette + **all already-painted tiles** update.
+
+Backup under `Art/Tiles/RecolouredTiles/<Area>/_backup_original/` before overwrite.  
+Done 2026-08-02: `FD_Mountains`; Reborn `FDR_Castle_Tiles` + `FDR_Castle_Props` (not old non-Reborn `FD_Castle`).
 
 ---
 

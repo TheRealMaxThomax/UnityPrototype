@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 0ecee9a09970cfe4ea1f56c673a7ff7b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -453087496931067396
+    second: FDR_Castle_Props_original_0
+  - first:
+      213: 536573604180478633
+    second: FDR_Castle_Props_original_1
+  - first:
+      213: 3777489139057998536
+    second: FDR_Castle_Props_original_2
+  - first:
+      213: -8455080053021189281
+    second: FDR_Castle_Props_original_3
+  - first:
+      213: 6841277200260821453
+    second: FDR_Castle_Props_original_4
+  - first:
+      213: -6790853033048947446
+    second: FDR_Castle_Props_original_5
+  - first:
+      213: -7897835957735327607
+    second: FDR_Castle_Props_original_6
+  - first:
+      213: -570748990731704987
+    second: FDR_Castle_Props_original_7
+  - first:
+      213: -82854524997594547
+    second: FDR_Castle_Props_original_8
+  - first:
+      213: -4971975242012934761
+    second: FDR_Castle_Props_original_9
+  - first:
+      213: 6176474746563845758
+    second: FDR_Castle_Props_original_10
+  - first:
+      213: -1866619516030085985
+    second: FDR_Castle_Props_original_11
+  - first:
+      213: 4413713549230998067
+    second: FDR_Castle_Props_original_12
+  - first:
+      213: -6818860563914080340
+    second: FDR_Castle_Props_original_13
+  - first:
+      213: -5084038568866265297
+    second: FDR_Castle_Props_original_14
+  - first:
+      213: -7200127395046436350
+    second: FDR_Castle_Props_original_15
+  - first:
+      213: -7396648359742887398
+    second: FDR_Castle_Props_original_16
+  - first:
+      213: -7849061229830458474
+    second: FDR_Castle_Props_original_17
+  - first:
+      213: 820982558017376398
+    second: FDR_Castle_Props_original_18
+  - first:
+      213: 6766802822448089517
+    second: FDR_Castle_Props_original_19
+  - first:
+      213: 4946970669599664445
+    second: FDR_Castle_Props_original_20
+  - first:
+      213: -735532836527218938
+    second: FDR_Castle_Props_original_21
+  - first:
+      213: -7738586246349716198
+    second: FDR_Castle_Props_original_22
+  - first:
+      213: 8366190202732232567
+    second: FDR_Castle_Props_original_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 107
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9b045725f46b9f0800000000000000
+      internalID: -453087496931067396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 107
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa4701a9da427700800000000000000
+      internalID: 536573604180478633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 107
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cab274ab565c6430800000000000000
+      internalID: 3777489139057998536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_3
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 107
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b5e2c1d7589aa80800000000000000
+      internalID: -8455080053021189281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_4
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 107
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc17683fd5911fe50800000000000000
+      internalID: 6841277200260821453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_5
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 107
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05cb3b552b02c1a0800000000000000
+      internalID: -6790853033048947446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_6
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 107
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988f0ec7a00456290800000000000000
+      internalID: -7897835957735327607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_7
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 107
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565268f11da4418f0800000000000000
+      internalID: -570748990731704987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_8
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 107
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d421c7d9f34a9def0800000000000000
+      internalID: -82854524997594547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_9
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 96
+        width: 194
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d38cb2cdefffab0800000000000000
+      internalID: -4971975242012934761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_10
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 99
+        width: 66
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7edb11ce0f37b550800000000000000
+      internalID: 6176474746563845758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_11
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 75
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f941730a07f6816e0800000000000000
+      internalID: -1866619516030085985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_12
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 75
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3320e329619a04d30800000000000000
+      internalID: 4413713549230998067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_13
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 75
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf3bfae17a8e51a0800000000000000
+      internalID: -6818860563914080340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_14
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 75
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f274756abddd179b0800000000000000
+      internalID: -5084038568866265297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 75
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 202d2b83842041c90800000000000000
+      internalID: -7200127395046436350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_16
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 75
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1aac058183d95990800000000000000
+      internalID: -7396648359742887398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_17
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 75
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6933aa7c568821390800000000000000
+      internalID: -7849061229830458474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_18
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 75
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80da696947b46b00800000000000000
+      internalID: 820982558017376398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_19
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 75
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da90121a05388ed50800000000000000
+      internalID: 6766802822448089517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_20
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 64
+        width: 194
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39a3c32d9b27a440800000000000000
+      internalID: 4946970669599664445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_21
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 67
+        width: 66
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fd82e38ccdac5f0800000000000000
+      internalID: -735532836527218938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_22
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 32
+        width: 290
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a150a9a4fc40b9490800000000000000
+      internalID: -7738586246349716198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FDR_Castle_Props_original_23
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 0
+        width: 290
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f3535d9adaa1470800000000000000
+      internalID: 8366190202732232567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FDR_Castle_Props_original_0: -453087496931067396
+      FDR_Castle_Props_original_1: 536573604180478633
+      FDR_Castle_Props_original_10: 6176474746563845758
+      FDR_Castle_Props_original_11: -1866619516030085985
+      FDR_Castle_Props_original_12: 4413713549230998067
+      FDR_Castle_Props_original_13: -6818860563914080340
+      FDR_Castle_Props_original_14: -5084038568866265297
+      FDR_Castle_Props_original_15: -7200127395046436350
+      FDR_Castle_Props_original_16: -7396648359742887398
+      FDR_Castle_Props_original_17: -7849061229830458474
+      FDR_Castle_Props_original_18: 820982558017376398
+      FDR_Castle_Props_original_19: 6766802822448089517
+      FDR_Castle_Props_original_2: 3777489139057998536
+      FDR_Castle_Props_original_20: 4946970669599664445
+      FDR_Castle_Props_original_21: -735532836527218938
+      FDR_Castle_Props_original_22: -7738586246349716198
+      FDR_Castle_Props_original_23: 8366190202732232567
+      FDR_Castle_Props_original_3: -8455080053021189281
+      FDR_Castle_Props_original_4: 6841277200260821453
+      FDR_Castle_Props_original_5: -6790853033048947446
+      FDR_Castle_Props_original_6: -7897835957735327607
+      FDR_Castle_Props_original_7: -570748990731704987
+      FDR_Castle_Props_original_8: -82854524997594547
+      FDR_Castle_Props_original_9: -4971975242012934761
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
