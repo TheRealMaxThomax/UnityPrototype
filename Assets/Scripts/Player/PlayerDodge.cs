@@ -29,9 +29,10 @@ public class PlayerDodge : MonoBehaviour
     private Vector2 lastFacing = Vector2.down;
     private float cooldownReadyTime;
     private Coroutine dashRoutine;
-    private int playerLayer = -1;
     private int enemyLayer = -1;
+    private int ignoreFromLayer = -1;
     private bool ignoringEnemyLayer;
+    private ActorElevation actorElevation;
 
     private void Awake()
     {
@@ -40,8 +41,8 @@ public class PlayerDodge : MonoBehaviour
         health = GetComponent<Health>();
         hitStopLock = GetComponent<HitStopLock>();
         defeatHandler = GetComponent<DefeatHandler>();
+        actorElevation = GetComponent<ActorElevation>();
 
-        playerLayer = gameObject.layer;
         enemyLayer = LayerMask.NameToLayer("Enemies");
         if (enemyLayer < 0)
         {
@@ -57,6 +58,11 @@ public class PlayerDodge : MonoBehaviour
         {
             playerInput.DodgeRequested += HandleDodgeRequested;
         }
+
+        if (actorElevation != null)
+        {
+            actorElevation.ElevationChanged += HandleElevationChanged;
+        }
     }
 
     private void OnDisable()
@@ -66,6 +72,11 @@ public class PlayerDodge : MonoBehaviour
             playerInput.DodgeRequested -= HandleDodgeRequested;
         }
 
+        if (actorElevation != null)
+        {
+            actorElevation.ElevationChanged -= HandleElevationChanged;
+        }
+
         if (dashRoutine != null)
         {
             StopCoroutine(dashRoutine);
@@ -73,6 +84,15 @@ public class PlayerDodge : MonoBehaviour
         }
 
         EndDodgeCleanup(invokeEnded: IsDodging);
+    }
+
+    private void HandleElevationChanged(int _)
+    {
+        // Physics layer may have changed mid-dash (stair zone) — refresh pass-through.
+        if (IsDodging)
+        {
+            SetEnemyPassThrough(true);
+        }
     }
 
     private void Update()
@@ -154,11 +174,30 @@ public class PlayerDodge : MonoBehaviour
 
     private void SetEnemyPassThrough(bool ignore)
     {
-        if (enemyLayer < 0 || playerLayer < 0) return;
-        if (ignoringEnemyLayer == ignore) return;
+        if (enemyLayer < 0) return;
 
-        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, ignore);
-        ignoringEnemyLayer = ignore;
+        int currentLayer = gameObject.layer;
+        if (ignore)
+        {
+            if (ignoringEnemyLayer && ignoreFromLayer == currentLayer) return;
+
+            if (ignoringEnemyLayer && ignoreFromLayer >= 0 && ignoreFromLayer != currentLayer)
+            {
+                Physics2D.IgnoreLayerCollision(ignoreFromLayer, enemyLayer, false);
+            }
+
+            Physics2D.IgnoreLayerCollision(currentLayer, enemyLayer, true);
+            ignoreFromLayer = currentLayer;
+            ignoringEnemyLayer = true;
+            return;
+        }
+
+        if (!ignoringEnemyLayer) return;
+
+        int clearLayer = ignoreFromLayer >= 0 ? ignoreFromLayer : currentLayer;
+        Physics2D.IgnoreLayerCollision(clearLayer, enemyLayer, false);
+        ignoringEnemyLayer = false;
+        ignoreFromLayer = -1;
     }
 
     private static Vector2 ToCardinal(Vector2 input)

@@ -14,11 +14,11 @@ TagManager:
   - Player
   - Minions
   - Enemies
-  - 
-  - 
-  - 
-  - 
-  - 
+  - PlayerHigh
+  - CliffLow
+  - CliffHigh
+  - MinionsHigh
+  - EnemiesHigh
   - 
   - 
   - 
@@ -55,6 +55,15 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 385093081
+    locked: 0
+  - name: Shadows_High
+    uniqueID: 1559445257
+    locked: 0
+  - name: Characters_High
+    uniqueID: 635410653
+    locked: 0
+  - name: High_Foreground
+    uniqueID: 346977061
     locked: 0
   m_RenderingLayers:
   - Default

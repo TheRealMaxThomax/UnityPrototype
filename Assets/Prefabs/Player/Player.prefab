@@ -118,6 +118,8 @@ GameObject:
   - component: {fileID: 5434259973039527161}
   - component: {fileID: 4031703952556992447}
   - component: {fileID: -6223017974494637241}
+  - component: {fileID: 6525804997490522729}
+  - component: {fileID: -7030757699948069392}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -480,3 +482,36 @@ MonoBehaviour:
   bodyRenderer: {fileID: 0}
   spawnOffset: {x: 0, y: 0.35, z: 0}
   randomOffsetX: 0.2
+--- !u!114 &6525804997490522729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d806d78fd7fcbf408b3128f575df648, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActorElevation
+  initialElevation: 0
+  physicsLayersByElevation:
+  - Player
+  - PlayerHigh
+--- !u!114 &-7030757699948069392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2903e85538aa894d8732ad88216c481, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevationSortFeel
+  sortingLayersByElevation:
+  - Characters
+  - Characters_High
+  bodyRenderer: {fileID: 0}
+  sortingGroup: {fileID: 0}
