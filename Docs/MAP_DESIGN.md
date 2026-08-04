@@ -48,7 +48,7 @@ Not under Grid (siblings in scene):
 | `ElevationColliders` | `CliffLow_South`, `CliffLow_West`, `CliffHigh_South`, `CliffHigh_West` |
 | `ElevationZones` | Stair zones (e.g. `Zone_Stairs_Low`, …) |
 
-**`YSortProps`:** Max started this 2026-08-02 (boulder feet-collision pass worked). Confirm it still exists under `Grid`; use for SE castle corners next (`SESSION_NOTES.md`).
+**`YSortProps`:** in scene under `Grid` — boulder feet-collision pass worked 2026-08-02. For freestanding props only (§4).
 
 ### `CliffFaces` — delete?
 
@@ -64,7 +64,7 @@ Not under Grid (siblings in scene):
 |---|---|
 | `Ground` / `GroundOverlay` | Floors, stairs visuals, decals under characters |
 | `Walls` | Full solid collision you never interleave with (Chunk mode + CompositeCollider is fine) |
-| `YSortProps` | Rocks, boulders, castle **sides/facades** you walk past — front/behind by Y *(add when needed)* |
+| `YSortProps` | Rocks, boulders, freestanding props you walk past — front/behind by Y |
 | `Foreground` / `ForegroundOverlay` | Always-on-top vs elev **0** (Order 0 / 1) |
 | `High_Foreground` / `High_ForegroundOverlay` | Always-on-top vs elev **1** (Order 0 / 1) |
 | `ElevationColliders` children | Dual cliff **physics** boxes (`CliffLow_*` / `CliffHigh_*`) |
@@ -138,24 +138,17 @@ Overlap OK. Dodge updates elev as soon as a zone fires.
 
 ---
 
-## 5. Castle walls — south face vs east/west vs SE corner
+## 5. Castle / building walls — design around, don't Y-sort
+
+**Rule (locked 2026-08-04): building wall sides are never Y-sorted.** Y-sort is for freestanding props (§4) only.
 
 | Part | Approach |
 |---|---|
-| South face (collide with bottom, stand under) | Collision on `Walls` or feet shapes; art that must Y-sort with player → `YSortProps` |
-| Upper east/west sides you never stand “under” | `Foreground` is fine — always cover when walking up the side |
-| **SE/SW corner bottom tiles** (y1–y2 east/west) | **Not** Foreground (hides player when standing underneath). **Not** Walls-only (player pops in front when walking up the side). → **`YSortProps` + pivot nudged south** |
+| South face (stand under) | Tiles on `Walls` — player always draws in front. Collision on `Walls` as normal. |
+| Wall sides (east/west) | **Block the approach:** props/collision along the strip beside the wall so the player can never stand level with the side tiles. With that spot unreachable, `Walls` vs `Foreground` on the side tiles doesn't matter — use whichever reads right. |
+| Sides the player can't reach anyway | `Foreground` is fine |
 
-### SE corner pivot trick
-
-Problem: beside the tile (same row) Y-sort ties → player often draws in front of the wall.
-
-1. Erase those tiles from `Foreground` / `Walls`
-2. Paint on `YSortProps`
-3. Sprite Editor → Pivot **Custom** → bottom center, then nudge **slightly further south** (below the art OK)
-4. Tune: still pop in front on the east side → pivot further south; head hides when underneath → pivot back up a little
-
-Collision for those tiles can stay full 16×16 if you want — this is a **sort** fix.
+**Rejected 2026-08-04: pivot / duplicate-sprite-rect Y-sort for building wall sides — do not propose again.** Walk-behind wall sides are cut from the game; approaches get blocked instead.
 
 ---
 
@@ -166,7 +159,7 @@ Collision for those tiles can stay full 16×16 if you want — this is a **sort*
 | **Elevation** (0/1 + cliff layers) | Two heights on the **same cliff** — tuck under face vs stand on lip; dual collision |
 | **Y-sort** (`YSortProps` / Characters) | Same height plane — walk south/north of a rock or building facade |
 
-A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevation. Castle SE corner needs Y-sort (+ low pivot), not Foreground.
+A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevation. Building wall sides get neither — design around them (§5).
 
 ---
 
@@ -179,7 +172,7 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 - [x] Player: `ActorElevation` + `ElevationSortFeel` (shadow layers wired)
 - [x] Cliff dual colliders + stair zones verified (south / west as painted)
 - [x] `YSortProps` started — boulder feet physics shape pass worked
-- [ ] Castle SE corner tiles: Y-sort + south-nudged pivot (**next** — see §5 / `SESSION_NOTES`)
+- [ ] Castle SE corner: move corner tiles `Foreground` → `Walls` + block the east-side approach with props/collision (§5)
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
 - [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
 
