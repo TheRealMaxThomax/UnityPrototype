@@ -22,7 +22,7 @@ Project Tags and Layers (as of hub scene):
 
 **Elevation sorting:** `ElevationSortFeel` switches body `Characters` ↔ `Characters_High` and shadow `Shadows` ↔ `Shadows_High`. Low cliff faces → `Foreground`; high cliff/roof faces → `High_Foreground`.
 
-**Y-sorting among characters/props:** URP 2D Renderer → Transparency Sort Mode = `Custom Axis` `(0, 1, 0)`. Lower on screen (lower Y) = in front. Requires same Sorting Layer + same Order in Layer, Sprite Sort Point = `Pivot`, pivot at feet/bottom.
+**Y-sorting among characters/props:** URP 2D Renderer → Transparency Sort Mode = `Custom Axis` `(0, 1, 0)`. Lower on screen (lower Y) = in front. For standalone GameObjects (player, actors) with a `SpriteRenderer`: same Sorting Layer + same Order in Layer, Sprite Sort Point = `Pivot`, pivot at feet/bottom. For tiles painted on an `Individual`-mode tilemap (e.g. `YSortProps`, §4): the tile's cell position already sorts correctly — **don't** change the tile sprite's pivot to Bottom, it just shifts the art within its grid cell with no sorting benefit.
 
 ---
 
@@ -35,11 +35,12 @@ Children of **`Grid`** (tilemaps):
 | `Ground` | `Ground` | 0 | Chunk | yes | Base floor |
 | `GroundOverlay` | `Ground` | 1 | Chunk | yes | Stairs / floor decals on top of Ground |
 | `Walls` | `Walls` | 0 | Chunk | yes | CompositeCollider2D solid walls |
-| `CliffFaces` | `Characters` | 0 | Individual | **empty** | Legacy — safe to **delete** |
+| ~~`CliffFaces`~~ | — | — | — | — | **Deleted** 2026-08-05 (was empty legacy) |
 | `Foreground` | `Foreground` | 0 | Chunk | yes | Low always-on-top (cliff faces, upper sides) |
 | `ForegroundOverlay` | `Foreground` | 1 | Chunk | **empty** | Reserved overlay above Foreground |
 | `High_Foreground` | `High_Foreground` | 0 | Chunk | yes | High always-on-top (above `Characters_High`) |
 | `High_ForegroundOverlay` | `High_Foreground` | 1 | Chunk | yes | Detail on top of High_Foreground |
+| `PropShadows` | `Shadows` | 0 | Chunk | when painted | Soft blobs under `YSortProps` only — **no collider** (§4) |
 
 Not under Grid (siblings in scene):
 
@@ -50,9 +51,9 @@ Not under Grid (siblings in scene):
 
 **`YSortProps`:** in scene under `Grid` — boulder feet-collision pass worked 2026-08-02. For freestanding props only (§4).
 
-### `CliffFaces` — delete?
+### `CliffFaces`
 
-**Yes.** It’s empty; cliff/side visuals live on `Foreground` / `High_Foreground` now. Elevation collision is the `ElevationColliders` boxes, not this tilemap. Delete the GameObject when you like — no script depends on it.
+**Deleted 2026-08-05.** Cliff/side visuals live on `Foreground` / `High_Foreground`; elevation collision is `ElevationColliders`.
 
 `ForegroundOverlay` is also empty; keep if you want a spare “on top of Foreground” paint layer, or delete if you prefer less clutter.
 
@@ -65,6 +66,7 @@ Not under Grid (siblings in scene):
 | `Ground` / `GroundOverlay` | Floors, stairs visuals, decals under characters |
 | `Walls` | Full solid collision you never interleave with (Chunk mode + CompositeCollider is fine) |
 | `YSortProps` | Rocks, boulders, freestanding props you walk past — front/behind by Y |
+| `PropShadows` (optional) | Soft ground blobs under Y-sorted props — Sorting Layer `Shadows`, no collider (§4) |
 | `Foreground` / `ForegroundOverlay` | Always-on-top vs elev **0** (Order 0 / 1) |
 | `High_Foreground` / `High_ForegroundOverlay` | Always-on-top vs elev **1** (Order 0 / 1) |
 | `ElevationColliders` children | Dual cliff **physics** boxes (`CliffLow_*` / `CliffHigh_*`) |
@@ -76,6 +78,16 @@ Not under Grid (siblings in scene):
 - **Tilemap Renderer → Mode = `Individual`** (not Chunk)
 - **Sorting Layer = `Characters`**, Order `0`
 - `Tilemap Collider 2D` **without** CompositeCollider (unlike `Walls`)
+
+### `PropShadows` setup (ground blobs under Y-sorted props)
+
+- Under `Grid` → Rectangular Tilemap named `PropShadows`
+- **Tilemap Renderer → Mode = `Chunk`** (fine — shadows don’t Y-sort)
+- **Sorting Layer = `Shadows`**, Order `0`
+- **No** Tilemap Collider 2D (decoration only)
+- Optional: lower **Color** alpha on the Tilemap Renderer if blobs feel too dark
+- Paint only under `YSortProps` feet cells — not buildings / walls
+- Start with Tile assets from `basic_shadow` (`Assets/Art/Sprites/General/Shadows/`); add medium/large ovals later if needed
 
 ---
 
@@ -128,11 +140,43 @@ Overlap OK. Dodge updates elev as soon as a zone fires.
 
 **Looks ≠ collision.** Stardew: small footprint collision + tall art that Y-sorts with the player (`Front` layer). Same idea here.
 
+### Single-tile props
+
 1. **Not** on `Walls` as full-height collision art
 2. Paint on **`YSortProps`**
 3. Sprite Editor → **Custom Physics Shape** = short strip along the **bottom** (~¼–⅓ tile) so you bump feet, not air
-4. Pivot = **Bottom** (feet)
+4. **Don't touch Pivot** — for single-cell tiles on `YSortProps` (Individual mode), Y-sort works with the default/Center pivot. Changing pivot to Bottom just shifts the art within its grid cell (looked like the boulder "moved") with no sorting benefit. Confirmed 2026-08-05.
 5. South of prop → in front; north → behind
+
+### Multi-tile props (2-tall, 2×2, etc.) — confirmed 2026-08-05
+
+Painting the boulder as separate 16×16 tiles **cannot** Y-sort as one object — each cell sorts/collides alone, so the player pops in front of the upper tile(s). There is no “group these tiles” switch on the tilemap.
+
+**Fix: one oversized sprite → one tile (same recipe as single-tile after that).**
+
+1. Sprite Editor on the sheet — **keep** existing 16×16 slices (other maps may use them).
+2. **Add a new rect** over the whole boulder (overlapping rects are fine): 2-tall → `16×32`; 2×2 → `32×32`.
+3. On that new sprite only:
+   - **Custom Physics Shape** = short strip along the **bottom of the whole boulder**
+   - **Pivot = Bottom** (or Bottom-Center) — unlike single-cell tiles, this *does* matter so the art grows up from the feet cell and the sort point sits at the base
+4. Make a Tile from that one sprite; paint **once** on `YSortProps` on the **south / feet** cell. Sprite draws larger than one cell; collision + Y-sort are one unit.
+
+### Prop shadows
+
+Actors use a child `Shadow` / `BlobShadow` on Sorting Layer `Shadows` (`basic_shadow`, etc.). Tilemap tiles have **no child hierarchy**, so that pattern does not apply to painted props.
+
+**How Stardew does it:** mostly **baked into the art** — a soft dark oval painted into the bottom of the tree/bush/rock sprite itself. Not a second runtime object.
+
+**Two workflows that fit this project:**
+
+| Approach | How | Pros | Cons |
+|---|---|---|---|
+| **A. Bake into the prop sprite** (Stardew-like) | In Aseprite, paint a soft dark ellipse into the feet of the boulder sprite (same PNG / oversized rect). | One paint; always aligned; zero setup | Shadow lives on `Characters` with the prop (Y-sorts with it), not on `Shadows` under everyone |
+| **B. Separate `PropShadows` tilemap** (matches actors) | Setup above + paint a blob under each prop’s feet cell. | Same ground-shadow layer as Player/minions; characters always draw over prop shadows | Two paint passes; keep blob aligned when you move a boulder |
+
+**Locked practice for hub:** **B** for freestanding `YSortProps` only (boulders, bushes, trees, rocks). No prop-shadow blobs for buildings/walls. Use **A** only if a pack sprite already has a baked shadow you like.
+
+Do **not** try to attach a `Shadow` child to a painted tile — tiles aren’t GameObjects. Prefab/GameObject-brush props can use the actor `Shadow` child pattern if you ever place unique props that way.
 
 **Workflow:** finish **recolour / final tilesheet** in Aseprite **before** investing in Custom Physics Shapes and custom pivots — reimport often wipes that work.
 
@@ -168,11 +212,14 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 - [x] Hub recolour in place: `FD_Mountains`, Reborn `FDR_Castle_Tiles` + `FDR_Castle_Props` (§8)
 - [x] Sorting stack: … `Foreground` → `Shadows_High` → `Characters_High` → `High_Foreground`
 - [x] Hub Grid tilemaps logged (§1b); `High_Foreground` + `High_ForegroundOverlay` in use
-- [ ] Delete empty `CliffFaces` (optional cleanup)
+- [x] Delete empty `CliffFaces` (optional cleanup)
 - [x] Player: `ActorElevation` + `ElevationSortFeel` (shadow layers wired)
 - [x] Cliff dual colliders + stair zones verified (south / west as painted)
 - [x] `YSortProps` started — boulder feet physics shape pass worked
-- [ ] Castle SE corner: move corner tiles `Foreground` → `Walls` + block the east-side approach with props/collision (§5)
+- [x] Multi-tile props: oversized single sprite + feet physics shape (confirmed 2026-08-05)
+- [x] Prop shadows: `PropShadows` on `Shadows` + `basic_shadow` tiles under prop feet (confirmed 2026-08-05)
+- [x] Castle SE corner: move corner tiles `Foreground` → `Walls` + block the east-side approach (§5)
+- [x] Hub layout with recoloured tiles
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
 - [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
 
