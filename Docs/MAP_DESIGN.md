@@ -217,9 +217,10 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 - [x] Cliff dual colliders + stair zones verified (south / west as painted)
 - [x] `YSortProps` started — boulder feet physics shape pass worked
 - [x] Multi-tile props: oversized single sprite + feet physics shape (confirmed 2026-08-05)
-- [x] Prop shadows: `PropShadows` on `Shadows` + `basic_shadow` tiles under prop feet (confirmed 2026-08-05)
+- [x] Prop shadows: `PropShadows` on `Shadows` + `basic_shadow` tiles under prop feet (setup 2026-08-05; hub props painted 2026-10-06)
 - [x] Castle SE corner: move corner tiles `Foreground` → `Walls` + block the east-side approach (§5)
 - [x] Hub layout with recoloured tiles
+- [ ] Replace already-placed hub pack tiles with custom Aseprite versions (`HubTiles` / §8) — packs are temporary layout stand-ins only
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
 - [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
 
@@ -227,49 +228,52 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 
 ## 8. Tile art workflow (Aseprite → Unity)
 
+**Locked 2026-10-06:** env art is **custom**, drawn as needed. Packs stay only so the **already-painted hub layout** isn’t lost while you swap. Don’t paint new rooms from ElvGames / Kenney once a custom tile exists for that job. GDD §11 / §12.
+
 **Don’t** put env tiles under `Art/Sprites/` — that folder is for characters / FX (`Player`, `Minions`, combat sparks, etc.).
 
-**Do** mirror the Tiny Dungeon layout for your own hub set:
+**Do** grow your own area sheet:
 
 ```
-Assets/Art/Tiles/Hub/          ← your recoloured pack for this area
-  HubTiles.png                 ← export from Aseprite (or .aseprite + export)
-  HubTiles.aseprite            ← optional source, keep next to PNG
-  Tile Assets/                 ← Unity .asset tiles (auto-created when you fill a palette)
-  HubPalette.prefab            ← Tile Palette (created in Tile Palette window)
+Assets/Art/Tiles/Hub/          ← your custom hub set (not a pack recolour long-term)
+  HubTiles.png                 ← export from Aseprite
+  HubTiles.aseprite            ← source, keep next to PNG
+  Tile Assets/                 ← Unity .asset tiles
+  HubPalette.prefab            ← Tile Palette
 ```
 
-Bought packs stay in their own folders (e.g. `Art/Tiny Dungeon/`, Fantasy Dreamland if imported). Recolours you own → `Art/Tiles/<AreaName>/`.
+Bought packs stay in `Assets/ElvGames/` (etc.) as **temporary stand-ins**. When a cell is replaced, paint the custom Tile over that cell (or overwrite — see below). Later areas: `Art/Tiles/<AreaName>/`.
 
-### Steps
+### New custom tiles (default from here)
 
-1. Recolour in Aseprite → **File → Export** PNG (keep grid 16×16; one sheet is fine).
-2. Drop PNG into `Assets/Art/Tiles/Hub/` (create folders in Unity or Explorer).
-3. Import: **Sprite Mode = Multiple** (if sheet), **PPU = 16**, **Filter = Point**, **Compression = None** → Sprite Editor → Slice by grid 16×16 → Apply.
-4. **Window → 2D → Tile Palette** → Create New Palette → save as `HubPalette` **inside** `Art/Tiles/Hub/`.
-5. Drag sliced sprites into the palette (Unity makes Tile assets — park them in `Tile Assets/` if it asks / you reorganize).
-6. Paint the scene with that palette. Do **Custom Physics Shape / custom pivots** only after this sheet is final.
+1. Draw in Aseprite on your sheet (16×16 grid; oversized props can be one sprite, e.g. 32×32 / 48×16).
+2. Export PNG → `Assets/Art/Tiles/Hub/` (or the area folder).
+3. Import: **Sprite Mode = Multiple** (if sheet) or **Single** (one oversized prop PNG), **PPU = 16**, **Filter = Point**, **Compression = None**. Slice 16×16 only for grid tiles. Oversized: Pivot = **Bottom**, Custom Physics Shape at feet (§4).
+4. **Window → 2D → Tile Palette** → `HubPalette` (create if needed, save inside `Art/Tiles/Hub/`).
+5. Drag the sprite into the palette (Unity makes a Tile asset).
+6. Paint on the correct tilemap (`Ground`, `YSortProps`, …). Stamp `PropShadows` on the feet cell for Y-sorted props.
 
-Palette = the paintbrush UI. PNG = the pixels. They live in the **same area folder**, not under `Sprites`.
+Palette = the paintbrush UI. PNG = the pixels.
 
-### Fastest path when the map is already painted (ElvGames / any pack)
+### Keep the current map while swapping (two tricks)
 
-**Do not** Select-All sprites into a new palette — that loses the pack’s object layout (e.g. 2×2 boulder shown whole).
+**A. Same-size 16×16 replacement (layout updates in place)**  
+If your custom pixel art is the **same canvas and slice layout** as the pack PNG, you can still overwrite  
+`Assets/ElvGames/Fantasy Dreamland/Tilesets/Mountains/FD_Mountains.png`  
+(keep `.meta`). Painted cells stay; art changes. Use this only as a **bridge**. Goal is still your `HubTiles` sheet + palette, then stop using the pack.
 
-1. Recolour the sheet in Aseprite (**same canvas size** as the pack PNG).
-2. Overwrite the pack texture in place, e.g.  
-   `Assets/ElvGames/Fantasy Dreamland/Tilesets/Mountains/FD_Mountains.png`  
-   Keep the `.meta`. Leave the `.prefab` palette alone.
-3. Unity refreshes → organised palette + **all already-painted tiles** update.
+**B. New composition (taller door, one-piece boulder, totem)**  
+Cannot overwrite a pack slice. Make a custom Tile, erase the old pack stamps, paint the new tile on the **same feet / door cell** so the room layout stays.
 
-Backup under `Art/Tiles/RecolouredTiles/<Area>/_backup_original/` before overwrite.  
-Done 2026-08-02: `FD_Mountains`; Reborn `FDR_Castle_Tiles` + `FDR_Castle_Props` (not old non-Reborn `FD_Castle`).
+**Do not** Select-All pack sprites into a new palette — that loses the pack’s object layout.
+
+Old recolour backups (2026-08-02): `Art/Tiles/RecolouredTiles/<Area>/_backup_original/` — `FD_Mountains`; Reborn `FDR_Castle_Tiles` + `FDR_Castle_Props` (not old non-Reborn `FD_Castle`).
 
 ---
 
 ## 9. Related docs
 
-- `GameDesignDocument.md` §11 — elevation design lock + v2 intent (per-actor, same-elev combat)
+- `GameDesignDocument.md` §11 — elevation lock + v2 intent; **custom env tiles** lock (2026-10-06)
 - `NAMING_CANON.md` — `ActorElevation`, `CliffLow` / `CliffHigh`, `Characters_High`, etc.
 - `COMPONENT_CHECKLIST.md` — where to mount elevation scripts
 - `SESSION_NOTES.md` — current session next step
