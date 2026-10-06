@@ -220,7 +220,8 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 - [x] Prop shadows: `PropShadows` on `Shadows` + `basic_shadow` tiles under prop feet (setup 2026-08-05; hub props painted 2026-10-06)
 - [x] Castle SE corner: move corner tiles `Foreground` → `Walls` + block the east-side approach (§5)
 - [x] Hub layout with recoloured tiles
-- [ ] Replace already-placed hub pack tiles with custom Aseprite versions (`HubTiles` / §8) — packs are temporary layout stand-ins only
+- [ ] Replace already-placed hub pack tiles with custom Aseprite versions (§8) — packs are temporary layout stand-ins only
+- [ ] Custom stone **ground** variants: quiet-majority mix + Random Brush (`MAP_DESIGN.md` §8 Ground floors) — started 2026-10-06
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
 - [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
 
@@ -254,6 +255,30 @@ Bought packs stay in `Assets/ElvGames/` (etc.) as **temporary stand-ins**. When 
 6. Paint on the correct tilemap (`Ground`, `YSortProps`, …). Stamp `PropShadows` on the feet cell for Y-sorted props.
 
 Palette = the paintbrush UI. PNG = the pixels.
+
+**Palettes:** one (or two) per **location** (`HubPalette`), not per layer. Group ground / walls / props as **rows inside** the tray. One `.aseprite` per **tile family** is fine (`StoneGround.aseprite`, `Castle.aseprite`, `StoneProps.aseprite`) — export each PNG and drag into the same hub palette.
+
+### Ground floors (variants + random paint) — logged 2026-10-06
+
+Judge the floor in **Play Mode** (Stone standing on a big patch), not at 800% in Aseprite.
+
+**Value (lightness):** outdoor mountain dirt ≈ **one step darker than the Stone minion** so he still reads as a character. Full-dark = caves / interiors. Full-light (same as or lighter than the minion) = he melts into the dirt. Prop blob shadows should still show; if they vanish, the floor is too dark.
+
+**Texture:** a whole map of tiny grains/pebbles is visual static (fights characters, worse Pixel Perfect shimmer). Most cells should be **quiet** — same mid fill, almost no grit (a few slightly darker/lighter pixels). A **few** busy pebble tiles are seasoning only.
+
+**Sheet:** e.g. 48×48 (3×3 of 16×16). Tiled Mode on a **16×16** canvas tests one tile wrapping with itself. Grow the canvas (anchor top-left) for variants; Tiled Mode on 48×48 repeats the whole 3×3 (good for a mixed patch). **Snap to Grid off** while drawing pixels (it jumps 16px). Copy the quiet tile into neighbour cells and change a little.
+
+**Export:** **File → Export → Export as…** PNG of the whole canvas (not nine files, not Export Sprite Sheet). No padding. Unity: Multiple, PPU 16, Point, no compression → Sprite Editor → Grid 16×16 → nine tiles. Empty cells become blank slices — don’t drag those.
+
+**Mix on the map (Random Brush)** — 2D Tilemap Extras. There is **no** Weighted Random Tile in this Unity extras version.
+
+1. **Window → 2D → Tile Palette** (full window, not only the Scene overlay). Drag the bottom **Brush Inspector** up if it’s collapsed.
+2. **Brush** dropdown → **Random Brush** (or **Shift+B** to cycle).
+3. Enable **Pick Random Tiles** and **Add To Random Tiles**.
+4. **Pick** tool (**I**) — click tiles into the pool. Use **more quiet than busy** (e.g. 6–7 quiet, 2–3 busy; you can pick the same quiet tile more than once).
+5. **Paint** (**B**) on **`Ground`**.
+
+Extra gravel later: sparse stamps on **`GroundOverlay`**, not more noise on every floor cell.
 
 ### Keep the current map while swapping (two tricks)
 

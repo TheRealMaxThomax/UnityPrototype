@@ -23,6 +23,8 @@ Player: sage cloth mid `#647356`; helmet/armour from cool grey.
 
 **Minions:** same base sprite sheet for all types — swap to that family’s muted body colours (+ loud ready-outline colour when special is full). Optional later: horn/accessory variants per type; silhouette stays shared.
 
+**Floors vs minions (2026-10-06):** outdoor ground ≈ **one step darker** than that area’s minion body so the minion still pops. Caves/interiors go darker still. Quiet vs busy paint + Random Brush: `MAP_DESIGN.md` §8 Ground floors.
+
 ## Handy swatches
 
 | Role | Hex |

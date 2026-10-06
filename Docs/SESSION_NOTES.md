@@ -20,10 +20,10 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Next session (checklist)
 
-1. Start **custom hub tiles** in Aseprite — replace painted pack cells; add missing pieces (taller door, totems, oversized boulders) as you hit them (`MAP_DESIGN.md` §8)
+1. Keep **custom hub tiles** — stone ground quiet-majority mix is in (`MAP_DESIGN.md` §8 Ground floors); replace other pack cells; add missing pieces (taller door, totems, oversized boulders)
 2. More hub painting with **your** palette, or **Phase 3** — Area 1 off the hub (Stone-only; pack filler OK until redrawn)
-2. Later: **Elevation v2** — `ActorElevation` on minions/enemies, `MinionsHigh`/`EnemiesHigh`, same-elev combat filter (when you actually need two heights in a fight)
-3. Much later: elev writers (scene exits, teleporters, mushrooms); cliff kit tilemaps
+3. Later: **Elevation v2** — `ActorElevation` on minions/enemies, `MinionsHigh`/`EnemiesHigh`, same-elev combat filter (when you actually need two heights in a fight)
+4. Much later: elev writers (scene exits, teleporters, mushrooms); cliff kit tilemaps
 
 ---
 
