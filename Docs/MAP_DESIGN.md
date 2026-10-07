@@ -174,7 +174,10 @@ Actors use a child `Shadow` / `BlobShadow` on Sorting Layer `Shadows` (`basic_sh
 | **A. Bake into the prop sprite** (Stardew-like) | In Aseprite, paint a soft dark ellipse into the feet of the boulder sprite (same PNG / oversized rect). | One paint; always aligned; zero setup | Shadow lives on `Characters` with the prop (Y-sorts with it), not on `Shadows` under everyone |
 | **B. Separate `PropShadows` tilemap** (matches actors) | Setup above + paint a blob under each prop’s feet cell. | Same ground-shadow layer as Player/minions; characters always draw over prop shadows | Two paint passes; keep blob aligned when you move a boulder |
 
-**Locked practice for hub:** **B** for freestanding `YSortProps` only (boulders, bushes, trees, rocks). No prop-shadow blobs for buildings/walls. Use **A** only if a pack sprite already has a baked shadow you like.
+**Locked practice (updated 2026-10-06):**
+- **New custom** boulders / trees / totems: **A** — small contact shade baked at the feet in Aseprite. Keep it small so it doesn’t stick far south. Player standing in front draws over it (does not stain the player). Don’t also stamp `PropShadows` on the same prop.
+- **Pack props still on the hub:** keep existing **B** stamps. No blobs on buildings/walls.
+- **Player / Stone / Rat:** child blob on `Shadows` (they hop / dodge).
 
 Do **not** try to attach a `Shadow` child to a painted tile — tiles aren’t GameObjects. Prefab/GameObject-brush props can use the actor `Shadow` child pattern if you ever place unique props that way.
 
@@ -221,7 +224,7 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 - [x] Castle SE corner: move corner tiles `Foreground` → `Walls` + block the east-side approach (§5)
 - [x] Hub layout with recoloured tiles
 - [ ] Replace already-placed hub pack tiles with custom Aseprite versions (§8) — packs are temporary layout stand-ins only
-- [ ] Custom stone **ground** variants: quiet-majority mix + Random Brush (`MAP_DESIGN.md` §8 Ground floors) — started 2026-10-06
+- [x] Custom stone **ground** variants: quiet-majority mix + Random Brush (`MAP_DESIGN.md` §8 Ground floors) — done 2026-10-06
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
 - [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
 
@@ -279,6 +282,8 @@ Judge the floor in **Play Mode** (Stone standing on a big patch), not at 800% in
 5. **Paint** (**B**) on **`Ground`**.
 
 Extra gravel later: sparse stamps on **`GroundOverlay`**, not more noise on every floor cell.
+
+**Footpaths:** same idea as other pixel games — a quieter, slightly different dirt/stone strip on **`GroundOverlay`** (so it sits on top of the random floor, not a second `Ground` fight). Start with a **centre** path tile (few variants, Random Brush). Edge/corner pieces later when a centre-only path looks too square. Still muted; not busy pebble noise.
 
 ### Keep the current map while swapping (two tricks)
 
