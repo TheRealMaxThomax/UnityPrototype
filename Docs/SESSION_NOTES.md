@@ -21,7 +21,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Next session (checklist)
 
-1. Next custom hub tiles — pick one: **footpath** on `GroundOverlay`, **castle outer walls**, or **cliff faces** (`MAP_DESIGN.md` §8 / §3 / §5)
+1. **Diagonal cliffs:** face art on `Foreground` (no full-tile `Walls`); thin rotated/polygon `CliffHigh`+`CliffLow` along the lip; block the “stand beside the face” strip (`MAP_DESIGN.md` §3 Diagonal cliffs)
 2. Then keep replacing other pack cells; missing pieces (taller door, totems, oversized boulders with baked contact shadow)
 3. Later: **Elevation v2** / **Phase 3** Area 1 — when you want gameplay instead of art
 4. Much later: elev writers (scene exits, teleporters, mushrooms); cliff kit tilemaps

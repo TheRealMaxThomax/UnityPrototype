@@ -122,6 +122,25 @@ Keep checked: `Player` × `CliffLow`, `PlayerHigh` × `CliffHigh`, actors × `De
 3. `CliffHigh_*` — Layer `CliffHigh`, solid box at real lip  
 Clear overlapping `Walls` collision on that lip so you don’t fight a third wall.
 
+### Diagonal cliffs (2026-10-08)
+
+Art can follow a Slynyrd-style set (front face + 45° sides/corners) — [Pixelblog 43](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2). **Collision does not.** Do **not** put the diagonal face on `Walls` as a full cell: high elev can’t stand at the lip, and the whole tile becomes a fat wall.
+
+**Visuals:** same as cardinal — face on `Foreground` / `High_Foreground`; plateau dirt on `Ground`. Face tiles have **no** (or no full-cell) collider.
+
+**Lip collision — thin strip along the diagonal, still dual elev:**
+
+- Prefer **`PolygonCollider2D`** (or `EdgeCollider2D`) on one `CliffHigh` object and one `CliffLow` object — trace the **whole lip** in one shape (diagonals + cardinals together). Rotated thin `BoxCollider2D`s work for a short 45° run; boxes stay awkward for a mixed edge.
+- `CliffHigh` = that strip on the **real lip**. Circle feet will **slide along** the diagonal. That’s what you want.
+- `CliffLow` = a second strip, same angle, **1–2 tiles toward the low side** so elev 0 can tuck under the face.
+- Later (already planned): paint `CliffLow` / `CliffHigh` **tilemaps** with Custom Physics Shape = thin diagonal strip (same idea as boulder feet).
+
+**Do not** enlarge the player’s feet collider to hide sorting. Swarm crowding needs a small circle; it won’t fix Foreground overlap.
+
+**Standing beside a diagonal face** (player hides behind the art): same rule as castle sides (§5) — **block that strip** (extra elev collider, prop, or unwalkable). Cliff faces are never Y-sorted. Stardew does this too: collision (and often bushes/fences) so you never stand in the ugly side-on pose; you walk *in front of* south faces and *on top of* the plateau, not beside the face.
+
+Slynyrd’s drop shadows: conservative, **one light direction**, **≤1 tile** long, same length no matter how tall the wall. That’s our `GroundOverlay` contact strip — not `PropShadows`.
+
 ### Stairs
 
 1. Parent `ElevationZones`
