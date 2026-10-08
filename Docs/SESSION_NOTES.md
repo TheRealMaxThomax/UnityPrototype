@@ -8,7 +8,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-08)
 
-- **Lore (2026-10-08):** as before (essence wildlife / five bloodlines / staff / chained labour). **Origin lean (brainstorm):** fiblets + player from another world; fled here; staff summons from home; ending = go home; sequel hook = take that world — **not this game**. Code still `Minion`.
+- **Lore (2026-10-08):** **Earth** (no magic until you arrived) vs **the other realm** (bigger beasts, other mages — you fled for an easier life). Humans hate what’s not them. Essence **cores** warped five lands; mid-boss = creature on the core. Slavers use fiblets as fire/ice/lightning + labour. Ending = go home. Sequel = not this game. Code still `Minion`.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
