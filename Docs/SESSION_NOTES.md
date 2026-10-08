@@ -6,16 +6,15 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ---
 
-## Where things stand (2026-10-06)
+## Where things stand (2026-10-08)
 
-- **Elevation v1 — shipped/playable.** Player elev 0/1, dual cliff colliders, stair zones; scripts in `Assets/Scripts/Elevation/`. v2 (minions/enemies + same-elev combat) locked but not built — GDD §11 / `MAP_DESIGN.md` §3.
-- **Env tiles — custom over time (locked 2026-10-06).** Draw in Aseprite as needed; replace already-placed hub pack tiles; keep ElvGames/Kenney only so the current map layout isn’t lost. No new pack painting once a custom tile exists. GDD §11 / `MAP_DESIGN.md` §8.
-- **Hub recolour — done (pack still in scene as stand-in).** In-place overwrite of `FD_Mountains`, Reborn `FDR_Castle_Tiles` + `FDR_Castle_Props`; backups in `MAP_DESIGN.md` §8.
-- **Y-sort props — working.** Single-tile + multi-tile oversized sprites; feet physics shape on `YSortProps` (`MAP_DESIGN.md` §4).
-- **Custom stone ground — done (2026-10-06).** Quiet-majority variants + Random Brush. Recipe: `MAP_DESIGN.md` §8 Ground floors.
-- **Custom props:** bake a small feet-contact shadow into the sprite (not a second `PropShadows` stamp). Pack hub props keep existing blobs.
-- **Castle wall sides — resolved by design:** never Y-sorted; block the approach (`MAP_DESIGN.md` §5). Pivot/duplicate-sprite-rect recipe rejected — do not re-propose.
-- **Hub layout / castle SE corner / empty `CliffFaces` cleanup — done** (Max, 2026-08-05).
+- **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
+- **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
+- **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
+- **Custom stone ground — done.** Quiet-majority + Random Brush; sparse pebble clumps not noise (`MAP_DESIGN.md` §8 Ground floors).
+- **Custom props:** bake small feet-contact into the sprite. Pack hub props keep `PropShadows`.
+- **Castle wall sides:** never Y-sorted; block the approach. Same for standing *beside* a cliff face.
+- **Y-sort / hub recolour / SE corner / `CliffFaces` delete** — as before.
 
 ---
 
@@ -30,6 +29,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Deferred (unchanged)
 
+- Stone special **kill still knocks** — shove + knockup on killing blow, then death feel (GDD §4.2). Skipped today: `CombatKnockback` bails on `IsDead`; `Enemy` turns off RB on `Died`
 - Minion special charge text `4/10`
 - Telegraphs / Tab type-select / real defeat→hub / recruitment / mini-boss
 - Audio Mixer + volume sliders; You Died / UI SFX; SFXCreator

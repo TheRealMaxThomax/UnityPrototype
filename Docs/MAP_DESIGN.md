@@ -286,7 +286,7 @@ Judge the floor in **Play Mode** (Stone standing on a big patch), not at 800% in
 
 **Value (lightness):** outdoor mountain dirt ≈ **one step darker than the Stone minion** so he still reads as a character. Full-dark = caves / interiors. Full-light (same as or lighter than the minion) = he melts into the dirt. Prop blob shadows should still show; if they vanish, the floor is too dark.
 
-**Texture:** a whole map of tiny grains/pebbles is visual static (fights characters, worse Pixel Perfect shimmer). Most cells should be **quiet** — same mid fill, almost no grit (a few slightly darker/lighter pixels). A **few** busy pebble tiles are seasoning only.
+**Texture:** a whole map of tiny grains/pebbles is visual static (fights characters, worse Pixel Perfect shimmer). Most cells should be **quiet**. Hub stone dirt (2026-10-07): sparse **clumps** (e.g. 2×2 / L of dark pixels, one lighter pixel on the **top-left** of some clumps only), **not** identical stamps every tile. Mix ~5 tiles with one clump, ~2 with two, ~2 with none; optional 1px unlit dots. Shuffle clump **position**, vary shape slightly.
 
 **Sheet:** e.g. 48×48 (3×3 of 16×16). Tiled Mode on a **16×16** canvas tests one tile wrapping with itself. Grow the canvas (anchor top-left) for variants; Tiled Mode on 48×48 repeats the whole 3×3 (good for a mixed patch). **Snap to Grid off** while drawing pixels (it jumps 16px). Copy the quiet tile into neighbour cells and change a little.
 
