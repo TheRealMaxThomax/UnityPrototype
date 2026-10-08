@@ -8,7 +8,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-08)
 
-- **Lore / unlock (2026-10-08):** mid-boss = land’s essence wildlife (e.g. stone goat); main boss = “hero” bloodline slaver; **new fiblet type on main-boss kill** and that type opens the next land (Area 1 → Fire example). Area 5 last slaver, no sixth type. People vs hub-summon still **both liked — don’t pick**. Type Essence drop source reopened. Code still `Minion`.
+- **Lore (2026-10-08):** mid-boss **has** that land’s Type Essence (relic on kill). Main bosses = five bloodlines; Area 5 = **leader** with stolen **Summoner’s Staff** (final reward). Enslaved fiblets = chained labour; new type on slaver kill. Hub summon without the staff = few at a time / capacity grows. Code still `Minion`.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
