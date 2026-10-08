@@ -4,7 +4,7 @@
 
 ## 1. Pitch
 
-Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as the ghost of a betrayed overlord, reclaiming your castle and powers by commanding minions to fight and clear the way while you dodge, parry, and eventually fight back yourself. Tone/lore inspiration: Elden Ring (environmental storytelling, minimal dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (base upgrades / return-to-hub loop — **not** forced day/night pressure), Hollow Knight (currency + rare relic progression economy).
+Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as the ghost of a betrayed overlord, waking centuries later in your ruined castle. Five humans the world still calls “heroes” once raided you, killed you, and enslaved your fiblets; their bloodlines still hold that power. You command fiblets to fight and clear the way while you dodge, parry, and eventually fight back yourself — reclaiming your strength and taking revenge. Tone/lore inspiration: Elden Ring (environmental storytelling, minimal dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (base upgrades / return-to-hub loop — **not** forced day/night pressure), Hollow Knight (currency + rare relic progression economy).
 
 Solo developer project. **Scope discipline is a first-class design constraint**, not an afterthought — see Section 9.
 
@@ -190,9 +190,20 @@ Other notes:
 
 ## 8. Story & Lore
 
-- Minimal explicit narrative. Opening beat (no cutscene, just environmental placement): player wakes in a weakened state in castle ruins, sees a statue of their former glorious self over a worn throne, and a single stone minion standing nearby. (Illustrative beat — exact creature/theme still open, Section 3.2/11.)
-- Backstory (never directly told, only implied): a group of 5 adventurers attacked the castle, killed the overlord, and stole/enslaved the minions.
-- Lore delivered via item descriptions and environmental storytelling only — no dialogue trees, no voice acting, minimal-to-no cutscenes.
+**Working premise (2026-10-08 — direction for writing/env; names and resurrection method not locked).** Delivery stays Elden Ring-style: item text + environment only — no dialogue trees, no voice acting, minimal-to-no cutscenes. Never lecture the backstory; imply it.
+
+- **Opening:** you wake as a weakened ghost in the ruins of your own castle. No cutscene — placement does the work: wrecked throne, a statue of your former glorious self, one loyal Stone fiblet nearby. (Illustrative beat — exact player creature/theme still open, Section 3.2 / 11.)
+- **Then (centuries ago):** five humans raided the castle and wiped you and your fiblets out. In human memory they are “heroes.” They enslaved the surviving fiblets to do their bidding.
+- **Now:** those five bloodlines are still around. Their descendants still use your fiblets. Your goal is to regain your power and take revenge.
+- **Working player-facing name:** **Fiblets** (may change later). Code, layers, and prefabs stay `Minion` (`NAMING_CANON.md`).
+
+**How this already leans on shipped systems (not a 1:1 lock):**
+- Five original “heroes” ↔ five areas / five main bosses as **descendants** still wielding stolen Type Essence (Section 4.3 / 6).
+- Areas 2–5 mid-boss unlock: fiblets already fighting that area’s mid-boss when you arrive (Section 4.2) — reads as them breaking toward you, not as a shop purchase.
+- White Essence = fragments of the overlord’s stolen life-force (Section 6). Hub ruins sit at the geographic centre (Section 11 world layout).
+- Player Stage 1 = fragile returned ghost; later armour stages = power coming back (Section 3.2 labels stay placeholders).
+
+**Still open — do not invent in implementation:** what actually brings you back; whether each main boss *is* one bloodline heir; how enslaved fiblets look/behave in the world before they join you; whether fiblets are “people” in the story vs remade constructs at the hub (gameplay still treats field deaths as expendable — Section 2 / 4.4). See Section 11.
 
 ## 9. Scope Strategy (solo-dev reality check)
 
@@ -245,7 +256,11 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [x] **Environment tiles — custom over time** — **locked 2026-10-06** (Section 12 / `MAP_DESIGN.md` §8): Max draws tiles and props in Aseprite as the map needs them (same 16px grid + master palette). **Do not** buy further env packs for this project or paint new cells from ElvGames / Kenney once a custom replacement exists. **Hub now:** keep the current painted layout; replace already-placed pack tiles with custom versions; add new custom tiles when something is missing (taller door, shrine totem, oversized boulder, etc.). Pack PNGs stay in the project only as a temporary stand-in so the map isn’t lost mid-swap. Phase 3 / Area 1 can still show leftover pack cells until those rooms are redrawn. Do not freeze gameplay until a complete tileset exists.
 - [ ] Minion "recruitment" cost/mechanism at base (resource cost per minion? time cost? capped by max capacity only?) — replacements after deaths; first unlock is field join (above).
 - [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 ice were rough examples).
-- [ ] Names/theme/setting specifics (castle name, minion names, overlord's name, etc.), and specific Relic identities/lore text — low priority, can wait until content pass.
+- [ ] **What brings the overlord back** — working premise is a ghost waking in the ruins centuries later (Section 8). Trigger unknown (curse wearing off, leftover Essence, a fiblet ritual, the statue, coincidence, etc.). Do **not** pick in code, opening VFX, or relic text until this is decided.
+- [ ] **Five “heroes” ↔ five area bosses** — working lean (2026-10-08): original raid was five humans the world still calls heroes; **present-day** main bosses are their **descendants**, still slaving fiblets and wielding that area’s Type Essence. Not locked 1:1 (a boss could be a champion, a cult, a stolen construct, etc.). Mid-bosses are not required to be bloodline heirs.
+- [ ] **Enslaved fiblets in the field before they join you** — how they appear (chained / labouring / fighting *for* the heroes / already revolting at the mid-boss). Affects env dressing and whether any regulars are “fiblet-shaped.” Unlock rule stays: Area 1 starts with Stone; Areas 2–5 join on mid-boss kill (Section 4.2).
+- [ ] **Fiblets as people vs constructs** — lore says they were enslaved for centuries; hub recruitment still “makes more” after deaths (Section 4.4). Pillar 2 (expendable) stays for gameplay either way. Don’t silently pick; it colours relic text and whether killing “your” units in the field should feel like murder.
+- [ ] Names/theme/setting specifics (castle name, overlord's name, the five original “heroes,” Relic identities/lore text). **Fiblets** = working player-facing minion name (2026-10-08); may change. Code stays `Minion`. Low priority until content pass.
 - [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher combat — same systems, tougher parameters) — big IF, way in the future, not for initial release. *(Old “harsher night” wording retired with forced night.)*
 - [ ] Player character's exact creature/theme — see Section 3.2. **Lean (2026-07-21):** small armoured figure whose Stage 1/2/3 forms add visible armour (helmet → pants+shield → torso completes the set). Body muted brown/grey/green; helmet stays dark blue-grey. Exact hues after master palette exists — doesn't block architecture.
 - [x] Exact heart count/HP for player and minions — see Section 5.1 (**locked 2026-07-26:** half-heart = 1 HP; player start 2 hearts / `maxHealth 4`; shared damage numbers; small upgrade/enemy nudges). Minion display: no persistent bars by default; hold-to-reveal covers inspection. Remaining tune: exact later-enemy damages + heal sources in playtests.
@@ -368,3 +383,4 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - `2026-08-02`: Elevation **v1 tech locked + scripts** (Section 11) — Sorting Layers (`Characters` / `Characters_High`); physics `CliffLow`/`CliffHigh` + actor layer by elev (`Player`/`PlayerHigh`); stairs via `ElevationZone`; no teleporter/mushroom/scene-exit tables yet. Editor: add layers + dual colliders + stair zones on hub cliff.
 - `2026-10-06`: Locked **custom environment tiles over time** (Section 11 / 12) — Max draws tiles in Aseprite as needed; replace already-placed hub pack tiles; keep packs only so the current map layout isn’t lost. No further env pack purchases for this project. **Author split:** Max = art / music / writing; assistant = code / planning / how-to.
 - `2026-10-08`: Stone special **killing blow** should still show knockback/knockup (feel punch). Currently skipped — `CombatKnockback` ignores dead victims; `Enemy` disables RB on `Died`. Log only; not built.
+- `2026-10-08`: Story working premise (Section 8 / pitch): ghost wakes centuries later; five human “heroes” enslaved the fiblets; their descendants still do; goal = power + revenge. **Fiblets** = working UI name. Open in §11: resurrection trigger, boss↔bloodline 1:1, field enslaved presentation, people vs constructs.
