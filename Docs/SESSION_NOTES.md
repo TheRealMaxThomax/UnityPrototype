@@ -8,7 +8,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-08)
 
-- **Lore:** as before. You fled with a **host**; rest were meant to follow. Stolen staff calls them; they think it’s you until they arrive — chains. What you fled / ghost-wake still open. Code still `Minion`.
+- **Lore:** ghost-wake = escaped **Stone** from final boss’s mines **absorbs** you. Unlock a type by absorbing it (willing, after that slaver). Five slavers, one type each (Stone capital mines; Fire smith; Lightning tech; Nature food; Ice TBD). Capacity = how many. Code still `Minion`.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
