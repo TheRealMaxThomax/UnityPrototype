@@ -326,3 +326,4 @@ Old recolour backups (2026-08-02): `Art/Tiles/RecolouredTiles/<Area>/_backup_ori
 - `NAMING_CANON.md` — `ActorElevation`, `CliffLow` / `CliffHigh`, `Characters_High`, etc.
 - `COMPONENT_CHECKLIST.md` — where to mount elevation scripts
 - `SESSION_NOTES.md` — current session next step
+- `GAME_LORE.md` — story bible (area seats / cores vs slavers)

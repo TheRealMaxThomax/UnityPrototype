@@ -2,12 +2,13 @@
 
 Day-to-day continuity — where we left off, immediate next step. Keep this file **short**.
 Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
-**Not** for design locks (`GameDesignDocument.md` §11). Map how-to: `MAP_DESIGN.md`. Names: `NAMING_CANON.md` / `COMPONENT_CHECKLIST.md`.
+**Not** for design locks (`GameDesignDocument.md` §11). Story: `GAME_LORE.md`. Map how-to: `MAP_DESIGN.md`. Names: `NAMING_CANON.md` / `COMPONENT_CHECKLIST.md`.
 
 ---
 
-## Where things stand (2026-10-08)
+## Where things stand (2026-10-09)
 
+- **Lore bible:** phone-session premise is in `GAME_LORE.md` (GDD §8 points there). GitHub branch `cursor/lore-working-premise-2f81` is backup only — not merged.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
