@@ -8,7 +8,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-08)
 
-- **Lore:** as before, plus: **player knows nothing / character remembers** (relic text). Area 1 slaver = **shield** → parry (story unlock; code still Phase 5). Couriers: four caught after hiding cores; opening Stone got away. Ghost-wake still open. Code still `Minion`.
+- **Lore:** as before. **Summoning hole:** you fled with a **host**, not every fiblet — people still live in the realm, that’s who the staff calls. Ghost-wake still open. Code still `Minion`.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
