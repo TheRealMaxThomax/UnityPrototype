@@ -77,7 +77,7 @@ Exact creature/theme for the player character is still undecided in detail — s
 | Fire | DoT/burn | Applies burning effect | Burn vine blockages (~10 needed) |
 | Ice | Utility/control | Slows enemy **move speed + attack speed** | Freeze water so the player can walk across (~15 needed) |
 | Lightning | Chain damage | Ricochets to nearby enemies (chain count scales with upgrade level) | TBD |
-| Nature | Sustain | Lifesteal on hit | TBD |
+| Nature | Sustain | **Charged special** lifesteal (on that special’s hits — **not** every basic peck). Early unlock is fine if it stays special-gated; passive swarm lifesteal would fight the expendable pillar. | TBD |
 
 **Unlock / area order (revised 2026-10-09):**
 - **You only summon a type after you have absorbed it.** Capacity caps *how many*.
@@ -85,8 +85,8 @@ Exact creature/theme for the player character is still undecided in detail — s
 - **Shape of Areas 1–4:** walk the **warped land of the type you already have** (mid-boss = that land’s **core**). The **main boss at the end sits in a different environment**. Beat them → **absorb the next type**.
   - **Area 1:** Stone country → goat/core → **fiery forge**, **Fire slaver**, absorb Fire, **Master Shield** (parry).
   - **Area 3 end = Lightning slaver** (locked 2026-10-09). Absorb Lightning. Extra reward **lean** (pick one later, don’t build both now): a **tech item**, and/or a **teleporter / map-access** tool. Fits the existing hub shortcut lean (castle pad + Lightning-area pad, many Lightning minions — Section 11). This is *not* cloning the shield — it’s a different job (travel), granted when you first have Lightning.
-  - **End of Area 4** = absorb the **last** (5th) fiblet type.
-  - **Area 2 vs 4:** **Ice** and **Nature** — which slot is which still open.
+  - **Area 2 vs 4 lean (2026-10-09):** **Nature slaver at end of Area 2** (farms) → Area 3 is **Nature land** ending in the **Lightning** seat (fields into tech — good flip). **Ice usurper = Area 4** (mountains later, harder climb). Swap if lifesteal is ever made a **passive on basics** — then delay Nature to Area 4.
+  - **End of Area 4** = absorb the **last** type (Ice on this lean).
 - **Area 5:** last type’s **core**, then the **rich capital**: Stone slaver / **leader**, free remaining Stones, **Staff**. No sixth type.
 - **Slaver jobs / stories:**
   - Fire = smith / forge.
@@ -227,7 +227,7 @@ Other notes:
 - Player Stage 1 = fragile returned ghost without the staff; later armour stages = power coming back (Section 3.2 labels stay placeholders). Hub “summon more” and party-size upgrades **are** the people-vs-expendable frame: they are real creatures you call **from home**; without the staff you only call a few.
 - **Staff after the last fight (story lean):** reclaiming it is how you **open the way home**. Extra combat kit / a playable home-world map is **not** this game.
 
-**Still open — do not invent in implementation:** **what you were running from** in the realm; Area 2 vs 4 = Ice mountains vs Nature farms; Area 3 prize = **tech relic vs teleporter** (or both, later); fortress names; chained labour vs combat; core art. Don’t clone the shield. No portal-to-the-realm level. Ghost-wake = Stone absorb.
+**Still open — do not invent in implementation:** **what you were running from** in the realm; Area 3 prize = **tech relic vs teleporter**; fortress names; chained labour vs combat; core art. Area 2/4 Nature-then-Ice is a **lean**, not a lock. Don’t clone the shield. Ghost-wake = Stone absorb.
 
 ## 9. Scope Strategy (solo-dev reality check)
 
@@ -276,7 +276,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
 - [x] **Stun vs basic attack cooldown** — **resolved 2026-07-25:** pause enemy basic attack cooldown while stunned (remaining wait freezes; does not full-reset). If already ready before stun, still ready after. Implemented in `EnemyCombat`.
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
-- [x] **Minion-type unlock** — **revised 2026-10-09** (Section 4.2): absorb. Stone at start. Area 1 end = **Fire**. Area 3 end = **Lightning**. Area 4 end = 5th type. Area 2 vs 4 = Ice vs Nature (open). Area 5 = last core, then Stone **capital**. Ice boss = **usurper in the mountains** (not a labour job). Area 3 extra = tech item and/or **teleporter** (pick at build time).
+- [x] **Minion-type unlock** — **revised 2026-10-09** (Section 4.2): absorb. Stone at start. Area 1 end = **Fire**. **Lean:** Area 2 end = **Nature**, Area 3 = Nature land → **Lightning**, Area 4 end = **Ice** (mountains). Area 5 = last core, then Stone **capital**. Nature lifesteal = **special only** (not every basic) so it can sit earlier.
 - [x] **Per-type upgrade economy** — **lean 2026-07-26 / drop locked 2026-10-08** (Section 4.3 / 6): combat special from type unlock. **Type Essence drops from that land’s mid-boss.** Ranks **1–4** = white Essence (rising cost). Rank **5** = harder Relic / metroidvania gate (**lean B**; optional extra boss = C only if time later).
 - [x] **Base shrine presentation** — **locked 2026-07-26** (Section 6): side-hall **broken stone pedestals** → glow type ready-colour + floating Type Essence when restored. Shrine/totem sprites are custom env art (draw when replacing hub tiles).
 - [x] **Environment tiles — custom over time** — **locked 2026-10-06** (Section 12 / `MAP_DESIGN.md` §8): Max draws tiles and props in Aseprite as the map needs them (same 16px grid + master palette). **Do not** buy further env packs for this project or paint new cells from ElvGames / Kenney once a custom replacement exists. **Hub now:** keep the current painted layout; replace already-placed pack tiles with custom versions; add new custom tiles when something is missing (taller door, shrine totem, oversized boulder, etc.). Pack PNGs stay in the project only as a temporary stand-in so the map isn’t lost mid-swap. Phase 3 / Area 1 can still show leftover pack cells until those rooms are redrawn. Do not freeze gameplay until a complete tileset exists.
