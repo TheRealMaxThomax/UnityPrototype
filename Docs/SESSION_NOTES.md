@@ -8,7 +8,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-08)
 
-- **Lore:** Area 1 = Stone land + goat, **Fire forge** at the end (absorb Fire, **Master Shield**). Stone **king** = last, rich capital + staff. End of Area 4 = last fiblet type; Area 5 = that core then capital. Ghost-wake = escaped Stone absorb. Code still `Minion`.
+- **Lore:** as before. **Master Shield** = one-off (parry), not “every boss a toy.” Later rewards can differ. Code still `Minion`.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
