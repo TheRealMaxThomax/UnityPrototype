@@ -32,15 +32,18 @@ Children of **`Grid`** (tilemaps):
 
 | Tilemap | Sorting Layer | Order | Mode | Tiles? | Notes |
 |---|---|---|---|---|---|
-| `Ground` | `Ground` | 0 | Chunk | yes | Base floor |
-| `GroundOverlay` | `Ground` | 1 | Chunk | yes | Stairs / floor decals on top of Ground |
+| `Ground` | `Ground` | 0 | Chunk | yes | Base floor (Slynyrd dirt) |
+| `GroundOverlay` | `Ground` | 1 | Chunk | yes | Stairs / grass / floor decals on top of Ground |
+| `GroundShadows` | `Ground` | 2 | Chunk | add | Cliff/ledge blobs on dirt+grass — under the player. **Not** a new Sorting Layer. |
 | `Walls` | `Walls` | 0 | Chunk | yes | CompositeCollider2D solid walls |
 | ~~`CliffFaces`~~ | — | — | — | — | **Deleted** 2026-08-05 (was empty legacy) |
-| `Foreground` | `Foreground` | 0 | Chunk | yes | Low always-on-top (cliff faces, upper sides) |
-| `ForegroundOverlay` | `Foreground` | 1 | Chunk | **empty** | Reserved overlay above Foreground |
+| `Foreground` | `Foreground` | 0 | Chunk | yes | Elev-0 hides behind / elev-1 in front (faces, diagonal lip dirt) |
+| `ForegroundOverlay` | `Foreground` | 1 | Chunk | yes | Cliff face on top of `Foreground` dirt |
+| `ForegroundShadows` | `Foreground` | 2 | Chunk | add | Drop shadow on top of Overlay — **same** Sorting Layer, still under `Characters_High` |
 | `High_Foreground` | `High_Foreground` | 0 | Chunk | yes | High always-on-top (above `Characters_High`) |
 | `High_ForegroundOverlay` | `High_Foreground` | 1 | Chunk | yes | Detail on top of High_Foreground |
-| `PropShadows` | `Shadows` | 0 | Chunk | when painted | Soft blobs under `YSortProps` only — **no collider** (§4) |
+| ~~`High_ForegroundShadows`~~ | `High_Foreground` | 2 | — | **not yet** | Only when a high lip must cover elev-1 **and** needs a blob on top |
+| `PropShadows` | `Shadows` | 0 | Chunk | pack props | Leftover pack-prop blobs. **Don’t delete** until those `YSortProps` are replaced. Not for cliffs. |
 
 Not under Grid (siblings in scene):
 
@@ -55,7 +58,7 @@ Not under Grid (siblings in scene):
 
 **Deleted 2026-08-05.** Cliff/side visuals live on `Foreground` / `High_Foreground`; elevation collision is `ElevationColliders`.
 
-`ForegroundOverlay` is also empty; keep if you want a spare “on top of Foreground” paint layer, or delete if you prefer less clutter.
+Cap: **three Orders per Sorting Layer** (`base` / `Overlay` / `Shadows`). Don’t add `High_ForegroundShadows` until that case exists.
 
 ---
 
@@ -63,12 +66,12 @@ Not under Grid (siblings in scene):
 
 | Tilemap / object | Use for |
 |---|---|
-| `Ground` / `GroundOverlay` | Floors, stairs visuals, decals under characters |
+| `Ground` / `GroundOverlay` / `GroundShadows` | Dirt / grass-stairs-decals / cliff-ledge floor blobs (Order 0 / 1 / 2). All under characters. |
 | `Walls` | Full solid collision you never interleave with (Chunk mode + CompositeCollider is fine) |
 | `YSortProps` | Rocks, boulders, freestanding props you walk past — front/behind by Y |
-| `PropShadows` (optional) | Soft ground blobs under Y-sorted props — Sorting Layer `Shadows`, no collider (§4) |
-| `Foreground` / `ForegroundOverlay` | Always-on-top vs elev **0** (Order 0 / 1) |
-| `High_Foreground` / `High_ForegroundOverlay` | Always-on-top vs elev **1** (Order 0 / 1) |
+| `PropShadows` (retiring) | Pack-prop blobs only until custom props with baked feet-contact replace them (§4) |
+| `Foreground` / `ForegroundOverlay` / `ForegroundShadows` | Always-on-top vs elev **0**, under elev **1** (Order 0 / 1 / 2) |
+| `High_Foreground` / `High_ForegroundOverlay` | Always-on-top vs elev **1** (Order 0 / 1). No Shadows map yet. |
 | `ElevationColliders` children | Dual cliff **physics** boxes (`CliffLow_*` / `CliffHigh_*`) |
 | `ElevationZones` children | Stair (and later other) elevation triggers |
 
@@ -79,15 +82,25 @@ Not under Grid (siblings in scene):
 - **Sorting Layer = `Characters`**, Order `0`
 - `Tilemap Collider 2D` **without** CompositeCollider (unlike `Walls`)
 
-### `PropShadows` setup (ground blobs under Y-sorted props)
+### `GroundShadows` / `ForegroundShadows` setup (cliff & ledge blobs)
 
-- Under `Grid` → Rectangular Tilemap named `PropShadows`
-- **Tilemap Renderer → Mode = `Chunk`** (fine — shadows don’t Y-sort)
-- **Sorting Layer = `Shadows`**, Order `0`
-- **No** Tilemap Collider 2D (decoration only)
-- Optional: lower **Color** alpha on the Tilemap Renderer if blobs feel too dark
-- Paint only under `YSortProps` feet cells — not buildings / walls
-- Start with Tile assets from `basic_shadow` (`Assets/Art/Sprites/General/Shadows/`); add medium/large ovals later if needed
+Same recipe, different Sorting Layer / Order. **No collider.**
+
+1. Hierarchy: select **`Grid`**
+2. Right-click → **2D Object → Tilemap → Rectangular**
+3. Rename the new child
+4. **Tilemap Renderer:** Mode = `Chunk`. **No** Tilemap Collider 2D (delete it if Unity added one)
+
+| Name | Sorting Layer | Order | Paint |
+|---|---|---|---|
+| `GroundShadows` | `Ground` | **2** | Blobs on **walkable dirt/grass** (on top of `GroundOverlay`, under the player) |
+| `ForegroundShadows` | `Foreground` | **2** | Blobs on a **diagonal-lip** cell (on top of `ForegroundOverlay`; elev 1 still in front) |
+
+Do **not** add a new Sorting Layer. Do **not** add `High_ForegroundShadows` yet.
+
+### `PropShadows` (pack leftover — don’t delete yet)
+
+Still in the hub with stamps under pack `YSortProps` (painted 2026-10-06). **Keep the GameObject** until those props are replaced with baked-shadow custom art. Then delete the tilemap. Don’t paint new cliffs or new props here. Sorting Layer `Shadows`, Order `0`, Chunk, no collider.
 
 ---
 
@@ -126,7 +139,7 @@ Clear overlapping `Walls` collision on that lip so you don’t fight a third wal
 
 Art can follow a Slynyrd-style set (front face + 45° sides/corners) — [Pixelblog 43](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2). **Collision does not.** Do **not** put the diagonal face on `Walls` as a full cell: high elev can’t stand at the lip, and the whole tile becomes a fat wall.
 
-**Visuals:** same as cardinal — face on `Foreground` / `High_Foreground`; plateau dirt on `Ground`. Face tiles have **no** (or no full-cell) collider.
+**Visuals:** south **faces** still `Foreground` / `High_Foreground`. Walkable plateau **floor** that is only a floor stays on `Ground`. **Exception — diagonal / side lip** (elev 0 on one side, elev 1 on the other): that dirt+face stack uses the **Foreground sandwich** below, not `Ground`. Face tiles have **no** (or no full-cell) collider.
 
 **Lip collision — thin strip along the diagonal, still dual elev:**
 
@@ -139,7 +152,36 @@ Art can follow a Slynyrd-style set (front face + 45° sides/corners) — [Pixelb
 
 **Standing beside a diagonal face** (player hides behind the art): same rule as castle sides (§5) — **block that strip** (extra elev collider, prop, or unwalkable). Cliff faces are never Y-sorted. Stardew does this too: collision (and often bushes/fences) so you never stand in the ugly side-on pose; you walk *in front of* south faces and *on top of* the plateau, not beside the face.
 
-Slynyrd’s drop shadows: conservative, **one light direction**, **≤1 tile** long, same length no matter how tall the wall. That’s our `GroundOverlay` contact strip — not `PropShadows`.
+Slynyrd’s drop shadows: conservative, **one light direction**, **≤1 tile** long, same length no matter how tall the wall.
+
+**The Foreground sandwich (this is the bit that matters):**
+
+`Characters` (elev 0) → **all** `Foreground` tilemaps, any Order → `Characters_High` (elev 1)
+
+So dirt + face + shadow can all sit on Sorting Layer `Foreground`. Elev 0 stays **behind** the whole stack (hide to the right). Elev 1 stays **in front** of the whole stack (walk on the left). Order only stacks those stamps **on each other**, not vs the player.
+
+**Same 16×16 diagonal-lip cell (locked 2026-10-10):**
+
+| What | Tilemap | Sorting Layer | Order |
+|---|---|---|---|
+| Dirt / lip that elev 0 hides behind | `Foreground` | `Foreground` | 0 |
+| Cliff face on top of that dirt | `ForegroundOverlay` | `Foreground` | 1 |
+| Drop shadow on top of that face | **`ForegroundShadows`** | `Foreground` | **2** |
+
+That third map is **not** a new Sorting Layer. It will **not** cover the elev-1 player.
+
+**Do not** put that same-cell shadow on `PropShadows` or `GroundOverlay` — those sit under Sorting Layer `Foreground`, so the dirt/face tiles hide the shadow.
+
+Cliff / ledge blobs:
+
+| Cell already has… | Stamp the blob on |
+|---|---|
+| `Ground` + optional grass (`GroundOverlay`) | `GroundShadows` |
+| `Foreground` + face (`ForegroundOverlay`) | `ForegroundShadows` |
+
+`PropShadows` is pack-prop leftover only. Bake into the face sprite only shade on the **rocks**.
+
+South-facing floors with no “elev 0 hides behind this dirt”: dirt on `Ground`; floor-blob on `GroundShadows`. High-elev faces that must cover someone already on elev 1: `High_Foreground` / Overlay (that **does** cover `Characters_High`). No `High_ForegroundShadows` until needed.
 
 ### Stairs
 
@@ -193,10 +235,11 @@ Actors use a child `Shadow` / `BlobShadow` on Sorting Layer `Shadows` (`basic_sh
 | **A. Bake into the prop sprite** (Stardew-like) | In Aseprite, paint a soft dark ellipse into the feet of the boulder sprite (same PNG / oversized rect). | One paint; always aligned; zero setup | Shadow lives on `Characters` with the prop (Y-sorts with it), not on `Shadows` under everyone |
 | **B. Separate `PropShadows` tilemap** (matches actors) | Setup above + paint a blob under each prop’s feet cell. | Same ground-shadow layer as Player/minions; characters always draw over prop shadows | Two paint passes; keep blob aligned when you move a boulder |
 
-**Locked practice (updated 2026-10-06):**
-- **New custom** boulders / trees / totems: **A** — small contact shade baked at the feet in Aseprite. Keep it small so it doesn’t stick far south. Player standing in front draws over it (does not stain the player). Don’t also stamp `PropShadows` on the same prop.
-- **Pack props still on the hub:** keep existing **B** stamps. No blobs on buildings/walls.
-- **Player / Stone / Rat:** child blob on `Shadows` (they hop / dodge).
+**Locked practice (updated 2026-10-10):**
+- **New custom** boulders / trees / totems: **A** — small contact shade baked at the feet in Aseprite. Keep it small so it doesn’t stick far south. Player standing in front draws over it (does not stain the player). Don’t stamp `PropShadows` on those.
+- **Pack props still on the hub:** keep **B** / `PropShadows` until you replace those `YSortProps`. Then delete the `PropShadows` tilemap. Don’t delete it early — the hub still has those stamps.
+- **Player / Stone / Rat:** child blob on Sorting Layer `Shadows` (they hop / dodge). Unrelated to `GroundShadows` / `ForegroundShadows` tilemaps.
+- **Cliffs / ledges:** `GroundShadows` or `ForegroundShadows` (§3) — never `PropShadows`.
 
 Do **not** try to attach a `Shadow` child to a painted tile — tiles aren’t GameObjects. Prefab/GameObject-brush props can use the actor `Shadow` child pattern if you ever place unique props that way.
 
@@ -274,7 +317,7 @@ Bought packs stay in `Assets/ElvGames/` (etc.) as **temporary stand-ins**. When 
 3. Import: **Sprite Mode = Multiple** (if sheet) or **Single** (one oversized prop PNG), **PPU = 16**, **Filter = Point**, **Compression = None**. Slice 16×16 only for grid tiles. Oversized: Pivot = **Bottom**, Custom Physics Shape at feet (§4).
 4. **Window → 2D → Tile Palette** → `HubPalette` (create if needed, save inside `Art/Tiles/Hub/`).
 5. Drag the sprite into the palette (Unity makes a Tile asset).
-6. Paint on the correct tilemap (`Ground`, `YSortProps`, …). Stamp `PropShadows` on the feet cell for Y-sorted props.
+6. Paint on the correct tilemap (`Ground`, `GroundOverlay`, `GroundShadows`, `Foreground` / Overlay / Shadows, `YSortProps`, …). Custom props: bake feet-contact in Aseprite — don’t use `PropShadows`.
 
 Palette = the paintbrush UI. PNG = the pixels.
 

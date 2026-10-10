@@ -10,10 +10,11 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 - **Lore bible:** phone-session premise is in `GAME_LORE.md` (GDD §8 points there). GitHub branch `cursor/lore-working-premise-2f81` is backup only — not merged.
 - **Focus:** hub / starting-area **art** (custom tiles, cliffs, layout). No new gameplay this stretch.
+- **Tilemap shadows:** add `GroundShadows` (`Ground` Order 2) + `ForegroundShadows` (`Foreground` Order 2). Hold `High_ForegroundShadows`. **Keep `PropShadows`** until pack props are replaced (still has stamps).
 - **Elevation v1 — shipped/playable.** Dual cliff colliders + stairs. Diagonals: **polygon** `CliffHigh`/`CliffLow` along the lip, face art on `Foreground` not full-tile `Walls` (`MAP_DESIGN.md` §3). v2 not built.
 - **Env tiles — custom over time (locked 2026-10-06).** Aseprite as needed; pack = layout stand-in only. GDD §11 / `MAP_DESIGN.md` §8.
 - **Custom stone ground — done.** Quiet-majority + Random Brush; sparse pebble clumps not noise (`MAP_DESIGN.md` §8 Ground floors).
-- **Custom props:** bake small feet-contact into the sprite. Pack hub props keep `PropShadows`.
+- **Custom props:** bake small feet-contact into the sprite. Pack hub props still on `PropShadows` until swapped.
 - **Castle wall sides:** never Y-sorted; block the approach. Same for standing *beside* a cliff face.
 - **Y-sort / hub recolour / SE corner / `CliffFaces` delete** — as before.
 
