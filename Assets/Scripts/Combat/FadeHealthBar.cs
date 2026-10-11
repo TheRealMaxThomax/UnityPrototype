@@ -13,8 +13,12 @@ public class FadeHealthBar : MonoBehaviour
     [Tooltip("World units from feet (parent) to canvas top. 18px @ PPU 16 → 1.125.")]
     [SerializeField] private float anchorHeight = 1.125f;
     [SerializeField] private float heightPadding = 0.12f;
+    [Tooltip("World-space canvas sorting per elevation (matches ElevationSortFeel).")]
+    [SerializeField] private string[] sortingLayersByElevation = { "Characters", "Characters_High" };
+    [SerializeField] private int sortingOrder = 10;
 
     private Health health;
+    private ActorElevation actorElevation;
     private Canvas canvas;
     private float hideTimer;
     private bool isVisible;
@@ -26,6 +30,7 @@ public class FadeHealthBar : MonoBehaviour
     private void Awake()
     {
         health = GetComponentInParent<Health>();
+        actorElevation = GetComponentInParent<ActorElevation>();
         canvas = GetComponent<Canvas>();
 
         if (health == null)
@@ -53,6 +58,7 @@ public class FadeHealthBar : MonoBehaviour
         }
 
         ApplyAnchorPosition();
+        ApplyCanvasSorting(actorElevation != null ? actorElevation.CurrentElevation : 0);
         SetVisible(false);
     }
 
@@ -62,6 +68,12 @@ public class FadeHealthBar : MonoBehaviour
         {
             health.Damaged += HandleDamaged;
             health.HealthChanged += HandleHealthChanged;
+        }
+
+        if (actorElevation != null)
+        {
+            actorElevation.ElevationChanged += HandleElevationChanged;
+            ApplyCanvasSorting(actorElevation.CurrentElevation);
         }
 
         HealthBarReveal.Changed += RefreshVisibility;
@@ -76,7 +88,45 @@ public class FadeHealthBar : MonoBehaviour
             health.HealthChanged -= HandleHealthChanged;
         }
 
+        if (actorElevation != null)
+        {
+            actorElevation.ElevationChanged -= HandleElevationChanged;
+        }
+
         HealthBarReveal.Changed -= RefreshVisibility;
+    }
+
+    private void HandleElevationChanged(int elevation)
+    {
+        ApplyCanvasSorting(elevation);
+    }
+
+    private void ApplyCanvasSorting(int elevation)
+    {
+        if (canvas == null || sortingLayersByElevation == null || sortingLayersByElevation.Length == 0)
+        {
+            return;
+        }
+
+        int index = Mathf.Clamp(elevation, 0, sortingLayersByElevation.Length - 1);
+        string layerName = sortingLayersByElevation[index];
+        if (string.IsNullOrWhiteSpace(layerName))
+        {
+            return;
+        }
+
+        int layerId = SortingLayer.NameToID(layerName);
+        if (layerId == 0 && layerName != "Default")
+        {
+            Debug.LogWarning(
+                $"FadeHealthBar on '{name}' can't find Sorting Layer '{layerName}' (elevation {elevation}).",
+                this);
+            return;
+        }
+
+        canvas.overrideSorting = true;
+        canvas.sortingLayerID = layerId;
+        canvas.sortingOrder = sortingOrder;
     }
 
     private void LateUpdate()
