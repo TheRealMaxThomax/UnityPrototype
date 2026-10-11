@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // Orchestrator for a regular enemy actor: reacts to death only.
@@ -25,7 +26,10 @@ public class Enemy : MonoBehaviour
 
     private void HandleDied()
     {
-        DisableCombatBody();
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>(true))
+        {
+            col.enabled = false;
+        }
 
         DeathFeel deathFeel = GetComponent<DeathFeel>();
         float delay = deathFeel != null ? deathFeel.SequenceDuration : 0f;
@@ -37,20 +41,37 @@ public class Enemy : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-
-    private void DisableCombatBody()
-    {
-        foreach (Collider2D col in GetComponentsInChildren<Collider2D>(true))
-        {
-            col.enabled = false;
-        }
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb == null) return;
+
+        KnockbackVictimLock knockLock = GetComponent<KnockbackVictimLock>();
+        if (knockLock != null && knockLock.IsActive)
+        {
+            StartCoroutine(DisableRigidbodyAfterKnockback(rb, knockLock));
+        }
+        else
+        {
+            DisableRigidbody(rb);
+        }
+    }
+
+    private IEnumerator DisableRigidbodyAfterKnockback(Rigidbody2D rb, KnockbackVictimLock knockLock)
+    {
+        while (knockLock != null && knockLock.IsActive)
+        {
+            yield return null;
+        }
+
         if (rb != null)
         {
-            rb.linearVelocity = Vector2.zero;
-            rb.simulated = false;
+            DisableRigidbody(rb);
         }
+    }
+
+    private static void DisableRigidbody(Rigidbody2D rb)
+    {
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
     }
 }

@@ -14,6 +14,7 @@ public class CombatKnockback : MonoBehaviour
     private Coroutine knockRoutine;
     private Rigidbody2D activeVictimRb;
     private SpriteHopState activeVictimHop;
+    private KnockbackVictimLock activeVictimLock;
 
     private void OnDisable()
     {
@@ -48,8 +49,8 @@ public class CombatKnockback : MonoBehaviour
             StopCoroutine(knockRoutine);
         }
 
-        HitStopLock victimLock = victim.GetComponent<HitStopLock>();
-        victimLock?.Freeze(shoveDuration);
+        HitStopLock hitStopLock = victim.GetComponent<HitStopLock>();
+        hitStopLock?.Freeze(shoveDuration);
 
         SpriteHopState victimHop = victim.GetComponent<SpriteHopState>();
         if (victimHop == null && hopHeight > 0f)
@@ -60,12 +61,20 @@ public class CombatKnockback : MonoBehaviour
                 victim);
         }
 
-        knockRoutine = StartCoroutine(KnockRoutine(victimRb, victimHop, direction, shoveDistance, shoveDuration, hopHeight));
+        KnockbackVictimLock knockbackLock = victim.GetComponent<KnockbackVictimLock>();
+        if (knockbackLock == null)
+        {
+            knockbackLock = victim.gameObject.AddComponent<KnockbackVictimLock>();
+        }
+
+        knockRoutine = StartCoroutine(
+            KnockRoutine(victimRb, victimHop, knockbackLock, direction, shoveDistance, shoveDuration, hopHeight));
     }
 
     private IEnumerator KnockRoutine(
         Rigidbody2D victimRb,
         SpriteHopState victimHop,
+        KnockbackVictimLock victimLock,
         Vector2 direction,
         float shoveDistance,
         float shoveDuration,
@@ -73,6 +82,8 @@ public class CombatKnockback : MonoBehaviour
     {
         activeVictimRb = victimRb;
         activeVictimHop = victimHop;
+        activeVictimLock = victimLock;
+        victimLock?.Begin();
         Vector2 start = victimRb.position;
         Vector2 end = start + direction * shoveDistance;
         float elapsed = 0f;
@@ -106,8 +117,10 @@ public class CombatKnockback : MonoBehaviour
         }
 
         activeVictimHop?.Clear();
+        victimLock?.End();
         activeVictimRb = null;
         activeVictimHop = null;
+        activeVictimLock = null;
         knockRoutine = null;
     }
 
@@ -127,5 +140,8 @@ public class CombatKnockback : MonoBehaviour
             activeVictimRb.linearVelocity = Vector2.zero;
             activeVictimRb = null;
         }
+
+        activeVictimLock?.End();
+        activeVictimLock = null;
     }
 }

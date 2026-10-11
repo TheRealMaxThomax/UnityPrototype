@@ -17,6 +17,8 @@ public class StoneSpecial : MonoBehaviour
 
     [SerializeField] private float leapRange = 5f;
     [SerializeField] private float landStopDistance = 0.6f;
+    [Tooltip("Max distance from landing feet to target feet to count as a slam hit.")]
+    [SerializeField] private float slamHitRange = 1.2f;
     [SerializeField] private float specialDamageMultiplier = 1.5f;
     [SerializeField] private float windupDuration = 0.15f;
     [SerializeField] private float leapDuration = 0.5f;
@@ -89,32 +91,15 @@ public class StoneSpecial : MonoBehaviour
         if (!ElevationRules.SameElevation(this, target)) return false;
 
         Vector2 start = rb.position;
-        Vector2 targetPos = target.transform.position;
-        float distance = Vector2.Distance(start, targetPos);
+        float distance = Vector2.Distance(start, target.transform.position);
         if (distance > leapRange) return false;
 
-        Vector2 toTarget = targetPos - start;
-        Vector2 leapDir;
-        Vector2 landPos;
-
-        if (toTarget.sqrMagnitude < 0.0001f)
-        {
-            leapDir = Vector2.down;
-            landPos = start;
-        }
-        else
-        {
-            leapDir = toTarget.normalized;
-            float landDistance = Mathf.Max(0f, distance - landStopDistance);
-            landPos = start + leapDir * landDistance;
-        }
-
         specialCharge.Consume();
-        leapRoutine = StartCoroutine(LeapRoutine(target, start, landPos, leapDir));
+        leapRoutine = StartCoroutine(LeapRoutine(target));
         return true;
     }
 
-    private IEnumerator LeapRoutine(Health target, Vector2 start, Vector2 landPos, Vector2 leapDir)
+    private IEnumerator LeapRoutine(Health target)
     {
         minion.SetMovementSuppressed(true);
         rb.linearVelocity = Vector2.zero;
@@ -130,8 +115,8 @@ public class StoneSpecial : MonoBehaviour
             yield return null;
         }
 
-        // Re-sample start so windup didn't leave a stale feet position if something nudged us.
-        start = rb.position;
+        Vector2 start = rb.position;
+        Vector2 lastTargetFeet = target != null ? (Vector2)target.transform.position : start;
 
         Phase = LeapPhase.Air;
         float duration = Mathf.Max(0.01f, leapDuration);
@@ -140,6 +125,13 @@ public class StoneSpecial : MonoBehaviour
         while (elapsed < duration)
         {
             if (selfHealth != null && selfHealth.IsDead) yield break;
+
+            if (target != null && !target.IsDead)
+            {
+                lastTargetFeet = target.transform.position;
+            }
+
+            Vector2 landPos = ComputeLandPosition(start, lastTargetFeet, landStopDistance);
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             rb.MovePosition(Vector2.Lerp(start, landPos, t));
@@ -147,23 +139,68 @@ public class StoneSpecial : MonoBehaviour
             yield return null;
         }
 
-        rb.MovePosition(landPos);
+        Vector2 finalLand = ComputeLandPosition(start, lastTargetFeet, landStopDistance);
+        rb.MovePosition(finalLand);
         hopState.Clear();
-        slamDustFeel?.Play(landPos);
+        slamDustFeel?.Play(finalLand);
 
-        if (target != null && !target.IsDead && ElevationRules.SameElevation(this, target))
-        {
-            float damage = minion.AttackDamage * specialDamageMultiplier;
-            target.TakeDamage(damage, landPos);
-            hitSparkOnAttack?.Play(target, landPos);
-            hitStopOnAttack?.Play(target);
-            combatKnockback?.ApplyTo(target, leapDir);
-            ApplyStun(target);
-        }
+        TryApplySlamHit(target, finalLand);
 
         Phase = LeapPhase.None;
         minion.SetMovementSuppressed(false);
         leapRoutine = null;
+    }
+
+    private void TryApplySlamHit(Health target, Vector2 landPos)
+    {
+        if (target == null || target.IsDead) return;
+        if (!ElevationRules.SameElevation(this, target)) return;
+
+        float distanceToTarget = Vector2.Distance(landPos, target.transform.position);
+        if (distanceToTarget > slamHitRange) return;
+
+        float damage = minion.AttackDamage * specialDamageMultiplier;
+        float wholeDamage = Health.RoundCombatAmount(damage);
+        if (wholeDamage <= 0f) return;
+
+        Vector2 knockDir = (Vector2)target.transform.position - landPos;
+        if (knockDir.sqrMagnitude < 0.0001f)
+        {
+            knockDir = Vector2.down;
+        }
+        else
+        {
+            knockDir.Normalize();
+        }
+
+        bool lethal = target.CurrentHealth <= wholeDamage;
+
+        if (lethal)
+        {
+            combatKnockback?.ApplyTo(target, knockDir);
+            target.TakeDamage(damage, landPos);
+            hitSparkOnAttack?.Play(target, landPos);
+            hitStopOnAttack?.Play(target);
+            return;
+        }
+
+        target.TakeDamage(damage, landPos);
+        hitSparkOnAttack?.Play(target, landPos);
+        hitStopOnAttack?.Play(target);
+        combatKnockback?.ApplyTo(target, knockDir);
+        ApplyStun(target);
+    }
+
+    private static Vector2 ComputeLandPosition(Vector2 leapStart, Vector2 targetFeet, float stopDistance)
+    {
+        Vector2 toTarget = targetFeet - leapStart;
+        if (toTarget.sqrMagnitude < 0.0001f)
+        {
+            return leapStart;
+        }
+
+        float travel = Mathf.Max(0f, toTarget.magnitude - stopDistance);
+        return leapStart + toTarget.normalized * travel;
     }
 
     private void ApplyStun(Health target)
