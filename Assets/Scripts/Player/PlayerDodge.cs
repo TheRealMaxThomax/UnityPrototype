@@ -29,7 +29,9 @@ public class PlayerDodge : MonoBehaviour
     private Vector2 lastFacing = Vector2.down;
     private float cooldownReadyTime;
     private Coroutine dashRoutine;
-    private int enemyLayer = -1;
+    private int enemyLayerLow = -1;
+    private int enemyLayerHigh = -1;
+    private int ignoringEnemyLayerId = -1;
     private int ignoreFromLayer = -1;
     private bool ignoringEnemyLayer;
     private ActorElevation actorElevation;
@@ -43,11 +45,19 @@ public class PlayerDodge : MonoBehaviour
         defeatHandler = GetComponent<DefeatHandler>();
         actorElevation = GetComponent<ActorElevation>();
 
-        enemyLayer = LayerMask.NameToLayer("Enemies");
-        if (enemyLayer < 0)
+        enemyLayerLow = LayerMask.NameToLayer("Enemies");
+        enemyLayerHigh = LayerMask.NameToLayer("EnemiesHigh");
+        if (enemyLayerLow < 0)
         {
             Debug.LogWarning(
-                $"PlayerDodge on '{name}' can't find Enemies layer — dodge won't pass through enemies.",
+                $"PlayerDodge on '{name}' can't find Enemies layer — dodge won't pass through low enemies.",
+                this);
+        }
+
+        if (enemyLayerHigh < 0)
+        {
+            Debug.LogWarning(
+                $"PlayerDodge on '{name}' can't find EnemiesHigh layer — dodge won't pass through high enemies.",
                 this);
         }
     }
@@ -172,22 +182,39 @@ public class PlayerDodge : MonoBehaviour
         }
     }
 
+    // Pass through enemies at the player's current height only (Player↔Enemies, PlayerHigh↔EnemiesHigh).
+    private int ResolveEnemyLayerForPassThrough()
+    {
+        int playerHigh = LayerMask.NameToLayer("PlayerHigh");
+        if (playerHigh >= 0 && gameObject.layer == playerHigh)
+        {
+            return enemyLayerHigh;
+        }
+
+        return enemyLayerLow;
+    }
+
     private void SetEnemyPassThrough(bool ignore)
     {
+        int enemyLayer = ResolveEnemyLayerForPassThrough();
         if (enemyLayer < 0) return;
 
         int currentLayer = gameObject.layer;
         if (ignore)
         {
-            if (ignoringEnemyLayer && ignoreFromLayer == currentLayer) return;
-
-            if (ignoringEnemyLayer && ignoreFromLayer >= 0 && ignoreFromLayer != currentLayer)
+            if (ignoringEnemyLayer && ignoreFromLayer == currentLayer && ignoringEnemyLayerId == enemyLayer)
             {
-                Physics2D.IgnoreLayerCollision(ignoreFromLayer, enemyLayer, false);
+                return;
+            }
+
+            if (ignoringEnemyLayer && ignoreFromLayer >= 0 && ignoringEnemyLayerId >= 0)
+            {
+                Physics2D.IgnoreLayerCollision(ignoreFromLayer, ignoringEnemyLayerId, false);
             }
 
             Physics2D.IgnoreLayerCollision(currentLayer, enemyLayer, true);
             ignoreFromLayer = currentLayer;
+            ignoringEnemyLayerId = enemyLayer;
             ignoringEnemyLayer = true;
             return;
         }
@@ -195,9 +222,11 @@ public class PlayerDodge : MonoBehaviour
         if (!ignoringEnemyLayer) return;
 
         int clearLayer = ignoreFromLayer >= 0 ? ignoreFromLayer : currentLayer;
-        Physics2D.IgnoreLayerCollision(clearLayer, enemyLayer, false);
+        int clearEnemyLayer = ignoringEnemyLayerId >= 0 ? ignoringEnemyLayerId : enemyLayer;
+        Physics2D.IgnoreLayerCollision(clearLayer, clearEnemyLayer, false);
         ignoringEnemyLayer = false;
         ignoreFromLayer = -1;
+        ignoringEnemyLayerId = -1;
     }
 
     private static Vector2 ToCardinal(Vector2 input)

@@ -51,6 +51,14 @@ public class EnemyCombat : MonoBehaviour
                 "aggro Player/Minions. Set the mask to Player + Minions in the Inspector.",
                 this);
         }
+
+        if (GetComponentInChildren<ActorElevation>(true) == null)
+        {
+            Debug.LogWarning(
+                $"EnemyCombat on '{name}' has no ActorElevation on this object or its children — " +
+                "elevation combat treats this enemy as height 0. Add ActorElevation (e.g. Initial Elevation 1 on the lip).",
+                this);
+        }
     }
 
     private void OnDisable()
@@ -118,6 +126,12 @@ public class EnemyCombat : MonoBehaviour
             return;
         }
 
+        if (!ElevationRules.SameElevation(this, attackTarget))
+        {
+            ClearTargetAndIdle();
+            return;
+        }
+
         if (DistanceTo(attackTarget) <= attackRange)
         {
             CurrentState = CombatState.Attacking;
@@ -134,6 +148,12 @@ public class EnemyCombat : MonoBehaviour
     private void UpdateAttacking()
     {
         if (!IsTargetValid(attackTarget) || DistanceTo(attackTarget) > aggroRange)
+        {
+            ClearTargetAndIdle();
+            return;
+        }
+
+        if (!ElevationRules.SameElevation(this, attackTarget))
         {
             ClearTargetAndIdle();
             return;
@@ -189,9 +209,10 @@ public class EnemyCombat : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            Health health = hit.GetComponent<Health>();
+            Health health = hit.GetComponentInParent<Health>();
             if (health == null || health.IsDead) continue;
             if (health == selfHealth) continue;
+            if (!ElevationRules.SameElevation(this, health)) continue;
 
             float distance = Vector2.Distance(rb.position, hit.transform.position);
             if (distance < nearestDistance)

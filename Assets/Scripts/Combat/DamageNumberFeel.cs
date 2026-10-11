@@ -89,7 +89,14 @@ public class DamageNumberFeel : MonoBehaviour
             return;
         }
 
-        popup.Play(amount);
+        int elevation = 0;
+        ActorElevation actorElevation = GetComponent<ActorElevation>();
+        if (actorElevation != null)
+        {
+            elevation = actorElevation.CurrentElevation;
+        }
+
+        popup.Play(amount, elevation);
     }
 
     private Vector3 ResolveSpawnPosition()

@@ -106,7 +106,7 @@ public class MinionCommandManager : MonoBehaviour
         {
             if (targetHealth != null)
             {
-                minion.Attack(targetHealth);
+                minion.Attack(targetHealth, fromTargetLock: true);
             }
             else
             {

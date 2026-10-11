@@ -113,7 +113,8 @@ Still in the hub with stamps under pack `YSortProps` (painted 2026-10-06). **Kee
 - **Sorting:** low under `Foreground` faces; high over them (`Characters_High`).
 - **Zones:** `ElevationZone` triggers. While overlapping any zones, elev = **highest** among them (fixes stair backtrack). Leave all zones → keep last elev.
 - **Spawn:** `ActorElevation` **Initial Elevation** (hub start = `0`). Scene exits / teleporters later = arrival point sets elev (don’t persist a global “always 2”).
-- Scripts: `ActorElevation`, `ElevationZone`, `ElevationSortFeel` under `Assets/Scripts/Elevation/`.
+- Scripts: `ActorElevation`, `ElevationZone`, `ElevationSortFeel`, `ElevationRules` under `Assets/Scripts/Elevation/`.
+- **Combat (v2):** aggro, melee hits, and Stone leap only at **same elevation**. Enemy drops aggro if target changes height. Target Lock: minion keeps locked target across height but **no damage** until heights match (pathfinding later).
 
 ### Physics layers (collision matrix)
 
@@ -288,7 +289,7 @@ A boulder on flat ground needs Y-sort, not elevation. A cliff lip needs elevatio
 - [ ] Replace already-placed hub pack tiles with custom Aseprite versions (§8) — packs are temporary layout stand-ins only
 - [x] Custom stone **ground** variants: quiet-majority mix + Random Brush (`MAP_DESIGN.md` §8 Ground floors) — done 2026-10-06
 - [ ] Upper side walls that never need “underneath” → `Foreground` / `High_Foreground` as appropriate
-- [ ] Elevation v2: minions/enemies + same-elev combat (GDD §11)
+- [x] Elevation v2: per-actor elev on Stone/Rat + same-elev combat/aggro (`ElevationRules`; Target Lock may chase cross-height, no damage until matched)
 
 ---
 

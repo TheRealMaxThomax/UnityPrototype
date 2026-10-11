@@ -39,6 +39,7 @@ public class MinionController : MonoBehaviour
     private MinionSpecialCharge specialCharge;
     private Vector2 commandTarget;
     private Health attackTarget;
+    private bool attackTargetFromTargetLock;
     private float nextAttackReadyTime;
     private float idleTimer;
     private bool autoAggroEnabled;
@@ -89,6 +90,8 @@ public class MinionController : MonoBehaviour
     public void Recall()
     {
         if (selfHealth != null && selfHealth.IsDead) return;
+        attackTarget = null;
+        attackTargetFromTargetLock = false;
         CurrentState = MinionState.Returning;
     }
 
@@ -96,12 +99,18 @@ public class MinionController : MonoBehaviour
     // calls (fired every frame while the click is held, same as SendToPosition) don't keep
     // resetting combat state every frame. Does not refresh attack cooldown — spam click/recall
     // cannot force instant hits.
-    public void Attack(Health target)
+    // fromTargetLock: keep chasing across height but only deal damage at same elevation (v2).
+    public void Attack(Health target, bool fromTargetLock = false)
     {
         if (selfHealth != null && selfHealth.IsDead) return;
-        if (CurrentState == MinionState.Attacking && attackTarget == target) return;
+        if (CurrentState == MinionState.Attacking && attackTarget == target
+            && attackTargetFromTargetLock == fromTargetLock)
+        {
+            return;
+        }
 
         attackTarget = target;
+        attackTargetFromTargetLock = fromTargetLock;
         CurrentState = MinionState.Attacking;
     }
 
@@ -245,6 +254,7 @@ public class MinionController : MonoBehaviour
         {
             Health health = hit.GetComponentInParent<Health>();
             if (health == null || health.IsDead) continue;
+            if (!ElevationRules.SameElevation(this, health)) continue;
 
             float distance = Vector2.Distance(rb.position, health.transform.position);
             if (distance < nearestDistance)
@@ -276,6 +286,26 @@ public class MinionController : MonoBehaviour
             return;
         }
 
+        if (!ElevationRules.SameElevation(this, attackTarget))
+        {
+            if (!attackTargetFromTargetLock)
+            {
+                attackTarget = null;
+                attackTargetFromTargetLock = false;
+                Health next = FindNearestEnemyInAggroRange();
+                if (next != null)
+                {
+                    Attack(next);
+                }
+                else
+                {
+                    CurrentState = MinionState.Following;
+                }
+
+                return;
+            }
+        }
+
         if (!MoveToward(attackTarget.transform.position, attackRange))
         {
             return;
@@ -284,6 +314,11 @@ public class MinionController : MonoBehaviour
         // Ready on first engagement (nextAttackReadyTime starts at 0). After a hit, cooldown
         // must elapse even if the player recalls and re-commands.
         if (Time.time < nextAttackReadyTime) return;
+
+        if (!ElevationRules.SameElevation(this, attackTarget))
+        {
+            return;
+        }
 
         attackTarget.TakeDamage(attackDamage, rb.position);
         hitSparkOnAttack?.Play(attackTarget, rb.position);

@@ -32,6 +32,8 @@ GameObject:
   - component: {fileID: -3005347527306261010}
   - component: {fileID: -8619077319686555454}
   - component: {fileID: 1971306496898118732}
+  - component: {fileID: 5241380802128225632}
+  - component: {fileID: 5026134343125424842}
   m_Layer: 7
   m_Name: Stone
   m_TagString: Untagged
@@ -142,7 +144,7 @@ MonoBehaviour:
   aggroRange: 1
   enemyLayerMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 8448
   idleReturnTimeout: 10
 --- !u!114 &8236702251887266646
 MonoBehaviour:
@@ -446,6 +448,43 @@ MonoBehaviour:
   bodyRenderer: {fileID: 0}
   spawnOffset: {x: 0, y: 0.35, z: 0}
   randomOffsetX: 0.2
+--- !u!114 &5241380802128225632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d806d78fd7fcbf408b3128f575df648, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActorElevation
+  initialElevation: 0
+  physicsLayersByElevation:
+  - Minions
+  - MinionsHigh
+--- !u!114 &5026134343125424842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2903e85538aa894d8732ad88216c481, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevationSortFeel
+  sortingLayersByElevation:
+  - Characters
+  - Characters_High
+  shadowSortingLayersByElevation:
+  - Shadows
+  - Shadows_High
+  bodyRenderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
+  sortingGroup: {fileID: 755024746626496903}
 --- !u!1 &4986071388802160964
 GameObject:
   m_ObjectHideFlags: 0

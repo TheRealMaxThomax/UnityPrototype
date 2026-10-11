@@ -86,6 +86,7 @@ public class StoneSpecial : MonoBehaviour
         if (specialCharge == null || !specialCharge.IsReady) return false;
         if (!minion.TryGetAttackTarget(out Health target)) return false;
         if (target == null || target.IsDead) return false;
+        if (!ElevationRules.SameElevation(this, target)) return false;
 
         Vector2 start = rb.position;
         Vector2 targetPos = target.transform.position;
@@ -150,7 +151,7 @@ public class StoneSpecial : MonoBehaviour
         hopState.Clear();
         slamDustFeel?.Play(landPos);
 
-        if (target != null && !target.IsDead)
+        if (target != null && !target.IsDead && ElevationRules.SameElevation(this, target))
         {
             float damage = minion.AttackDamage * specialDamageMultiplier;
             target.TakeDamage(damage, landPos);

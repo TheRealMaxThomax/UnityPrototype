@@ -31,8 +31,8 @@ public class DamageNumberPopup : MonoBehaviour
             return;
         }
 
-        // TMP's own sorting fields overwrite MeshRenderer — force above sprites.
-        label.sortingLayerID = SortingLayer.NameToID("Characters");
+        // Default layer; Play() sets Characters vs Characters_High from victim elevation.
+        ApplySortingForElevation(0);
         label.sortingOrder = 20;
         label.enableWordWrapping = false;
         label.overflowMode = TextOverflowModes.Overflow;
@@ -43,8 +43,8 @@ public class DamageNumberPopup : MonoBehaviour
         }
     }
 
-    // Called by DamageNumberFeel right after Instantiate.
-    public void Play(float amount)
+    // Called by DamageNumberFeel right after Instantiate. elevation: 0 = Characters, ≥1 = Characters_High.
+    public void Play(float amount, int elevation = 0)
     {
         if (label == null)
         {
@@ -52,6 +52,7 @@ public class DamageNumberPopup : MonoBehaviour
             return;
         }
 
+        ApplySortingForElevation(elevation);
         label.text = FormatAmount(amount);
         label.color = textColor;
 
@@ -94,5 +95,13 @@ public class DamageNumberPopup : MonoBehaviour
     {
         // Health already half-up-rounds to whole numbers; show that value.
         return Mathf.RoundToInt(amount).ToString();
+    }
+
+    private void ApplySortingForElevation(int elevation)
+    {
+        if (label == null) return;
+
+        string layerName = elevation >= 1 ? "Characters_High" : "Characters";
+        label.sortingLayerID = SortingLayer.NameToID(layerName);
     }
 }

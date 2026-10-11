@@ -146,6 +146,8 @@ GameObject:
   - component: {fileID: 5605522116092431599}
   - component: {fileID: -6872310244879476035}
   - component: {fileID: -7106395000624125069}
+  - component: {fileID: 1267033699827291}
+  - component: {fileID: 2840893948683995193}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -354,7 +356,7 @@ MonoBehaviour:
   attackSpeed: 0.3
   targetLayerMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 4800
 --- !u!114 &5233085604943509420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,6 +552,43 @@ MonoBehaviour:
   bodyRenderer: {fileID: 0}
   spawnOffset: {x: 0, y: 0.35, z: 0}
   randomOffsetX: 0.2
+--- !u!114 &1267033699827291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d806d78fd7fcbf408b3128f575df648, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActorElevation
+  initialElevation: 1
+  physicsLayersByElevation:
+  - Enemies
+  - EnemiesHigh
+--- !u!114 &2840893948683995193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2903e85538aa894d8732ad88216c481, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevationSortFeel
+  sortingLayersByElevation:
+  - Characters
+  - Characters_High
+  shadowSortingLayersByElevation:
+  - Shadows
+  - Shadows_High
+  bodyRenderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
+  sortingGroup: {fileID: 6542480327005208231}
 --- !u!1 &3377715521870805353
 GameObject:
   m_ObjectHideFlags: 0
