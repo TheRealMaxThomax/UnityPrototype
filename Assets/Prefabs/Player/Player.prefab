@@ -192,7 +192,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5431391336019895221, guid: f9259b940053f634eba4fbb09a6d93bd, type: 3}
+  m_Sprite: {fileID: -4868317677778930091, guid: 1ffbb19c4f8c7ea45b465d72282efbb5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -450,7 +450,7 @@ MonoBehaviour:
   afterimageInterval: 0.04
   afterimageLifetime: 0.18
   afterimageStartAlpha: 0.45
-  dodgeSfx: {fileID: 8300000, guid: 07320ba061935de47a922372a0e6d8d6, type: 3}
+  dodgeSfx: {fileID: 8300000, guid: 340503ae7ba6113478257a0d14872bb9, type: 3}
   dodgeSfxVolume: 1
 --- !u!114 &4031703952556992447
 MonoBehaviour:
@@ -513,5 +513,9 @@ MonoBehaviour:
   sortingLayersByElevation:
   - Characters
   - Characters_High
+  shadowSortingLayersByElevation:
+  - Shadows
+  - Shadows_High
   bodyRenderer: {fileID: 0}
+  shadowRenderer: {fileID: 0}
   sortingGroup: {fileID: 0}

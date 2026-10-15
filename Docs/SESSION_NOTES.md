@@ -6,10 +6,12 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ---
 
-## Where things stand (2026-10-11)
+## Where things stand (2026-10-15)
 
 - **Lore bible:** `GAME_LORE.md` (GDD §8). Branch `cursor/lore-working-premise-2f81` = backup only.
-- **Map art focus:** **Area 1 outside the main castle entrance** — not interior hub. Scene art mostly done; remaining: **castle** block + **wraith/ghost player** sprite.
+- **Player palette:** wraith muted `#594680` + hero `#884dff` (`COLOUR_PALETTE.md`). Sage cloth retired. Wraith Idle/Walk in.
+- **Camera:** Crop None + notches (default **416×256**; In 320×192; Out 640×352). Grid Snapping **None**. GDD §12.
+- **Map art focus:** **Area 1 outside the main castle entrance** — not interior hub. Remaining: **outer castle walls**, then hub interior.
 - **Elevation v2 — shipped.** Same-height combat/aggro; Target Lock cross-height chase (no damage until matched). Scene arrival elev + **pathfinding** — next gameplay want, not started.
 - **Stone slam combat pass — shipped (playtested).** Leap tracks moving targets; `slamHitRange` whiff; lethal = knockback then damage (`KnockbackVictimLock`, `Enemy` defers RB until shove ends). GDD §4.2.
 - **Tilemap / env:** custom-over-time; `GroundShadows` / `ForegroundShadows`; diagonal cliffs — `MAP_DESIGN.md` §3.
@@ -19,8 +21,9 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 ## Next session (checklist)
 
 1. **Pathfinding:** NavMeshPlus (or stair steering) for cross-height Target Lock / minion routing.
-2. **Art:** castle entrance; wraith player sprite; pack swaps in Area 1 scene.
-3. Later: Phase 3 scene exits (arrival elev); elev teleporters/mushrooms; cliff kit tilemaps.
+2. **Art:** outer castle walls (cool grey row 5); then hub interior; pack swaps.
+3. Set Main Camera Reference Resolution to **416 × 256** if it isn’t already.
+4. Later: Phase 3 scene exits (arrival elev); elev teleporters/mushrooms; cliff kit tilemaps.
 
 ---
 
@@ -28,6 +31,6 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 - Minion special charge text `4/10`
 - Telegraphs / Tab type-select / real defeat→hub / recruitment / mini-boss
-- Audio Mixer + volume sliders; You Died / UI SFX; SFXCreator
+- Audio Mixer + volume sliders + **zoom notches UI**; You Died / UI SFX; SFXCreator
 - Sprite shimmer; optional cosmetic day/night
 - Unity API deprecation warnings cleanup (`FindObjectsByType`, etc.)

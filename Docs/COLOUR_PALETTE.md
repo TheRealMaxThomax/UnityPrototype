@@ -19,7 +19,10 @@
 ## Families (areas match minion hue)
 
 Stone (Area 1) · Fire · Ice · Lightning · Nature  
-Player: sage cloth mid `#647356`; helmet/armour from cool grey.
+**Player / wraith** is **not** a sixth land — other-realm remnant, not a typed biome.
+
+- **Muted body** mid `#594680` (row 6; H 260 / S 45 / V 50). Eyes/trim one step punchier on that row. Later armour / helmet stay **cool grey** (row 5) so stages read as earth plate over a ghost.
+- **Hero / loud** `#884dff` — summon puff, absorb burst, Staff reclaim flare. One swatch on the loud row; not a minion ready-outline.
 
 **Minions:** same base sprite sheet for all types — swap to that family’s muted body colours (+ loud ready-outline colour when special is full). Optional later: horn/accessory variants per type; silhouette stays shared.
 
@@ -40,5 +43,7 @@ Player: sage cloth mid `#647356`; helmet/armour from cool grey.
 | Nature peak | `#24b36b` |
 | Ice peak | `#7fa9d4` |
 | Ice mid | `#466380` |
+| Player / wraith mid | `#594680` |
+| Player hero (summon / absorb / Staff) | `#884dff` |
 
-Essence loud colour TBD (muted + soft white glow OK).
+Essence loud colour TBD (muted + soft white glow OK). Optional tiny wraith glitter on pickups — do **not** recolour white Essence to purple.
