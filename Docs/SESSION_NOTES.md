@@ -12,6 +12,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 - **Player palette:** wraith muted `#594680` + hero `#884dff` (`COLOUR_PALETTE.md`). Sage cloth retired. Wraith Idle/Walk in.
 - **Camera:** Crop None + notches (default **416×256**; In 320×192; Out 640×352). Grid Snapping **None**. GDD §12.
 - **Map art focus:** **Area 1 outside the main castle entrance** — not interior hub. Remaining: **outer castle walls**, then hub interior.
+- **Stone exterior atmosphere (art direction 2026-10-20):** draw static clutter first (rubble under walls, path weeds, dead saplings, dry tufts). Then tuft sway + ripped banners. Always-on: sparse **white Essence motes**. Sometimes: a **gust** of grit/dry-grass across the screen (Stardew-leaves analog — not real leaves). Later/optional: ground fog at wall/cliff hollows, a crow on a cliff, foot dust (GDD already lists dodge foot dust as later). Skip always-on walk-trails + always-on wind grit stacked on motes.
 - **Elevation v2 — shipped.** Same-height combat/aggro; Target Lock cross-height chase (no damage until matched). Scene arrival elev + **pathfinding** — next gameplay want, not started.
 - **Stone slam combat pass — shipped (playtested).** Leap tracks moving targets; `slamHitRange` whiff; lethal = knockback then damage (`KnockbackVictimLock`, `Enemy` defers RB until shove ends). GDD §4.2.
 - **Tilemap / env:** custom-over-time; `GroundShadows` / `ForegroundShadows`; diagonal cliffs — `MAP_DESIGN.md` §3.
