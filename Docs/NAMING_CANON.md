@@ -121,6 +121,13 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | `FadeHealthBar` | Feel-only script (`Assets/Scripts/Combat/`). On **`MiniHealthBar`**: World Space Canvas + UI `Image` fillAmount (green `#408060` left→right over red `#8c322a`). Finds parent `Health`; shows after damage (~3s fade), or while `HealthBarReveal` is held (Left Shift). Post-damage timer pauses during reveal. Position = local offset `anchorHeight + heightPadding` above feet (not sprite bounds). |
 | `MiniHealthBar` | Shared prefab (`Assets/Prefabs/Combat/Health/`). Child under any actor with `Health`. World Space Canvas + Background/Fill Images + `FadeHealthBar`. |
 
+## Environment
+| Name | Job |
+|---|---|
+| `LongGrassFeel` | Feel-only script (`Assets/Scripts/Environment/`). On long-grass tuft prefabs. **Trigger** collider + `SpriteRenderer` (pivot at feet). `OnTrigger*` from **Walker Layer Mask** (Player / Minions / *High) leans the tuft in Z, springs back when empty. No gameplay. Sorting layer set by `PropElevationSortFeel`. |
+| `PropElevationSortFeel` | Feel-only (`Assets/Scripts/Environment/`). Static props painted at elev **0** vs **1**. **Sorting Elevation** `0` → `Characters`, `1` → `Characters_High` (same lists as `ElevationSortFeel`). Required for Y-sort with player/minions on stairs / lip. |
+| `stone_longgrass` | Prefab family (`Assets/Prefabs/Environment/`). `stone_longgrass_0` / `_1` sprites; two variants, same components. Place in scene (Prefab Brush or drag); not on `YSortProps` (no tile wobble / no walk-through tile collider). |
+
 ## Enemies / Bosses
 | Name | Job |
 |---|---|

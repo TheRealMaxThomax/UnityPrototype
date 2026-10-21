@@ -22,7 +22,7 @@ Project Tags and Layers (as of hub scene):
 
 **Elevation sorting:** `ElevationSortFeel` switches body `Characters` ↔ `Characters_High` and shadow `Shadows` ↔ `Shadows_High`. Low cliff faces → `Foreground`; high cliff/roof faces → `High_Foreground`.
 
-**Y-sorting among characters/props:** URP 2D Renderer → Transparency Sort Mode = `Custom Axis` `(0, 1, 0)`. Lower on screen (lower Y) = in front. For standalone GameObjects (player, actors) with a `SpriteRenderer`: same Sorting Layer + same Order in Layer, Sprite Sort Point = `Pivot`, pivot at feet/bottom. For tiles painted on an `Individual`-mode tilemap (e.g. `YSortProps`, §4): the tile's cell position already sorts correctly — **don't** change the tile sprite's pivot to Bottom, it just shifts the art within its grid cell with no sorting benefit.
+**Y-sorting among characters/props:** URP 2D Renderer → Transparency Sort Mode = `Custom Axis` `(0, 1, 0)`. Lower on screen (lower Y) = in front. For standalone GameObjects (player, actors) with a `SpriteRenderer`: same Sorting Layer + same Order in Layer, Sprite Sort Point = `Pivot`, pivot at feet/bottom. **Elevation:** Y-sort does **not** cross sorting layers — `Characters_High` always draws above `Characters`. Actors switch with `ElevationSortFeel`; static prefabs (long grass, etc.) use **`PropElevationSortFeel`** with **Sorting Elevation** `0` vs `1` where they were painted. For tiles painted on an `Individual`-mode tilemap (e.g. `YSortProps`, §4): the tile's cell position already sorts correctly — **don't** change the tile sprite's pivot to Bottom, it just shifts the art within its grid cell with no sorting benefit.
 
 ---
 
