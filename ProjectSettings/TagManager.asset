@@ -65,6 +65,9 @@ TagManager:
   - name: High_Foreground
     uniqueID: 346977061
     locked: 0
+  - name: AmbientFX
+    uniqueID: 3564220035
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

@@ -47,3 +47,7 @@ Stone (Area 1) · Fire · Ice · Lightning · Nature
 | Player hero (summon / absorb / Staff) | `#884dff` |
 
 Essence loud colour TBD (muted + soft white glow OK). Optional tiny wraith glitter on pickups — do **not** recolour white Essence to purple.
+
+**Ambient motes (2026-10-22):** tinted per land in three tiers — `_Far` = **faded** land colour (Stone = faded brown-white), `_Near` = between, `_Core` = that land’s **peak** colour (boss arena; peak also leaks onto arena objects / the mid-boss). Atmosphere only, not the white Essence pickup. Stone peak hex: add to the swatch table when picked.
+
+**Hit sparks (plan 2026-10-22):** custom sprites in a few red/yellow shades so they read on any backdrop (incl. peak-colour boss arenas). Until drawn, current white sparks stay.
