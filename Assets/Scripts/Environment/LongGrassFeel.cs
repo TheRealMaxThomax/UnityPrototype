@@ -107,7 +107,10 @@ public class LongGrassFeel : MonoBehaviour
             }
         }
 
-        float smooth = walkersInside.Count > 0 ? leanSmoothing : returnSpeed;
+        float windLeanZ = AmbientGustFeel.SampleWindLean(transform.position, maxLeanAngle);
+        targetLeanZ += windLeanZ;
+
+        float smooth = (walkersInside.Count > 0 || windLeanZ != 0f) ? leanSmoothing : returnSpeed;
         currentLeanZ = Mathf.Lerp(currentLeanZ, targetLeanZ, smooth * Time.deltaTime);
         transform.rotation = Quaternion.Euler(0f, 0f, currentLeanZ);
     }

@@ -124,12 +124,14 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 ## Environment
 | Name | Job |
 |---|---|
-| `LongGrassFeel` | Feel-only script (`Assets/Scripts/Environment/`). On long-grass tuft prefabs. **Trigger** collider + `SpriteRenderer` (pivot at feet). `OnTrigger*` from **Walker Layer Mask** (Player / Minions / *High) leans the tuft in Z, springs back when empty. No gameplay. Sorting layer set by `PropElevationSortFeel`. |
+| `LongGrassFeel` | Feel-only script (`Assets/Scripts/Environment/`). On long-grass tuft prefabs. **Trigger** collider + `SpriteRenderer` (pivot at feet). Walker overlap leans the tuft; also reads `AmbientGustFeel.SampleWindLean` so tufts wave/shake with a gust. No gameplay. |
 | `PropElevationSortFeel` | Feel-only (`Assets/Scripts/Environment/`). Static props painted at elev **0** vs **1**. **Sorting Elevation** `0` → `Characters`, `1` → `Characters_High` (same lists as `ElevationSortFeel`). Required for Y-sort with player/minions on stairs / lip. |
 | `stone_longgrass` | Prefab family (`Assets/Prefabs/Environment/`). `stone_longgrass_0` / `_1` sprites; two variants, same components. Place in scene (Prefab Brush or drag); not on `YSortProps` (no tile wobble / no walk-through tile collider). |
 | `AmbientMotes` | Feel-only Particle System prefab (`Assets/Prefabs/Environment/Motes/`). Sparse white Essence motes drifting in world space; `motes_0`–`_2` sprites (`Assets/Art/Sprites/General/motes`). Drop under **Main Camera** (local Z `10`) in scenes that want it. No script. Smaller/dimmer than Essence pickups. Base prefab stays white; areas use variants **`AmbientMotes_<Land>_Far` / `_Near` / `_Core`** (e.g. `AmbientMotes_Stone_Far`) — faded/sparse → peak/busiest toward the mid-boss core. Bigger motes = extra 8×8 slices (`motes_3`, `motes_4`) on `_Near` / `_Core` only. **Built (Stone):** `AmbientMotes_Stone_Far` / `_Near` / `_Core`. |
-| `AmbientGust` | Prefab (`Assets/Prefabs/Environment/Gust/`) under **Main Camera**. Root has `AmbientGustFeel`; v1 child **`Streaks`**. Art: long faint white dash (e.g. 48×8), **opaque middle / faded tips baked in the PNG**; emit **1 then 1** (not a crowd). Stardew grit/tuft-kick = fallback if this still looks cheap. |
-| `AmbientGustFeel` | Feel-only script (`Assets/Scripts/Environment/`). Random-interval timer → plays all child Particle Systems as one gust. **Wind Direction** dropdown: `Right` / `Left` / `RandomEachGust` (Left mirrors spawn X + Velocity over Lifetime X + flips sprites). No gameplay. |
+| `AmbientGust` | Prefab (`Assets/Prefabs/Environment/Gust/`) under **Main Camera**. Root has `AmbientGustFeel` only. Gust event = overlapping streaks 5–10 s, then quiet 20–30 s. |
+| `AmbientGustStreak` | Prefab (`Assets/Prefabs/Environment/Gust/`). `SpriteRenderer` + `AmbientGustStreakFeel`. Sprite `windgust_0` (`Assets/Art/Sprites/General/windgust`, **256×8**, drawn pointing **right**). |
+| `AmbientGustFeel` | Feel-only orchestrator (`Assets/Scripts/Environment/`). Quiet gap → gust event (same direction, overlapping streaks) → quiet. `SampleWindLean` for long grass. Optional later: flying grass bits. |
+| `AmbientGustStreakFeel` | Feel-only (`Assets/Scripts/Environment/`). `Launch` from orchestrator; moves on pixel grid; destroys when past view. |
 | `AmbientFX` (Sorting Layer) | Top of the stack (above `High_Foreground`). Ambient atmosphere that floats over everything: `AmbientMotes`, later the gust. |
 
 ## Enemies / Bosses
