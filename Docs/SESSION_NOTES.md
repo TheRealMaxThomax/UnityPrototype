@@ -6,13 +6,13 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ---
 
-## Where things stand (2026-10-22)
+## Where things stand (2026-10-24)
 
 - **Lore bible:** `GAME_LORE.md` (GDD §8). Branch `cursor/lore-working-premise-2f81` = backup only.
 - **Player palette:** wraith muted `#594680` + hero `#884dff` (`COLOUR_PALETTE.md`). Sage cloth retired. Wraith Idle/Walk in.
 - **Camera:** Crop None + notches (default **416×256**; In 320×192; Out 640×352). Grid Snapping **None**. GDD §12.
 - **Map art focus:** **Area 1 outside the main castle entrance** — not interior hub. Remaining: **outer castle walls**, then hub interior.
-- **Stone exterior atmosphere (art direction 2026-10-20):** draw static clutter first (rubble under walls, path weeds, dead saplings). **Long grass:** prefab + `LongGrassFeel` (wobble on overlap). Banners done. **Motes (2026-10-22):** **done** — `AmbientMotes` base + `AmbientMotes_Stone_Far/_Near/_Core` variants (`Prefabs/Environment/Motes/`; faded → peak, sparse → busy; big motes `motes_3`/`_4`). **Gust:** sprite streaks work. Event = overlapping streaks **5–10 s** + long-grass wave/shake, then **quiet 20–30 s**. Scene had 1–3 s interval overrides (that's why it felt constant). Flying grass bits later. Banners / little grass tiles stay on their loop. Later/optional: ground fog, crow, foot dust. Skip always-on walk-trails + always-on wind grit stacked on motes.
+- **Stone exterior atmosphere (art direction 2026-10-20):** draw static clutter first (rubble under walls, path weeds, dead saplings). **Long grass:** prefab + `LongGrassFeel` (wobble on overlap). Banners done. **Motes (2026-10-22):** **done** — `AmbientMotes` base + `AmbientMotes_Stone_Far/_Near/_Core` variants (`Prefabs/Environment/Motes/`; faded → peak, sparse → busy; big motes `motes_3`/`_4`). **Gust — shipped (Max happy 2026-10-24):** 5–10 s event (streaks + tumble debris + tuft-kick bits + long-grass wave) then 20–30 s quiet. `wind.wav` on `AmbientGust` AudioSource; **Wind Sfx Fade Out** ~2 s (eased). Banners / little grass tiles stay on their loop. Later/optional: ground fog, crow, foot dust, mixer. Skip always-on walk-trails + always-on wind grit stacked on motes.
 - **Elevation v2 — shipped.** Same-height combat/aggro; Target Lock cross-height chase (no damage until matched). Scene arrival elev + **pathfinding** — next gameplay want, not started.
 - **Stone slam combat pass — shipped (playtested).** Leap tracks moving targets; `slamHitRange` whiff; lethal = knockback then damage (`KnockbackVictimLock`, `Enemy` defers RB until shove ends). GDD §4.2.
 - **Tilemap / env:** custom-over-time; `GroundShadows` / `ForegroundShadows`; diagonal cliffs — `MAP_DESIGN.md` §3.
@@ -21,9 +21,9 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Next session (checklist)
 
-1. **Gust:** Play Mode — 5–10 s burst then 20–30 s quiet; long grass should wave. Reset old Min/Max Interval overrides on scene `AmbientGust` if they linger.
+1. **Castle hub scene:** new `Assets/Scenes/CastleHub.unity` (don’t Save-As `SampleScene`). Walkable interior first; death→hub / Essence after it exists.
 2. **Pathfinding:** NavMeshPlus (or stair steering) for cross-height Target Lock / minion routing.
-3. **Art:** outer castle walls (cool grey row 5); then hub interior; pack swaps.
+3. **Art:** outer castle walls (cool grey row 5); then hub interior paint; pack swaps.
 4. Set Main Camera Reference Resolution to **416 × 256** if it isn’t already.
 
 ---

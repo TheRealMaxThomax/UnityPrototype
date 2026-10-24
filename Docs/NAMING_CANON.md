@@ -130,8 +130,12 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 | `AmbientMotes` | Feel-only Particle System prefab (`Assets/Prefabs/Environment/Motes/`). Sparse white Essence motes drifting in world space; `motes_0`–`_2` sprites (`Assets/Art/Sprites/General/motes`). Drop under **Main Camera** (local Z `10`) in scenes that want it. No script. Smaller/dimmer than Essence pickups. Base prefab stays white; areas use variants **`AmbientMotes_<Land>_Far` / `_Near` / `_Core`** (e.g. `AmbientMotes_Stone_Far`) — faded/sparse → peak/busiest toward the mid-boss core. Bigger motes = extra 8×8 slices (`motes_3`, `motes_4`) on `_Near` / `_Core` only. **Built (Stone):** `AmbientMotes_Stone_Far` / `_Near` / `_Core`. |
 | `AmbientGust` | Prefab (`Assets/Prefabs/Environment/Gust/`) under **Main Camera**. Root has `AmbientGustFeel` only. Gust event = overlapping streaks 5–10 s, then quiet 20–30 s. |
 | `AmbientGustStreak` | Prefab (`Assets/Prefabs/Environment/Gust/`). `SpriteRenderer` + `AmbientGustStreakFeel`. Sprite `windgust_0` (`Assets/Art/Sprites/General/windgust`, **256×8**, drawn pointing **right**). |
-| `AmbientGustFeel` | Feel-only orchestrator (`Assets/Scripts/Environment/`). Quiet gap → gust event (same direction, overlapping streaks) → quiet. `SampleWindLean` for long grass. Optional later: flying grass bits. |
+| `AmbientGustTumble` | Prefab (`Assets/Prefabs/Environment/Gust/`). Bigger dry-grass / grit that crosses the view during a gust. `AmbientGustDebrisFeel`. Art: 16×16, 2–3 tumble frames. Sorting `AmbientFX`, Order `1`. |
+| `AmbientGustTuftBit` | Prefab (`Assets/Prefabs/Environment/Gust/`). Tiny scrap kicked from a long-grass tuft once per gust. `AmbientGustDebrisFeel`. Art: 8×8, 1–2 frames. Short lifetime. Sorting `Characters` (near the tuft). |
+| `AmbientGustFeel` | Feel-only orchestrator (`Assets/Scripts/Environment/`). Quiet → gust (streaks + tumblers) → quiet. `SampleWindLean` / `KickTuftBits` for long grass. Optional **Wind Sfx** (`wind`) plays for the event and fades out with it. |
+| `wind` | Gust SFX (`Assets/Audio/SFX/Environment/wind.wav`). Assign into `AmbientGustFeel` **Wind Sfx**. Needs an **AudioSource** on `AmbientGust` (not `PlayClipAtPoint` — we fade/stop when the gust ends). |
 | `AmbientGustStreakFeel` | Feel-only (`Assets/Scripts/Environment/`). `Launch` from orchestrator; moves on pixel grid; destroys when past view. |
+| `AmbientGustDebrisFeel` | Feel-only (`Assets/Scripts/Environment/`). Shared slide + tumble frames + fade for `AmbientGustTumble` / `AmbientGustTuftBit`. |
 | `AmbientFX` (Sorting Layer) | Top of the stack (above `High_Foreground`). Ambient atmosphere that floats over everything: `AmbientMotes`, later the gust. |
 
 ## Enemies / Bosses

@@ -9,6 +9,7 @@ public class AmbientGustStreakFeel : MonoBehaviour
     private Camera viewCamera;
     private int directionSign;
     private float speedWorldUnitsPerSecond;
+    private Vector3 logicalPosition;
     private bool launched;
 
     public void Launch(Vector2 worldPosition, int directionSign, float speedWorldUnitsPerSecond, Camera viewCamera)
@@ -19,7 +20,8 @@ public class AmbientGustStreakFeel : MonoBehaviour
         this.viewCamera = viewCamera;
 
         spriteRenderer.flipX = this.directionSign < 0;
-        transform.position = PixelSnap.Snap(new Vector3(worldPosition.x, worldPosition.y, transform.position.z));
+        logicalPosition = new Vector3(worldPosition.x, worldPosition.y, transform.position.z);
+        transform.position = PixelSnap.Snap(logicalPosition);
         launched = true;
     }
 
@@ -30,9 +32,8 @@ public class AmbientGustStreakFeel : MonoBehaviour
             return;
         }
 
-        Vector3 position = transform.position;
-        position.x += directionSign * speedWorldUnitsPerSecond * Time.deltaTime;
-        transform.position = PixelSnap.Snap(position);
+        logicalPosition.x += directionSign * speedWorldUnitsPerSecond * Time.deltaTime;
+        transform.position = PixelSnap.Snap(logicalPosition);
 
         if (IsFullyPastView())
         {

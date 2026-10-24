@@ -7,6 +7,8 @@ public class AmbientGustFeel : MonoBehaviour
     private enum WindDirection { Right, Left, RandomEachGust }
 
     [SerializeField] private GameObject streakPrefab;
+    [SerializeField] private GameObject tumblePrefab;
+    [SerializeField] private GameObject tuftBitPrefab;
     [SerializeField] private Camera viewCamera;
     [SerializeField] private WindDirection windDirection = WindDirection.RandomEachGust;
     [SerializeField] private float quietMin = 20f;
@@ -16,22 +18,36 @@ public class AmbientGustFeel : MonoBehaviour
     [SerializeField] private float streakGapMin = 0.35f;
     [SerializeField] private float streakGapMax = 0.8f;
     [SerializeField] private float streakSpeed = 10f;
+    [SerializeField] private float tumbleSpeed = 8f;
+    [SerializeField] private float tumbleGapMin = 1.2f;
+    [SerializeField] private float tumbleGapMax = 2.2f;
+    [SerializeField] private int tuftBitCountMin = 2;
+    [SerializeField] private int tuftBitCountMax = 4;
+    [SerializeField] private float tuftBitSpeedMin = 5f;
+    [SerializeField] private float tuftBitSpeedMax = 8f;
     [SerializeField] private float spawnPaddingWorldUnits = 8f;
     [SerializeField] private float verticalInsetWorldUnits = 1f;
     [SerializeField] private float grassShakeFrequency = 14f;
     [SerializeField] private float grassShakeAmount = 0.25f;
+    [SerializeField] private AudioClip windSfx;
+    [SerializeField] [Range(0f, 1f)] private float windSfxVolume = 0.35f;
+    [SerializeField] private float windSfxFadeOut = 2f;
 
     private static AmbientGustFeel active;
 
     private float quietTimer;
     private float gustTimeLeft;
     private float streakSpawnTimer;
+    private float tumbleSpawnTimer;
     private int directionSign;
     private float frontX;
     private float strength;
     private bool gusting;
+    private AudioSource windSource;
     private bool warnedMissingPrefab;
     private bool warnedMissingCamera;
+    private bool warnedMissingTuftBit;
+    private bool warnedMissingWindSource;
 
     private void Awake()
     {
@@ -43,6 +59,25 @@ public class AmbientGustFeel : MonoBehaviour
         if (viewCamera == null)
         {
             viewCamera = Camera.main;
+        }
+
+        windSource = GetComponent<AudioSource>();
+        if (windSource == null)
+        {
+            if (!warnedMissingWindSource)
+            {
+                warnedMissingWindSource = true;
+                Debug.LogWarning(
+                    $"AmbientGustFeel on '{name}' needs an AudioSource — Add Component → Audio Source " +
+                    "(Play On Awake off, Loop off). Then drag Assets/Audio/SFX/Environment/wind into Wind Sfx.",
+                    this);
+            }
+        }
+        else
+        {
+            windSource.playOnAwake = false;
+            windSource.loop = false;
+            windSource.spatialBlend = 0f;
         }
     }
 
@@ -63,6 +98,7 @@ public class AmbientGustFeel : MonoBehaviour
 
         gusting = false;
         strength = 0f;
+        StopWindSfx();
     }
 
     private void Update()
@@ -102,17 +138,26 @@ public class AmbientGustFeel : MonoBehaviour
         gustTimeLeft -= Time.deltaTime;
         frontX += directionSign * streakSpeed * Time.deltaTime;
         strength = gustTimeLeft > 0.35f ? 1f : Mathf.Clamp01(gustTimeLeft / 0.35f);
+        ApplyWindSfxVolume();
 
         streakSpawnTimer -= Time.deltaTime;
+        tumbleSpawnTimer -= Time.deltaTime;
         if (gustTimeLeft > 0f && streakSpawnTimer <= 0f)
         {
             SpawnStreak();
             streakSpawnTimer = Random.Range(streakGapMin, streakGapMax);
         }
 
+        if (gustTimeLeft > 0f && tumblePrefab != null && tumbleSpawnTimer <= 0f)
+        {
+            SpawnTumble();
+            tumbleSpawnTimer = Random.Range(tumbleGapMin, tumbleGapMax);
+        }
+
         if (gustTimeLeft <= 0f && strength <= 0f)
         {
             gusting = false;
+            StopWindSfx();
             quietTimer = Random.Range(quietMin, quietMax);
         }
     }
@@ -140,6 +185,17 @@ public class AmbientGustFeel : MonoBehaviour
         return -active.directionSign * active.strength * shake * maxLeanAngle;
     }
 
+    // Called by LongGrassFeel the first frame a tuft is reached by the gust front.
+    public static void KickTuftBits(Vector3 tuftWorldPos)
+    {
+        if (active == null)
+        {
+            return;
+        }
+
+        active.SpawnTuftBits(tuftWorldPos);
+    }
+
     private void BeginGust()
     {
         bool blowLeft = windDirection == WindDirection.Left
@@ -150,29 +206,57 @@ public class AmbientGustFeel : MonoBehaviour
         gusting = true;
         strength = 1f;
         streakSpawnTimer = 0f;
+        tumbleSpawnTimer = Random.Range(tumbleGapMin, tumbleGapMax) * 0.4f;
 
         float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
         float camX = viewCamera.transform.position.x;
         frontX = directionSign > 0
             ? camX - halfWidth - spawnPaddingWorldUnits
             : camX + halfWidth + spawnPaddingWorldUnits;
+
+        PlayWindSfx();
+    }
+
+    private void PlayWindSfx()
+    {
+        if (windSource == null || windSfx == null)
+        {
+            return;
+        }
+
+        windSource.clip = windSfx;
+        windSource.time = 0f;
+        windSource.volume = windSfxVolume;
+        windSource.Play();
+    }
+
+    private void ApplyWindSfxVolume()
+    {
+        if (windSource == null || !windSource.isPlaying)
+        {
+            return;
+        }
+
+        float fade = windSfxFadeOut > 0f
+            ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(gustTimeLeft / windSfxFadeOut))
+            : 1f;
+        windSource.volume = windSfxVolume * fade;
+    }
+
+    private void StopWindSfx()
+    {
+        if (windSource == null)
+        {
+            return;
+        }
+
+        windSource.Stop();
+        windSource.volume = windSfxVolume;
     }
 
     private void SpawnStreak()
     {
-        float halfHeight = viewCamera.orthographicSize;
-        float halfWidth = halfHeight * viewCamera.aspect;
-        Vector3 camPos = viewCamera.transform.position;
-
-        float minY = camPos.y - halfHeight + verticalInsetWorldUnits;
-        float maxY = camPos.y + halfHeight - verticalInsetWorldUnits;
-        float spawnY = Random.Range(minY, maxY);
-
-        float spawnX = directionSign > 0
-            ? camPos.x - halfWidth - spawnPaddingWorldUnits
-            : camPos.x + halfWidth + spawnPaddingWorldUnits;
-
-        Vector2 spawnPosition = PixelSnap.Snap(new Vector2(spawnX, spawnY));
+        Vector2 spawnPosition = RandomEdgeSpawn();
 
         GameObject instance = Instantiate(streakPrefab, spawnPosition, Quaternion.identity);
         AmbientGustStreakFeel streakFeel = instance.GetComponent<AmbientGustStreakFeel>();
@@ -186,5 +270,71 @@ public class AmbientGustFeel : MonoBehaviour
         }
 
         streakFeel.Launch(spawnPosition, directionSign, streakSpeed, viewCamera);
+    }
+
+    private void SpawnTumble()
+    {
+        Vector2 spawnPosition = RandomEdgeSpawn();
+        LaunchDebris(tumblePrefab, spawnPosition, tumbleSpeed, Random.Range(-0.4f, 0.4f), viewCamera);
+    }
+
+    private void SpawnTuftBits(Vector3 tuftWorldPos)
+    {
+        if (tuftBitPrefab == null)
+        {
+            if (!warnedMissingTuftBit)
+            {
+                warnedMissingTuftBit = true;
+                Debug.LogWarning(
+                    $"AmbientGustFeel on '{name}' has no Tuft Bit Prefab — drag Prefabs/Environment/Gust/AmbientGustTuftBit into that slot.",
+                    this);
+            }
+
+            return;
+        }
+
+        int count = Random.Range(tuftBitCountMin, tuftBitCountMax + 1);
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 spawnPosition = new Vector2(
+                tuftWorldPos.x + Random.Range(-0.2f, 0.2f),
+                tuftWorldPos.y + Random.Range(0.1f, 0.45f));
+            float speedX = Random.Range(tuftBitSpeedMin, tuftBitSpeedMax);
+            float speedY = Random.Range(0.4f, 1.6f);
+            LaunchDebris(tuftBitPrefab, PixelSnap.Snap(spawnPosition), speedX, speedY, viewCamera);
+        }
+    }
+
+    private Vector2 RandomEdgeSpawn()
+    {
+        float halfHeight = viewCamera.orthographicSize;
+        float halfWidth = halfHeight * viewCamera.aspect;
+        Vector3 camPos = viewCamera.transform.position;
+
+        float minY = camPos.y - halfHeight + verticalInsetWorldUnits;
+        float maxY = camPos.y + halfHeight - verticalInsetWorldUnits;
+        float spawnY = Random.Range(minY, maxY);
+
+        float spawnX = directionSign > 0
+            ? camPos.x - halfWidth - spawnPaddingWorldUnits
+            : camPos.x + halfWidth + spawnPaddingWorldUnits;
+
+        return PixelSnap.Snap(new Vector2(spawnX, spawnY));
+    }
+
+    private void LaunchDebris(GameObject prefab, Vector2 spawnPosition, float speedX, float speedY, Camera cam)
+    {
+        GameObject instance = Instantiate(prefab, spawnPosition, Quaternion.identity);
+        AmbientGustDebrisFeel debrisFeel = instance.GetComponent<AmbientGustDebrisFeel>();
+        if (debrisFeel == null)
+        {
+            Debug.LogWarning(
+                $"AmbientGustFeel spawned '{prefab.name}' but it has no AmbientGustDebrisFeel — add that script to the debris prefab.",
+                this);
+            Destroy(instance);
+            return;
+        }
+
+        debrisFeel.Launch(spawnPosition, directionSign, speedX, speedY, cam);
     }
 }

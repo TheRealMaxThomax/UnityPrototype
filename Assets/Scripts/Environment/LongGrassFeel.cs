@@ -14,6 +14,7 @@ public class LongGrassFeel : MonoBehaviour
 
     private readonly HashSet<Collider2D> walkersInside = new HashSet<Collider2D>();
     private float currentLeanZ;
+    private bool wasInWind;
     private bool warnedNotTrigger;
     private bool warnedEmptyMask;
 
@@ -110,7 +111,15 @@ public class LongGrassFeel : MonoBehaviour
         float windLeanZ = AmbientGustFeel.SampleWindLean(transform.position, maxLeanAngle);
         targetLeanZ += windLeanZ;
 
-        float smooth = (walkersInside.Count > 0 || windLeanZ != 0f) ? leanSmoothing : returnSpeed;
+        bool inWind = windLeanZ != 0f;
+        if (inWind && !wasInWind)
+        {
+            AmbientGustFeel.KickTuftBits(transform.position);
+        }
+
+        wasInWind = inWind;
+
+        float smooth = (walkersInside.Count > 0 || inWind) ? leanSmoothing : returnSpeed;
         currentLeanZ = Mathf.Lerp(currentLeanZ, targetLeanZ, smooth * Time.deltaTime);
         transform.rotation = Quaternion.Euler(0f, 0f, currentLeanZ);
     }
