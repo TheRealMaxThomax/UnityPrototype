@@ -1,0 +1,23 @@
+# Cline ignore — keep Cline from scanning Unity's giant generated folders.
+# Mirrors the important bits of .gitignore (not a full copy).
+
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Visual Studio / IDE caches
+.vs/
+.gradle/
+ExportedObj/
+.consulo/
+
+# Large Unity-generated captures/recordings
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# VCS internals — never scan git history
+.git/

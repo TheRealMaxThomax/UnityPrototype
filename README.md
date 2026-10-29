@@ -20,7 +20,7 @@ Full design — mechanics, systems, architecture, and open decisions — lives i
 
 ## AI collaboration
 
-This project is developed with AI pairing (Cursor). Project-specific rules for how the agent should behave (editor ownership boundaries, coding style, script architecture, shipping discipline) live in `.cursor/rules/`.
+This project is developed with AI pairing (Cline, previously Cursor). Project-specific rules for how the agent should behave (editor ownership boundaries, coding style, script architecture, shipping discipline) live in `.clinerules/`. The older Cursor versions are kept in `.cursor/rules/` for reference only — edit the `.clinerules/` copies.
 
 ## Project structure
 
