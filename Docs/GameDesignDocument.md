@@ -4,7 +4,7 @@
 
 ## 1. Pitch
 
-Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as the ghost of a betrayed overlord, waking centuries later in your ruined castle. Five humans the world still calls “heroes” once raided you, killed you, stole your **Summoner’s Staff**, and enslaved your fiblets; their bloodlines still hold that power. Without the staff you are a shell of your former self — you can still call a few fiblets and grow that remnant power — while you dodge, parry, and eventually take revenge and reclaim the staff. Full premise: `Docs/GAME_LORE.md`. Tone/lore inspiration: Elden Ring (environmental storytelling, minimal dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (base upgrades / return-to-hub loop — **not** forced day/night pressure), Hollow Knight (currency + rare relic progression economy).
+Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as a **Summoner** — the ghost of a maker reborn — who once forged **five living cores and five rings** to create and command the **Fiblets**, elemental servants with names and personalities. Five **heroes** killed you and each stole a ring, enslaving the Fiblets, while the five cores were hidden in the wild and corrupt the beasts that found them. Years later an escaped Stone Fiblet returns your stolen ring and wakes you. Reclaim the five rings, recover the five wild cores, and rebuild your ruined castle — all while dodge, parry, and command an army of **named, persistent Fiblets** you can grow attached to. Full premise: `Docs/GAME_LORE.md`. Tone/lore inspiration: Elden Ring (environmental storytelling, short resident dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (castle restoration / return-to-hub loop — **not** a clock or forced day/night), Hollow Knight (currency + relic economy).
 
 Solo developer project. **Scope discipline is a first-class design constraint**, not an afterthought — see Section 9.
 
@@ -30,12 +30,12 @@ Solo developer project. **Scope discipline is a first-class design constraint**,
 
 ### 3.2 Power Forms (progression gates the player's own combat kit)
 
-Exact creature/theme for the player character is still undecided in detail — see Section 11. **Lean (2026-07-21):** small figure that gains visible armour across the 3 stages (helmet → pants+shield → full torso set). **Colour (locked 2026-10-13):** muted wraith purple body (`#594680`); later helmet/armour from cool grey; loud hero `#884dff` for summon / absorb / Staff — `COLOUR_PALETTE.md`. The 3-stage capability-gated structure below holds regardless; "Ghost/Humanoid/Knight" remain placeholder labels for the stages, not a locked-in creature name.
+Exact creature/theme for the player character is still undecided in detail — see Section 11. **Lean (2026-07-21):** small figure that gains visible armour across the 3 stages (helmet → pants+shield → full torso set). **Colour (locked 2026-10-13):** muted wraith purple body (`#594680`); later helmet/armour from cool grey; loud hero `#884dff` for summon / ring / core — `COLOUR_PALETTE.md`. The 3-stage capability-gated structure below holds regardless; "Ghost/Humanoid/Knight" remain placeholder labels for the stages, not a locked-in creature name.
 
 | Form | Unlock point | Capabilities |
 |---|---|---|
 | **Stage 1** (start) | Game start | Dodge only. Fully defensive — no offensive player actions. |
-| **Stage 2** | **After Area 1’s Fire slaver** (lean 2026-10-09): forge drops the **Master Shield** → parry (+ Stage 2 stun). **Code parry still Phase 5** (Section 9). Story: `GAME_LORE.md`. | Dodge + Parry + Stun. Adds a counter-offensive option. |
+| **Stage 2** | **After Area 1’s Fire ring bearer** (lean 2026-10-09): forge drops the **Master Shield** → parry (+ Stage 2 stun). **Code parry still Phase 5** (Section 9). Story: `GAME_LORE.md`. | Dodge + Parry + Stun. Adds a counter-offensive option. |
 | **Stage 3** (final form) | TBD — likely after Area 3 or 4 boss | Dodge + Parry + Stun + one offensive ability (candidates below, not finalized). |
 
 **Knight offensive ability candidates (pick one, don't build all):**
@@ -67,7 +67,7 @@ Exact creature/theme for the player character is still undecided in detail — s
 
 ### 4.1 The Rule of 5
 - 5 areas, 5 minions types, 5 main bosses, 5 mid-bosses, max party size 25 (5 per type at full symmetry, though any distribution is allowed).
-- Minion-type unlock **revised 2026-10-09** — see **Unlock / area order** below (**absorb** that type; Stone at start from the escaped opener). Story: `GAME_LORE.md`.
+- Minion-type unlock **revised 2026-10-30** — see **Unlock / area order** below (**recover a ring** to summon that type; Stone at start from the escaped opener). Story: `GAME_LORE.md`.
 
 ### 4.2 Minion Types (working list — abilities/names not final)
 
@@ -79,15 +79,15 @@ Exact creature/theme for the player character is still undecided in detail — s
 | Lightning | Chain damage | Ricochets to nearby enemies (chain count scales with upgrade level) | TBD |
 | Nature | Sustain | **Charged special** lifesteal (on that special’s hits — **not** every basic peck). Early unlock is fine if it stays special-gated; passive swarm lifesteal would fight the expendable pillar. | TBD |
 
-**Unlock / area order (revised 2026-10-09):** story seats / why = `GAME_LORE.md`. Play rules:
-- **You only summon a type after you have absorbed it.** Capacity caps *how many*.
-- **Opening = Stone absorb** (escaped the **last** boss’s mines). Area 1 is the **Stone land** (core leak, goat mid-boss example). You have Stone from the start. The Stone **slaver is not here** — he is the **final** boss in the **rich capital**.
-- **Shape of Areas 1–4:** walk the **warped land of the type you already have** (mid-boss = that land’s **Type Essence core**). The **main boss at the end sits in a different environment**. Beat them → **absorb the next type**. Die before a slaver kill = no absorb.
-  - **Area 1:** Stone country → goat/core → **fiery forge**, **Fire slaver**, absorb Fire, **Master Shield** (parry later; one-off). Stone-only until that kill.
-  - **Area 3 end = Lightning slaver** (locked 2026-10-09). Extra reward **lean** (pick one later): a **tech item**, and/or a **teleporter / map-access** tool (hub Lightning-pad shortcut, Section 11). Not a second shield.
-  - **Area 2 vs 4 lean (2026-10-09):** **Nature slaver at end of Area 2** → Area 3 is **Nature land** ending in the **Lightning** seat. **Ice usurper = Area 4** (mountains). Swap if lifesteal is ever made a **passive on basics**.
-  - **End of Area 4** = absorb the **last** type (Ice on this lean).
-- **Area 5:** last type’s **core**, then the **rich capital**: Stone slaver / **leader**, remaining Stones, **Staff**. No sixth type.
+**Unlock / area order (revised 2026-10-30):** story seats / why = `GAME_LORE.md`. Play rules:
+- **Ring = summon; core = power.** You can **summon a type once you hold its ring**. Summoning without the core is possible but at **reduced potential**: until you recover the **core**, that type fights with **basic attacks only — no Ult (charged special) and no upgrade tree**. Recovering the **core** unlocks the type's **Ult** (its charged special) **and** its **upgrade tree** (ranks 1–4 + rank-5 relic). The **ring contains** the core's power, so a core can't be recovered/contained without a ring (why the cores stayed wild).
+- **Opening = Stone ring returned** (a freed Stone Fiblet brings back the lost Stone ring). Area 1 is the **Stone land** (core leak, goat mid-boss example). You have Stone from the start. The Stone **ring bearer is not here** — they are the **final** boss in the **rich capital** (ringless since the start, dangerous via wealth + allies).
+- **Shape of Areas 1–4:** walk the **warped land of the type you already have** (mid-boss = that land’s **core**). The **main boss at the end sits in a different environment**. Beat the ring bearer → **claim the next ring**. Die before that kill = no next ring.
+  - **Area 1:** Stone country → goat/core → **fiery forge**, **Fire ring bearer**, claim Fire ring, **Master Shield** (parry later; one-off). Stone-only until that kill.
+  - **Area 3 end = Lightning ring bearer** (locked 2026-10-09, name updated 2026-10-30). Extra reward **lean** (pick one later): a **tech item**, and/or a **teleporter / map-access** tool (hub Lightning-pad shortcut, Section 11). Not a second shield.
+  - **Area 2 vs 4 lean (2026-10-09):** **Nature ring bearer at end of Area 2** → Area 3 is **Nature land** ending in the **Lightning** seat. **Ice usurper = Area 4** (mountains). Swap if lifesteal is ever made a **passive on basics**.
+  - **End of Area 4** = claim the **last** ring (Ice on this lean).
+- **Area 5:** last type’s **core**, then the **rich capital**: the **Stone ring bearer** / leader, remaining Stones. No sixth type.
 - Pillar 3: gates use types you already have. Wild land colours follow **cores** (`COLOUR_PALETTE.md`), not necessarily the forge at the far end.
 
 **Minion art (locked 2026-07-25):** all five minion types share the **same base sprite sheet / silhouette / Idle+Walk set** — differentiated by **type colour** (and later, optionally, small extras like different horns). Same Animator layout / slice sizes across types. Keeps animation and outline-shader work shared; new types are mostly recolour + data.
@@ -123,8 +123,8 @@ All minions share the same basic attack; the special move is what differentiates
 - Global minion upgrades also exist (all minions get more HP, base damage, move speed, etc.) via base upgrades — stacks with per-type levels.
 
 ### 4.4 Minion Death & Recruitment
-- **First unlock of a type:** **absorb** (Section 4.2 / `GAME_LORE.md`). Stone = opening escapee. Later types = those slavers’ fiblets let you absorb them on that kill. Not purchased at base, not the mid-boss, not the core.
-- **Replacements / capacity:** once a type is absorbed, dead field fiblets are lost until you **summon more** at the hub. You are still weak — **only so many at a time**; capacity upgrades = power growing back (cost TBD). Hub tops up / raises the cap — it does **not** grant a type you haven’t absorbed.
+- **First unlock of a type = its ring** (Section 4.2 / `GAME_LORE.md`). Stone = the ring the opening Fiblet returned. Later types = claim that ring bearer's ring on victory. Not purchased at base, not the mid-boss, not the core (the **core** is the *power* unlock, separate).
+- **Replacements / capacity:** once you hold a ring, dead field fiblets are lost until you **summon more** at the hub (cost TBD). You are still weak — **only so many at a time**; capacity upgrades = power growing back. Hub tops up / raises the cap — it does **not** grant a type whose ring you don't hold.
 - This makes the recall (right-click) mechanic meaningfully risky/valuable — losing minions has a real cost.
 - **On the unified defeat/forced-return event (Section 7):** any minions still alive at that moment are auto-recalled safely back to base along with the player — only Essence held at the time is at risk (Section 7), and only minions that had already died in combat *before* that moment are lost. Being forced back by bad timing should never itself cost you minions; only losing them in a fight does.
 
@@ -133,7 +133,7 @@ All minions share the same basic attack; the special move is what differentiates
 - Point-and-click targeting for minions; player must reposition minions away from incoming AoE telegraphs to avoid losses, or recall them into a tight defensive formation.
 - Enemies also directly threaten the player, independent of minions — player must simultaneously manage minion positioning and their own dodging/parrying.
 - Tab-cycling minion types applies in combat too, enabling "combat puzzles" (e.g., a boss arena requires routing 5 fire minions to a specific object mid-fight to progress the encounter).
-- Bosses: 5 main bosses (the five bloodlines; Area 5 = **leader** + Staff; new fiblet type on kill except Area 5) + 5 mid-bosses (this land’s Type Essence wildlife; relic on kill — Section 4.2). Both stay dead once defeated.
+- Bosses: 5 main bosses (the five ring-bearing families; Area 5 = the **Stone bearer** who lost their ring at the start; a new ring on kill except Area 5) + 5 mid-bosses (this land’s core-corrupted beast; the **core** on kill — Section 4.2). Both stay dead once defeated.
 
 ### 5.1 Health model
 - **One shared underlying health system for every actor** (player, minions, regular enemies, bosses) — a plain numeric current/max HP value with a damage method, not per-actor-type health logic. What differs is purely *display*, not data:
@@ -176,7 +176,7 @@ Two-tier resource economy (Hollow Knight-inspired, reskinned to fit the story), 
 1. **Essence** — common (white) currency. Fragments of leaked magic (your power in the land). Dropped by killing enemies and breaking warped environment objects. **How much** tracks how much that creature soaked from a core (lean — numbers TBD): a starting Rat barely drew any → small drop; later elites more; the mid-boss is sitting on the core so it is the outlier (and drops the **Type Essence core** itself, Section 4.2). Buys frequent upgrades: per-type ranks 1–4, global minion buffs, player HP. Auto-collected on pickup.
 2. **Type Essence** (Stone / Fire / Ice / Lightning / Nature Essence) — that land’s **core**, own sprites. Recovered when you beat the mid-boss **bound to it** (Section 4.2 / 4.3 / `GAME_LORE.md`). Returned to a matching **base shrine** to unlock that type’s upgrade tree. Not the same item as white Essence.
 3. **Other Relics** — rare, named, hand-placed (hidden nooks, optional paths, tougher elites, etc.). Gate capstones (e.g. per-type **rank 5**) and form-specific upgrades. Descriptions double as lore delivery.
-4. **Summoner’s Staff** — unique. Stolen in the original raid; held by the **Area 5 leader**. **Reward for beating the final boss.** Not a Type Essence. What it does *mechanically after that last fight* (ending beat / extra cap / NG+) is not designed yet — during the game, party-size growth is remnant summoning without the staff (Section 4.4 / `GAME_LORE.md`).
+4. **The five Rings** — unique. Forged channels that summon + command one Fiblet type each; one stolen by each of the five heroes (the **ring bearers**). Recovering a ring unlocks that type's summoning. The final Stone bearer lost theirs at the start — completing the set of five rings + cores is the endgame (`GAME_LORE.md` §4 / §8). What happens *mechanically after* the last fight (ending beat / extra cap / NG+) is not designed yet (Section 4.4).
 
 Other notes:
 - No inventory/chest UI — everything is either auto-collected (Essence) or a fixed narrative pickup (Relics / Type Essence).
@@ -199,9 +199,9 @@ Other notes:
 
 **Full working premise, names, route story, and still-open lore questions:** `Docs/GAME_LORE.md`. Do not duplicate the bible here.
 
-**In play (locked 2026-10-09):** the *player* starts knowing nothing; the *character* remembers. Drip via relic/item text + environment only. No opening recap, no dialogue trees, no VO, minimal-to-no cutscenes.
+**In play (locked 2026-10-09, revised 2026-10-30):** the *player* starts knowing nothing; the *character* (the Summoner) remembers. Drip via relic/item text + environment + a small cast of castle residents giving short conversations (not dialogue trees). No opening recap, minimal-to-no cutscenes.
 
-- **Opening beat (lean):** wrecked throne, statue of your former self; a Stone fiblet from the **final boss’s mines** lets itself be **absorbed** → you wake as a ghost and can summon Stone. Placement + later relic text, not a cutscene. Player creature/theme still open (Section 3.2 / 11).
+- **Opening beat (lean 2026-10-30):** the Stone and Ice ring bearers war over goblin-mountain deposits; the Stone ring is knocked loose, a freed Stone Fiblet returns it to your corpse and **awakens your ghost**. Placement + later relic text, not a cutscene. Player creature/theme still open (Section 3.2 / 11).
 - Relic descriptions double as lore delivery (Section 6 / 10).
 
 ## 9. Scope Strategy (solo-dev reality check)
@@ -212,7 +212,7 @@ This design combines a lot of independently complex systems: minion RTS-lite con
 1. [x] **Vertical slice (do this first):** WASD player (Stage 1 form only), 1 minion type (Stone — simplest kit), left-click send/attack, right-click recall (run-back), 1 small hand-built area, 1 simple enemy type, no day/night, no base upgrades, no boss yet. Goal: prove the command-and-recall loop is fun.
 1.5. [x] **First-pass character art + walk animation:** hand-drawn Player / Stone / Rat sprites in Aseprite + Idle/Walk Animator plumbing. Temporary learning art — expect to remake later. **Env tiles:** custom over time (locked 2026-10-06, §11 / §12) — packs are leftover filler on the hub until replaced. Goal: characters read as characters, not placeholder squares, before combat depth.
 2. [ ] **Combat depth pass:** add basic enemy AI with telegraphed attacks, player dodge, and minion death/loss. Implement locked actor-collision feel (Section 12) and combat presentation (Section 5.2): flash + hit FX, fade-on-damage enemy bars, overlay specials; no per-direction attack sheets. **Partial / playable:** Rat + Stone combat kit, death feel, hearts HUD, You Died stub, **dodge**, **combat SFX**, **damage numbers**, **hold-to-reveal HP bars** (Left Shift). Telegraphs wait for first special-attack enemy (Area 1+). **Full defeat→base after Main Hub exists.** Tab type-select when second minion type arrives. *Deferred:* minion special charge `4/10` text; Audio Mixer master + volume sliders; You Died / UI SFX.
-3. [ ] **Main Hub + Area 1:** hub → **Stone land** (goat / Stone core) → **fiery forge**, Fire slaver, **Fire absorb** + **Master Shield** (parry later). Stone-only until that kill. Hub summon = Stone replacements + first capacity upgrade. Telegraphs with first elite/special enemy. *Real level geometry → reconsider NavMeshPlus (Section 12) if minions stick.*
+3. [ ] **Main Hub + Area 1:** hub → **Stone land** (goat / Stone core) → **fiery forge**, Fire ring bearer, **claim Fire ring** + **Master Shield** (parry later). Stone-only until that kill. Hub summon = Stone replacements + first capacity upgrade. Telegraphs with first elite/special enemy. *Real level geometry → reconsider NavMeshPlus (Section 12) if minions stick.*
 4. [ ] **Area 2 + Tab:** enter Fire land with Fire already unlocked; Tab type-select around here. *(Forced day/night pressure dropped — see Section 7.)*
 5. [ ] **Player form 2 (Stage 2):** parry/stun added once combat depth from steps 2–4 is proven fun.
 6. [ ] **Repeat 3–4 pattern for Areas 3–5**, adding remaining minion types, Stage 3 form, and final offensive ability.
@@ -240,12 +240,12 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 
 **Story still-open list** (what you fled, courier fates, realm name, etc.): `Docs/GAME_LORE.md` §10 — don’t invent those in code. Gameplay forks stay here.
 
-- [x] **World layout — castle-centred radial** — **locked 2026-07-28:** castle hub is the **geographic centre**; Areas 1–5 sit around it and interconnect back home. **Not** a courtyard with five obvious locked doors. Early: **one clear exit** into Area 1; other area approaches are discovered over time. **Global north stays consistent** across scene loads (no 180° camera flips so “explore is always up”). Shortcuts home are core level design. Example leans (not locked content): Stone gate (e.g. ~5 Stones smash a cave wall into the castle); inert castle device + matching Lightning-area pad powered by many Lightning minions → two-way **teleporter** to hub — **natural grant point = Area 3 Lightning absorb** (Section 4.2), vs a generic tech relic; pick when that area is built. Macro-sketch connections before painting full areas.
+- [x] **World layout — castle-centred radial** — **locked 2026-07-28:** castle hub is the **geographic centre**; Areas 1–5 sit around it and interconnect back home. **Not** a courtyard with five obvious locked doors. Early: **one clear exit** into Area 1; other area approaches are discovered over time. **Global north stays consistent** across scene loads (no 180° camera flips so “explore is always up”). Shortcuts home are core level design. Example leans (not locked content): Stone gate (e.g. ~5 Stones smash a cave wall into the castle); inert castle device + matching Lightning-area pad powered by many Lightning minions → two-way **teleporter** to hub — **natural grant point = Area 3 Lightning ring** (Section 4.2), vs a generic tech relic; pick when that area is built. Macro-sketch connections before painting full areas.
 - [x] **Forced day/night pressure** — **dropped 2026-07-28** (Section 7): no timer, no night enemy buff, no forced return / forced rest. Hub pull = recruitment + upgrades + defeat→hub. Optional cosmetic day/night ambience later only.
 - [x] **Multi-height elevation (sorting + collision + combat)** — **locked 2026-07-28 / tech locked 2026-08-02 / v2 playable 2026-10-11:** discrete **elevation** (0 = low, 1 = up stairs). Dual cliff walls per actor physics layer. Stairs/zones write elev; scene exits / teleporters later set **arrival** elev (not a global saved height). **v2:** per-actor elev on fighters (`ActorElevation` on Player/Stone/Rat); **combat/aggro same elevation** via `ElevationRules`. **Target Lock cross-height (2026-10-11):** minion keeps locked enemy and moves toward it but **no damage/special** until heights match (pathfinding to stairs deferred). `Docs/MAP_DESIGN.md`, `Docs/NAMING_CANON.md`.
 - [ ] Final Knight-form offensive ability (Rally vs. Ground Slam vs. Minion Shotgun vs. other).
-- [x] **Stage 2 unlock (story)** — **lean 2026-10-09** (Section 3.2 / `GAME_LORE.md`): Area 1 **Fire slaver** (forge) drops **Master Shield** → parry. **Build parry still Phase 5**.
-- [x] **Don’t clone the shield** — **lean 2026-10-09:** five identical “boss drops a player toy” beats would feel samey. Absorb / core / staff already differ by role. Extra per-slaver kit only if a later area *needs* one.
+- [x] **Stage 2 unlock (story)** — **lean 2026-10-09** (Section 3.2 / `GAME_LORE.md`): Area 1 **Fire ring bearer** (forge) drops **Master Shield** → parry. **Build parry still Phase 5**.
+- [x] **Don’t clone the shield** — **lean 2026-10-09:** five identical “boss drops a player toy” beats would feel samey. Ring / core / sanctuary already differ by role. Extra per-bearer kit only if a later area *needs* one.
 - [x] Special-move trigger — **resolved 2026-07-24** (Section 4.2): per-minion basic-hit charge (default 10 hits), type-coloured ready glow, **`F`** fires all ready (or Tab-narrowed type only). Must have a combat target. Not auto-fire. Area gates stay separate from special charge.
 - [x] Stone special move — **resolved 2026-07-24 / through C2 2026-07-25** (Section 4.2): full Stone special package **A→C2 playable** (including landing slam FX).
 - [x] Minion shared sprite sheet — **locked 2026-07-25** (Section 4.2 / §12): all five types same base sheet/anim; differentiate by colour (optional horns later).
@@ -253,7 +253,7 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] **Special status stacking** (Fire burn, Ice slow, Stone stun, etc.): refresh duration on re-apply vs allow stacking intensity/ticks. Undecided — charge gate soft-limits spam either way. Pick before Fire/Ice specials ship; doesn’t block Stone stun v1 (use refresh-on-reapply as the temporary default if a second Stone hits the same target).
 - [x] **Stun vs basic attack cooldown** — **resolved 2026-07-25:** pause enemy basic attack cooldown while stunned (remaining wait freezes; does not full-reset). If already ready before stun, still ready after. Implemented in `EnemyCombat`.
 - [ ] Area-gate interaction presentation (how Stone/Fire/Ice etc. actually work a wall/vine/water — e.g. custom anim vs other) — **not** the combat special; exact feel TBD when gates are built.
-- [x] **Minion-type unlock** — **revised 2026-10-09** (Section 4.2): **absorb**. Stone at start. Area 1 end = **Fire**. **Lean:** Area 2 end = **Nature**, Area 3 = Nature land → **Lightning**, Area 4 end = **Ice** (mountains). Area 5 = last core, then Stone **capital**. Nature lifesteal = **special only**. Story seats: `GAME_LORE.md`.
+- [x] **Minion-type unlock** — **revised 2026-10-30** (Section 4.2): **recover the ring** to summon (core = full power). Stone at start (returned ring). Area 1 end = **Fire**. **Lean:** Area 2 end = **Nature**, Area 3 = Nature land → **Lightning**, Area 4 end = **Ice** (mountains). Area 5 = last core, then Stone **capital**. Nature lifesteal = **special only**. Story seats: `GAME_LORE.md`.
 - [x] **Per-type upgrade economy** — **lean 2026-07-26 / drop locked 2026-10-08** (Section 4.3 / 6): combat special from type unlock. **Type Essence drops from that land’s mid-boss.** Ranks **1–4** = white Essence (rising cost). Rank **5** = harder Relic / metroidvania gate (**lean B**; optional extra boss = C only if time later).
 - [x] **Base shrine presentation** — **locked 2026-07-26** (Section 6): side-hall **broken stone pedestals** → glow type ready-colour + floating Type Essence when restored. Shrine/totem sprites are custom env art (draw when replacing hub tiles). Cores / soak story: `GAME_LORE.md`.
 - [x] **Environment tiles — custom over time** — **locked 2026-10-06** (Section 12 / `MAP_DESIGN.md` §8): Max draws tiles and props in Aseprite as the map needs them (same 16px grid + master palette). **Do not** buy further env packs for this project or paint new cells from ElvGames / Kenney once a custom replacement exists. **Hub now:** keep the current painted layout; replace already-placed pack tiles with custom versions; add new custom tiles when something is missing (taller door, shrine totem, oversized boulder, etc.). Pack PNGs stay in the project only as a temporary stand-in so the map isn’t lost mid-swap. Phase 3 / Area 1 can still show leftover pack cells until those rooms are redrawn. Do not freeze gameplay until a complete tileset exists.
@@ -263,12 +263,12 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
   - **`_Core`** (mid-boss scene / arena) — busiest; that land’s **peak** colour (`COLOUR_PALETTE.md`); small + big motes.
   - Boss-arena art goes with it: peak colour **leaking onto objects / the mid-boss** (core essence spreading). Max’s call: loud motes won’t fight combat readability — hit sparks get custom red/yellow-shade sprites that read on any backdrop.
   - Ambient only — white Essence **pickups** stay white and must read clearly different from motes (Section 6).
-- [ ] Minion **summon** cost/mechanism at base (Essence per fiblet? capped by max capacity only?) — replacements after deaths; first unlock is **absorb** (above). Lore frame: remnant summoning without the Staff (`GAME_LORE.md`).
+- [ ] Minion **summon** cost/mechanism at base (Essence per fiblet? capped by max capacity only?) — replacements after deaths; first unlock is **holding that type's ring** (Section 4.2). Summoning without the **core** is possible but at reduced potential (ring = summon, core = power). Lore frame: `GAME_LORE.md` §4.
 - [ ] Exact area-gate thresholds (5 stone / 10 fire / 15 ice were rough examples).
-- [ ] **Chained labour vs combat** — scenery/NPCs in the slaver arena (you don’t kill “your” Fire fiblets) vs forced to fight you until the slaver dies? Affects Area 1 main-boss scripting. Unlock still only on slaver kill. Story: `GAME_LORE.md` §7.
-- [ ] **Staff after the last fight** — story lean: reclaiming it **opens the way home** (`GAME_LORE.md` §5). Not a sixth combat kit, and **not** a playable second world in this game. Extra party size / NG+ / ending cinematic still TBD.
+- [ ] **Chained labour vs combat** — scenery/NPCs in the ring-bearer arena (you don’t kill “your” Fire fiblets) vs forced to fight you until the bearer dies? Affects Area 1 main-boss scripting. Unlock still only on that bearer kill. Story: `GAME_LORE.md` §5.
+- [ ] **Final Stone bearer's kit after losing the ring** — story lean (`GAME_LORE.md` §8): no supernatural power, dangerous via wealth + gear + allies + swordsmanship. Extra party size / NG+ / ending cinematic still TBD.
 - [ ] **White Essence drop amounts** — lore says they track soak (Rat tiny, elite more, mid-boss outlier). Exact numbers TBD in playtests; don’t invent a second loot table.
-- [ ] Names/theme/setting specifics — castle, overlord, five original “heroes,” Relic copy, **the realm’s proper name**. Working names in `GAME_LORE.md` / `NAMING_CANON.md`. **Fiblets** / **Summoner’s Staff** / **Earth** / **the other realm**. Code stays `Minion`. Low priority until content pass.
+- [ ] Names/theme/setting specifics — castle, the Summoner, five original “heroes” + modern families, Relic copy, resident names. Working names in `GAME_LORE.md` / `NAMING_CANON.md`. **Fiblets** / **the five rings + cores** / **Essence** / **Sanctuary**. Code stays `Minion`. Low priority until content pass.
 - [ ] **Core presentation** — Type Essence relic = the land’s core. How it looks in the mid-boss arena vs floating on the hub shrine (Section 6 already has shrine glow + float). Draw when hub/Area 1 needs it.
 - [ ] Optional future "Hardcore" difficulty mode (permanent Essence loss + harsher combat — same systems, tougher parameters) — big IF, way in the future, not for initial release. *(Old “harsher night” wording retired with forced night.)*
 - [ ] Player character's exact creature/theme — see Section 3.2. **Lean (2026-07-21):** small armoured figure whose Stage 1/2/3 forms add visible armour (helmet → pants+shield → torso completes the set). **Hues locked 2026-10-13** (`COLOUR_PALETTE.md`): muted wraith purple `#594680`; helmet/armour cool grey; hero `#884dff`. Doesn't block architecture.
@@ -281,6 +281,54 @@ This doesn't reduce what ships (still 5 minion types × 5 levels, 10 bosses, 5 g
 - [ ] **Ranged parry reflect** — lean: **not** in base Stage 2 parry; unlock later as an upgrade that lets successful parries return projectiles at the attacker. Log only; don’t design/build yet.
 - [ ] **Parry active window** — lean **~0.08s** start (tighter than dodge’s 0.12s i-frames; try **0.06** if 0.08 feels too safe). Yellow `!` + commit flash do the fairness work. Not built (Stage 2).
 - [x] **Stage 1 dodge** — locked + **playable** (2026-07-26). See §3.3. Defaults after feel tune: **3 tiles / 0.14s dash / 0.12s i-frames / 1.5s CD**.
+
+### Command Circle (Reach)
+
+Core design to keep the **player** (not just minions) in every fight, so dodge / parry / stun actually matter. Best understood as one spatial rule: **minions can only act within a radius anchored on the player.** *Lore (`GAME_LORE.md` §5): the circle is the **Summoner's command authority** — a ghost regaining power, so Reach = how far the player's command can still be heard (free under the player; forcibly commanded by the stolen rings).* Everything below follows from that.
+
+**Locked rules:**
+
+1. **Reach circle (leash).** A circle centred on the player (a `MinionCommandCircle` orchestrator; feel split stays one-script-one-job). In-world this is the Summoner's *command reach*, not a cage — minions are **free under the player**, **forcibly commanded by the heroes' stolen rings** (`GAME_LORE.md` §5). Minions cannot effectively act past the rim. Radius grows via a **Reach** upgrade (below).
+2. **Radial clamping of command destinations.** A click beyond the circle converts to the **point on the rim along the line player→click** (`player + normalize(click - player) * radius`). Minions travel as far as possible *in the clicked direction*. No "walks to an arbitrary rim spot"; no silent failed command — the minion visibly heads to the edge point.
+3. **Cursor states (custom cursor).** Outside the circle the cursor is **always faded/dimmed** (regardless of what's under it). Inside the circle it switches between **normal** (empty ground) and **hover-targetable** (over a commandable thing — enemy / gate / destructible). The faded-outside state teaches reach without a tutorial; the hover state confirms a thing is actually reachable. Snap the visual at the rim, don't ease — no input-lag feel. The existing Target-Lock outline (`TargetLockOutlineFeel`) stays a *separate* "committed target" signal.
+4. **Out-of-reach target → instant drop.** A minion chasing/pressing an enemy that's outside the circle (can't close the gap) **drops that target immediately** and falls back to idle/follow — no long timer. Feeds a minion-local "out of range" glow/flash (feel pass). Add a short **~1s don't-re-aggro-the-same-unreachable-target** debounce so it doesn't re-lock and re-press the wall every frame.
+5. **Left-behind minion → grace timer + sprint-back.** When the *player* moves the circle away, a minion now outside it gets a **couple seconds** of grace (player may come back), then sprints back to the rim/player with a **speed boost + sprint animation** (animation optional early — ship the boost, add the sprite later). Straight-line return may look bad around walls/cliffs — revisit together with the already-planned **pathfinding (NavMeshPlus)** ticket.
+6. **Specials gated on in-circle, never interrupted once running.** Activation requires the attack target inside the circle; a *running* special finishes even if the player moves the circle away (`SetMovementSuppressed` path), then the leash resumes.
+7. **Return behaviour replaces the idle timer.** Drop `MinionController.idleReturnTimeout`. A commanded minion holds position **as long as that spot stays inside the circle**; when the circle moves past it, rule 5 kicks in. Leash = the return mechanism (spatially obvious, not time-based).
+8. **Auto-aggro (Sweep) obeyed by the circle.** Sweep minions still pick the nearest enemy in `aggroRange`, but can't act past the rim (rule 4 governs unreachable targets).
+9. **Elevation stays separate.** The circle governs *horizontal* reach only; reachability still obeys the existing `ElevationRules` / high-low layers. Don't collapse elevation into a pure 2D distance check.
+10. **Legibility.** Idle = subtle/thin ring (always visible); combat = brighter/more visible; command-denied = echo/flash at the clamped destination + minion-local out-of-range glow; Reach upgrade = outward shockwave so the new radius is *felt*. Brainstorm exact VFX later.
+
+**Lean (not locked):**
+
+- **Reach upgrade progression** — roughly **5 steps** (start at 1; some later steps gate reach-spots; final step still small enough the player stays in fighting distance). **Exact radii/tile counts = tune in playtest, do not invent numbers now.**
+- **Minion-only reach gating (metroidvania).** An interactable (gate / lever / destructible) the **player can't physically reach** (wall/gap/ledge via the existing elevation/depth system) but which **sits within the circle's reach** → soft-locked until the player's Reach is big enough. Emergent (no "needs upgrade 3" scripting — distance does the work). Park a few of these so Reach is a *key* for exploration; don't make every upgrade a single key.
+- **Unleash (release the leash).** Charged by **kills while un-hit**; **any player damage resets the meter** (hard, earned). Positioned as a **bonus, not a requirement** — a full reset is fair tension, not a punishment, because the player is never required to fill it. **Parry bonus (once Stage 2 / Master Shield parry ships):** a successful parry grants extra meter — coherent, since a parry *is* a perfect read. (Only **Yellow `!`** attacks are parryable at all — Red `!` is dodge-only per §11 — so this needs no extra "which ! counts" branch.) On full: circle removes/expands wildly, all fiblets get a **speed + attack speed boost** (~10s), player radiates/glows, circle visually expands or shatters. *Risk flagged:* a full-reset-on-damage meter may never fire during AoE-heavy boss fights — if so, *lean* toward partial-decay ("−50% on damage") rather than full reset. **Deferred** until the circle ships and there's real combat pacing to hook the meter into. Trigger/numbers TBD in playtest.
+
+**Still open (do not invent in implementation):**
+
+- Whether Reach is real lore (summoner's will extends this far) or a plain UI ring — affects upgrade copy only.
+- Whether unleash also unbounds *enemy* behavior / player command range — out of scope for v1.
+- **Hover-ready feel:** **lean Tier 1** (soft white/brightness glow on the body sprite when hovered and in-reach — reuses the `DamageFlash`-style body tint). **Fallback Tier 2** (neutral corner-brackets/feet-ring, distinct shape+colour from the Target-Lock full-body outline) if Tier 1 reads too weak in playtest. Final pick after a quick feel test.
+
+### Right-click tap vs. hold (replaces "huddle")
+
+**Tap** right-click = **recall** (drop fight, run to the player, follow). **Hold** right-click (~0.2s threshold) = **peel to cursor** — drop the fight, run to the *cursor position* (clamped to Reach), and **hold that tile without auto-engaging**. This is the panic **AoE-escape** verb. Uses the existing `SendToPosition(allowAutoAggro:false)` semantics (already means "go here, don't chase"). On arrival they must **not** auto-engage. Obeys Reach (cursor outside → rim). React to the telegraph (`!`), not the impact. Two tunables to nail in playtest: the hold threshold (~0.2s), and whether recall movement starts immediately and *corrects* to cursor-peel once hold confirms (avoid adding latency to a defensive move).
+
+### New direction (2026-10-30 — lean, not fully locked)
+
+The following were brainstormed on mobile and are the current direction, captured here as **leans** so they're not lost. Details may still shift. (Full story: `GAME_LORE.md`.)
+
+- **Five rings + five cores** (replaces the Summoner's Staff): ring = summons/commands a type (basic attacks only); core = its **power** — recovering it unlocks the type's **Ult** (charged special) + **upgrade tree**; essence = fuel; sanctuary = houses the core. Route: get ring → summon type → find core → beat corrupted mid-boss → recover core → unlock Ult/upgrades → restore sanctuary → next ring bearer.
+- **Persistent Fiblets:** named individuals with per-Fiblet stats tracked from the start (damage, kills, bosses, rescues, death). **Hats** = one-of-each, crafted from enemy material + Essence, cosmetic only, auto-return to storage on death. **Ranks** Newborn → Veteran → Legendary: rare, accomplishment-gated (Veteran = survive mid-boss; Legendary = + ring-bearer fight), **no stat boosts**, body change = **Essence tail** (short→long, elemental tip), epithets, quiet (Veteran) vs. ceremony (Legendary) promotion, Legendary memorial + hall-of-records page.
+- **Player tools + one upgrade each:** dodge → **Echo Dodge** (perfect-dodge: brief time-slow + cooldown reset + chain); shield/parry → **Mirror Parry** (reflect projectiles); knife → **Spirit Sever** (base knife cuts *physical* nets/ropes/traps; upgraded cuts *magical* links). **Fairness lock: mandatory tool upgrades are never random drops.**
+- **Castle restoration (major secondary pillar):** locked/ruined rooms, unlocked by **recruit resident + goblin rebuilds** (Essence + progress from combat kills, one at a time). Type upgrades = core sanctuaries (no NPC); global upgrades = the goblin's **Restoration Workshop**. Residents: goblin (workshop), tailor (costume), chronicler (Hall of Records = bestiary + memorial), explorer (cartography), ring-scholar/witch (Relic Archive = Key / Command / Historical relics), musician (band). Short dialogue only.
+- **Reward structure (hybrid):** ring = summon type + restore soul + upgrade look (ghost→solid→armour→full); core = sanctuary + upgrade tree; major relic = tool; hidden relic = tool upgrade; resident = room/service; enemy material = hat.
+- **Combat depth = enemy variety, not more buttons.** Enemies map to existing verbs (sweep/lock/recall/special/dodge/parry): pack leaders, swarm nests, kidnappers/net-throwers, cleavers (recall windup), bombers, special-reflectors, commanders, burrowers, healers, snipers, fiblet-catchers, armoured brutes. **Mixed groups** create the real decisions. *(Guard Zone + Bastion Seal = dropped.)*
+- **Music band:** discover instruments → band of Fiblets plays layered castle music (cosmetic).
+- **Excursion mood (cosmetic, Phase 7):** roll day/night/rain on castle exit, locked for the trip, no gameplay impact, castle lighting fixed. Thunder deferred.
+
+**Still-open (log, don't invent):** construction progress weighting (flat vs tiered) — playtest; trap-catcher vs grabber-kidnapper (one enemy or two); resident roster/order + which Command Relics ship; Reach lore re-grounding (done above, confirm).
 
 ## 12. Technical Notes (Unity)
 

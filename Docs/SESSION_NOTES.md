@@ -8,7 +8,8 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-24)
 
-- **Lore bible:** `GAME_LORE.md` (GDD §8). Branch `cursor/lore-working-premise-2f81` = backup only.
+- **Big design shift (2026-10-30, lean not locked):** the "Summoner's Staff / another realm / Earth-has-no-magic" premise is **superseded** by **five rings + five cores** in a native dark-fantasy world (see `GAME_LORE.md` rewrite + GDD §11 "New direction"). Lots of new leaned systems: persistent Fiblets (names/hats/ranks/Essence-tail), castle rooms + residents, player tools + upgrades (Echo Dodge / Mirror Parry / Spirit Sever), tap-vs-hold right-click, music band, excursion weather. **Guard Zone dropped.** This is the current direction; details still shifting. Story branch `cursor/lore-working-premise-2f81` = backup only (old premise).
+- **Lore bible:** `GAME_LORE.md` (GDD §8).
 - **Player palette:** wraith muted `#594680` + hero `#884dff` (`COLOUR_PALETTE.md`). Sage cloth retired. Wraith Idle/Walk in.
 - **Camera:** Crop None + notches (default **416×256**; In 320×192; Out 640×352). Grid Snapping **None**. GDD §12.
 - **Map art focus:** **Area 1 outside the main castle entrance** — not interior hub. Remaining: **outer castle walls**, then hub interior.
