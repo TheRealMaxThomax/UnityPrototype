@@ -4,18 +4,21 @@ using UnityEngine.InputSystem;
 // Feel-only: maps the hardware cursor to the Reach state using Cursor.SetCursor. The OS draws the
 // cursor directly, so there is no Canvas/Image to position, no Pixel Perfect Camera snapping, and no
 // "mouse not current" rendering gap — the cursor is always exactly where the OS pointer is.
-//  - Inside Reach over a commandable enemy: swaps to the purple-glow hover cursor.
-//  - Otherwise: the base cursor. (Hardware cursors can't apply a partial alpha, so "dimmed outside
-//    Reach" needs a pre-dimmed art texture — see TODO in the state switch.)
+//  - Outside Reach: the pre-dimmed faded cursor. (Hardware cursors can't apply a partial alpha, so
+//    the dimming is baked into the art.)
+//  - Inside Reach over a commandable enemy: the purple-glow hover cursor.
+//  - Inside Reach otherwise: the base cursor.
 // Hover uses the same enemy mask as MinionCommandManager (copied from it when this script's mask is
 // empty) so the cursor never disagrees with Target Lock.
 // Reads MinionCommandCircle / MinionCommandManager only; never writes gameplay truth.
 public class ReachCursorFeel : MonoBehaviour
 {
-    [Tooltip("Base hardware cursor (cursor_basic_0). Must be imported as a Texture2D with Read/Write.")]
+    [Tooltip("Base hardware cursor (cursor_main_0). Must be imported as a Texture2D with Read/Write.")]
     [SerializeField] private Texture2D defaultCursor;
-    [Tooltip("Purple-glow cursor (cursor_basic_1) over a commandable enemy inside Reach.")]
+    [Tooltip("Purple-glow cursor (cursor_glow_0) over a commandable enemy inside Reach.")]
     [SerializeField] private Texture2D hoverCursor;
+    [Tooltip("Dimmed cursor (cursor_faded_0) shown whenever the mouse is outside Reach. Same Read/Write + Cursor import as the others. Empty = base cursor is used instead.")]
+    [SerializeField] private Texture2D fadedCursor;
     [Tooltip("Offset in px from the texture's top-left to the arrow tip. x right, y DOWN.")]
     [SerializeField] private Vector2 hotspot = new Vector2(2f, 2f);
     [SerializeField] private MinionCommandCircle circle;
@@ -24,7 +27,7 @@ public class ReachCursorFeel : MonoBehaviour
     [Tooltip("Enemies that count as hoverable. Leave empty to copy MinionCommandManager's Enemy Layer Mask.")]
     [SerializeField] private LayerMask enemyLayerMask;
 
-    private bool isHoverState;
+    private Texture2D currentCursor;
 
     private void Awake()
     {
@@ -56,6 +59,7 @@ public class ReachCursorFeel : MonoBehaviour
 
     private void Start()
     {
+        currentCursor = defaultCursor;
         SetCursor(defaultCursor);
     }
 
@@ -70,18 +74,26 @@ public class ReachCursorFeel : MonoBehaviour
     {
         if (defaultCursor == null) return;
 
-        bool hover = false;
+        Texture2D desired = defaultCursor;
 
-        if (Mouse.current != null && circle != null && targetCamera != null && hoverCursor != null)
+        if (Mouse.current != null && circle != null && targetCamera != null)
         {
             Vector2 world = targetCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            hover = circle.IsWithinReach(world) && IsHoveringCommandableEnemy(world);
+
+            if (!circle.IsWithinReach(world))
+            {
+                if (fadedCursor != null) desired = fadedCursor;
+            }
+            else if (hoverCursor != null && IsHoveringCommandableEnemy(world))
+            {
+                desired = hoverCursor;
+            }
         }
 
-        if (hover != isHoverState)
+        if (desired != currentCursor)
         {
-            isHoverState = hover;
-            SetCursor(hover ? hoverCursor : defaultCursor);
+            currentCursor = desired;
+            SetCursor(desired);
         }
     }
 

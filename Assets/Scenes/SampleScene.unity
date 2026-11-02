@@ -11419,9 +11419,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a08bc4f32a1fbe845a4c142fa2134d21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReachCursorFeel
-  defaultCursor: {fileID: 2800000, guid: bc0d648a04a504747966a246fff27d2b, type: 3}
-  hoverCursor: {fileID: 2800000, guid: 2ff5b73ef2d5eba41b47e2a1c53df254, type: 3}
-  hotspot: {x: 5, y: 3}
+  defaultCursor: {fileID: 2800000, guid: a304f4662466f0b4ab2cebfa14ec60c9, type: 3}
+  hoverCursor: {fileID: 2800000, guid: f6f1f76377311ea48bb7f8852a75a484, type: 3}
+  fadedCursor: {fileID: 2800000, guid: 28e01ac67efd36d498881d60f67a5f62, type: 3}
+  hotspot: {x: 12, y: 3}
   circle: {fileID: 0}
   targetCamera: {fileID: 0}
   enemyLayerMask:

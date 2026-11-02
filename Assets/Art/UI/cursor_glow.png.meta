@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2ff5b73ef2d5eba41b47e2a1c53df254
+guid: f6f1f76377311ea48bb7f8852a75a484
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -116,10 +116,10 @@ TextureImporter:
       name: cursor_glow_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 2
-        width: 21
-        height: 30
+        x: 1
+        y: 0
+        width: 15
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
