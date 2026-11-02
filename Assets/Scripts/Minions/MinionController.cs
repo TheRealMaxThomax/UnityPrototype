@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 // Orchestrator: owns minion state + movement tunables and the gameplay outcome (velocity + damage).
 // No input layer (commands come from MinionCommandManager). Hit feel: HitSparkOnAttack / AttackLunge / HitStopOnAttack.
+// Reach (leash): obeys MinionCommandCircle — drops targets outside Reach, ignores them for auto-aggro,
+// and sprints back to the player if left outside the circle too long. Leash feel: MinionLeashFeel.
 // Death leave-field is Minion (Health.Died → Destroy); this script stops acting while IsDead until destroy.
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Health))]
@@ -25,10 +28,21 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float attackSpeed = 0.3f;
     [SerializeField] private float aggroRange = 5f;
     [SerializeField] private LayerMask enemyLayerMask;
-    [SerializeField] private float idleReturnTimeout = 10f;
+    [Header("Reach (leash)")]
+    [Tooltip("Seconds a minion can sit outside Reach (player moved away) before it sprints back.")]
+    [SerializeField] private float leashGraceSeconds = 2f;
+    [Tooltip("Move speed multiplier while sprinting back into Reach.")]
+    [SerializeField] private float sprintSpeedMultiplier = 1.6f;
+    [Tooltip("After dropping an out-of-Reach target, don't auto-pick that same target again for this long.")]
+    [SerializeField] private float unreachableRetargetDelay = 1f;
 
     public MinionState CurrentState { get; private set; } = MinionState.Following;
     public float AttackDamage => attackDamage;
+
+    // Feel scripts (MinionLeashFeel) read these.
+    public bool IsSprintingBack { get; private set; }
+    public float SprintSpeedMultiplier => sprintSpeedMultiplier;
+    public event Action UnreachableTargetDropped;
 
     private Rigidbody2D rb;
     private Health selfHealth;
@@ -41,7 +55,10 @@ public class MinionController : MonoBehaviour
     private Health attackTarget;
     private bool attackTargetFromTargetLock;
     private float nextAttackReadyTime;
-    private float idleTimer;
+    private MinionCommandCircle commandCircle;
+    private float outsideReachTimer;
+    private Health unreachableTarget;
+    private float unreachableUntil;
     private bool autoAggroEnabled;
     private bool movementSuppressed;
     private float AttackInterval => 1f / Mathf.Max(0.01f, attackSpeed);
@@ -55,6 +72,13 @@ public class MinionController : MonoBehaviour
         attackLunge = GetComponent<AttackLunge>();
         hitStopOnAttack = GetComponent<HitStopOnAttack>();
         specialCharge = GetComponent<MinionSpecialCharge>();
+        commandCircle = FindFirstObjectByType<MinionCommandCircle>();
+
+        if (commandCircle == null)
+        {
+            Debug.LogWarning($"MinionController on '{name}' found no MinionCommandCircle in the scene — add it to " +
+                "the Player. Without it Reach (leash) isn't enforced and minions act at any distance.", this);
+        }
 
         if (enemyLayerMask.value == 0)
         {
@@ -173,6 +197,8 @@ public class MinionController : MonoBehaviour
             return;
         }
 
+        UpdateLeash();
+
         switch (CurrentState)
         {
             case MinionState.Following:
@@ -191,7 +217,6 @@ public class MinionController : MonoBehaviour
                 if (MoveToward(commandTarget, commandStopDistance))
                 {
                     CurrentState = MinionState.Idle;
-                    idleTimer = 0f;
                 }
                 break;
 
@@ -200,22 +225,71 @@ public class MinionController : MonoBehaviour
                 break;
 
             // Idle: holds position at a commanded spot — still watches for a nearby enemy to
-            // Sweep-engage (e.g. arrived next to one), just isn't actively moving anymore. If
-            // nothing happens for idleReturnTimeout seconds, gives up and resumes Following
-            // rather than holding a stale command position forever.
+            // Sweep-engage (e.g. arrived next to one), just isn't actively moving anymore.
+            // No idle timer: the Reach leash is the return mechanism (UpdateLeash) — the minion
+            // holds this spot as long as it stays inside the circle.
             case MinionState.Idle:
                 if (TryAutoAggro()) break;
                 rb.linearVelocity = Vector2.zero;
-                idleTimer += Time.fixedDeltaTime;
-                if (idleTimer >= idleReturnTimeout)
-                {
-                    CurrentState = MinionState.Following;
-                }
                 break;
 
             default:
                 rb.linearVelocity = Vector2.zero;
                 break;
+        }
+    }
+
+    // True if the point is inside Reach. No MinionCommandCircle in the scene = unlimited reach
+    // (the Awake warning tells Max to add it). Specials use this to gate their start.
+    public bool IsInReach(Vector2 worldPosition)
+    {
+        return commandCircle == null || commandCircle.IsWithinReach(worldPosition);
+    }
+
+    // Reach leash for the minion itself (rule 5). Outside the circle for leashGraceSeconds
+    // (player may walk back) -> abandon whatever it was doing and sprint back toward the player.
+    // Sprint (speed boost) lasts until the minion is back inside Reach; it then finishes the
+    // walk to the player at normal speed via Returning -> Following.
+    private void UpdateLeash()
+    {
+        if (IsInReach(rb.position))
+        {
+            outsideReachTimer = 0f;
+            IsSprintingBack = false;
+            return;
+        }
+
+        outsideReachTimer += Time.fixedDeltaTime;
+        if (outsideReachTimer < leashGraceSeconds) return;
+
+        IsSprintingBack = true;
+
+        if (CurrentState != MinionState.Following && CurrentState != MinionState.Returning)
+        {
+            attackTarget = null;
+            attackTargetFromTargetLock = false;
+            CurrentState = MinionState.Returning;
+        }
+    }
+
+    // Drops an enemy that's outside Reach (rule 4). Remembers it briefly so the same enemy
+    // isn't re-picked every frame while it hovers near the rim. Elevation drops don't use this.
+    private void DropUnreachableTarget()
+    {
+        unreachableTarget = attackTarget;
+        unreachableUntil = Time.time + unreachableRetargetDelay;
+        attackTarget = null;
+        attackTargetFromTargetLock = false;
+        UnreachableTargetDropped?.Invoke();
+
+        Health next = FindNearestEnemyInAggroRange();
+        if (next != null)
+        {
+            Attack(next);
+        }
+        else
+        {
+            CurrentState = MinionState.Following;
         }
     }
 
@@ -255,6 +329,10 @@ public class MinionController : MonoBehaviour
             Health health = hit.GetComponentInParent<Health>();
             if (health == null || health.IsDead) continue;
             if (!ElevationRules.SameElevation(this, health)) continue;
+            // Reach (rules 4 + 8): never auto-pick an enemy outside the circle, nor the one we
+            // just dropped for being unreachable (short debounce).
+            if (!IsInReach(health.transform.position)) continue;
+            if (health == unreachableTarget && Time.time < unreachableUntil) continue;
 
             float distance = Vector2.Distance(rb.position, health.transform.position);
             if (distance < nearestDistance)
@@ -283,6 +361,13 @@ public class MinionController : MonoBehaviour
             {
                 CurrentState = MinionState.Following;
             }
+            return;
+        }
+
+        // Target walked (or was pushed) outside Reach — drop it instantly, even under Target Lock.
+        if (!IsInReach(attackTarget.transform.position))
+        {
+            DropUnreachableTarget();
             return;
         }
 
@@ -346,7 +431,8 @@ public class MinionController : MonoBehaviour
         Vector2 toTarget = targetPosition - rb.position;
         if (toTarget.magnitude > stopDistance)
         {
-            rb.linearVelocity = toTarget.normalized * moveSpeed;
+            float speed = IsSprintingBack ? moveSpeed * sprintSpeedMultiplier : moveSpeed;
+            rb.linearVelocity = toTarget.normalized * speed;
             return false;
         }
 

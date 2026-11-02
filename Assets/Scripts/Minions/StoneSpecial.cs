@@ -89,6 +89,9 @@ public class StoneSpecial : MonoBehaviour
         if (!minion.TryGetAttackTarget(out Health target)) return false;
         if (target == null || target.IsDead) return false;
         if (!ElevationRules.SameElevation(this, target)) return false;
+        // Reach: can't start a special on a target outside the circle. Once running, the leap
+        // always finishes (MinionController skips its leash while movement is suppressed).
+        if (!minion.IsInReach(target.transform.position)) return false;
 
         Vector2 start = rb.position;
         float distance = Vector2.Distance(start, target.transform.position);

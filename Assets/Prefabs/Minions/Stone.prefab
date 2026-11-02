@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6886767665213710463}
   - component: {fileID: 6646552299051788729}
   - component: {fileID: 8465102063700836209}
+  - component: {fileID: 4455759713806559864}
   - component: {fileID: 8236702251887266646}
   - component: {fileID: 6352381680031829926}
   - component: {fileID: 8382446809104538021}
@@ -145,7 +146,25 @@ MonoBehaviour:
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 8448
-  idleReturnTimeout: 10
+  leashGraceSeconds: 2
+  sprintSpeedMultiplier: 1.6
+  unreachableRetargetDelay: 1
+--- !u!114 &4455759713806559864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899341204256665704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b9a6a90162720949a8bd475c6cfc809, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionLeashFeel
+  animator: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  dropFlashColor: {r: 0.6, g: 0.75, b: 1, a: 1}
+  dropFlashDuration: 0.15
 --- !u!114 &8236702251887266646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,6 +293,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoneSpecial
   leapRange: 5
   landStopDistance: 0.6
+  slamHitRange: 1.2
   specialDamageMultiplier: 1.5
   windupDuration: 0.15
   leapDuration: 0.5

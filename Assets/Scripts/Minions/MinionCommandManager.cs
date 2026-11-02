@@ -13,7 +13,10 @@ using UnityEngine;
 // they were doing — for picking one priority target out of a crowd.
 //
 // LockedTarget = the enemy committed under Target Lock (outline feel reads this). Cleared when
-// mode turns off, click misses / hits ground while locked, recall, or that enemy dies. Sweep never sets it.
+// mode turns off, click misses / hits ground while locked, recall, that enemy dies, or it leaves Reach. Sweep never sets it.
+//
+// Reach (leash): click destinations are clamped to the rim of MinionCommandCircle; an enemy outside
+// Reach can't be Target-Locked (the click becomes a plain move-to-rim command instead).
 [RequireComponent(typeof(MinionCommandInputReader))]
 public class MinionCommandManager : MonoBehaviour
 {
@@ -22,6 +25,9 @@ public class MinionCommandManager : MonoBehaviour
 
     public bool IsTargetLockActive { get; private set; }
 
+    // Read-only so feel scripts (ReachCursorFeel hover) agree with what's actually commandable.
+    public LayerMask EnemyLayerMask => enemyLayerMask;
+
     // Enemy Health currently designated by Target Lock click. Null in Sweep / when cleared.
     public Health LockedTarget { get; private set; }
 
@@ -29,11 +35,19 @@ public class MinionCommandManager : MonoBehaviour
 
     private MinionCommandInputReader inputReader;
     private DefeatHandler defeatHandler;
+    private MinionCommandCircle commandCircle;
 
     private void Awake()
     {
         inputReader = GetComponent<MinionCommandInputReader>();
         defeatHandler = FindFirstObjectByType<DefeatHandler>();
+        commandCircle = FindFirstObjectByType<MinionCommandCircle>();
+
+        if (commandCircle == null)
+        {
+            Debug.LogWarning($"MinionCommandManager on '{name}' found no MinionCommandCircle in the scene — add it to " +
+                "the Player. Without it Reach isn't enforced: clicks aren't clamped and any enemy can be locked.", this);
+        }
 
         if (targetCamera == null)
         {
@@ -91,6 +105,13 @@ public class MinionCommandManager : MonoBehaviour
             Collider2D hit = Physics2D.OverlapPoint(worldPosition, enemyLayerMask);
             targetHealth = hit != null ? hit.GetComponent<Health>() : null;
 
+            // Reach: an enemy outside the circle can't be locked — the click falls through to a
+            // move-to-rim command below (and clears any previous lock).
+            if (targetHealth != null && !IsInReach(targetHealth.transform.position))
+            {
+                targetHealth = null;
+            }
+
             if (targetHealth != null)
             {
                 SetLockedTarget(targetHealth);
@@ -101,6 +122,10 @@ public class MinionCommandManager : MonoBehaviour
                 ClearLockedTarget();
             }
         }
+
+        // Click beyond the rim -> the point on the rim along player -> click (minions head as
+        // far as they can in the clicked direction; never a silent failed command).
+        Vector2 destination = commandCircle != null ? commandCircle.ClampToReach(worldPosition) : worldPosition;
 
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
         {
@@ -113,8 +138,23 @@ public class MinionCommandManager : MonoBehaviour
                 // allowAutoAggro mirrors the mode: Sweep (Target Lock off) lets minions engage
                 // anything they encounter and never interrupts one already fighting; Target
                 // Lock (on) never auto-engages and always obeys this latest click.
-                minion.SendToPosition(worldPosition, allowAutoAggro: !IsTargetLockActive);
+                minion.SendToPosition(destination, allowAutoAggro: !IsTargetLockActive);
             }
+        }
+    }
+
+    private bool IsInReach(Vector2 worldPosition)
+    {
+        return commandCircle == null || commandCircle.IsWithinReach(worldPosition);
+    }
+
+    // A locked enemy that leaves Reach (player walked away / enemy fled) is no longer locked;
+    // minions already drop it on their own (MinionController.DropUnreachableTarget).
+    private void Update()
+    {
+        if (LockedTarget != null && !IsInReach(LockedTarget.transform.position))
+        {
+            ClearLockedTarget();
         }
     }
 
