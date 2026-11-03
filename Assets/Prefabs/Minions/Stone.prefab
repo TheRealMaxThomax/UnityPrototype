@@ -146,11 +146,10 @@ MonoBehaviour:
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 8448
-  leashGraceSeconds: 2
+  leashGraceSeconds: 1
   sprintSpeedMultiplier: 1.6
   sprintStopInset: 1.5
-  attackReachGraceSeconds: 0.75
-  unreachableRetargetDelay: 1
+  sprintWindUpSeconds: 0.25
 --- !u!114 &4455759713806559864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,8 +164,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinionLeashFeel
   animator: {fileID: 0}
   bodyRenderer: {fileID: 0}
-  dropFlashColor: {r: 0.53333336, g: 0.3019608, b: 1, a: 1}
-  dropFlashDuration: 0.3
+  alertPrefab: {fileID: 5867239249598739804, guid: 71f5b5ae002986c4690fae4f90ea9849, type: 3}
+  alertHeadPadding: 0.4
+  alertDuration: 0.8
+  alertSortingLayerName: AmbientFX
+  alertSortingOrder: 1
+  startleHopHeight: 0.4
 --- !u!114 &8236702251887266646
 MonoBehaviour:
   m_ObjectHideFlags: 0

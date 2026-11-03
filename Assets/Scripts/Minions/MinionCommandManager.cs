@@ -159,8 +159,9 @@ public class MinionCommandManager : MonoBehaviour
         return commandCircle == null || commandCircle.IsWithinReach(worldPosition);
     }
 
-    // A locked enemy that leaves Reach (player walked away / enemy fled) is no longer locked;
-    // minions already drop it on their own (MinionController.DropUnreachableTarget).
+    // A locked enemy that leaves Reach (player walked away / enemy fled) is no longer locked (the outline
+    // goes). Minions aren't told to drop it: they keep fighting until they're dragged outside the circle and
+    // MinionController.UpdateLeash (leashGraceSeconds) pulls them back.
     private void Update()
     {
         if (LockedTarget != null && !IsInReach(LockedTarget.transform.position))
