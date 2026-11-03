@@ -36,6 +36,9 @@ public class MinionController : MonoBehaviour
     [Tooltip("After crossing back into Reach, keep sprinting until this many world units INSIDE the rim " +
              "(closer to the player) before slowing to normal speed. 0 = stop sprinting right at the rim.")]
     [SerializeField] private float sprintStopInset = 1.5f;
+    [Tooltip("Seconds a minion keeps attacking a target that has left Reach (enemy stepped or was pushed past the rim) " +
+             "before it drops it. Applies to Target Lock too. If the target comes back inside, nothing is dropped. 0 = drop instantly.")]
+    [SerializeField] private float attackReachGraceSeconds = 0.75f;
     [Tooltip("After dropping an out-of-Reach target, don't auto-pick that same target again for this long.")]
     [SerializeField] private float unreachableRetargetDelay = 1f;
 
@@ -60,6 +63,7 @@ public class MinionController : MonoBehaviour
     private float nextAttackReadyTime;
     private MinionCommandCircle commandCircle;
     private float outsideReachTimer;
+    private float targetOutsideReachTimer;
     private Health unreachableTarget;
     private float unreachableUntil;
     private bool autoAggroEnabled;
@@ -138,6 +142,7 @@ public class MinionController : MonoBehaviour
 
         attackTarget = target;
         attackTargetFromTargetLock = fromTargetLock;
+        targetOutsideReachTimer = 0f;
         CurrentState = MinionState.Attacking;
     }
 
@@ -301,6 +306,7 @@ public class MinionController : MonoBehaviour
     {
         unreachableTarget = attackTarget;
         unreachableUntil = Time.time + unreachableRetargetDelay;
+        targetOutsideReachTimer = 0f;
         attackTarget = null;
         attackTargetFromTargetLock = false;
         UnreachableTargetDropped?.Invoke();
@@ -387,11 +393,20 @@ public class MinionController : MonoBehaviour
             return;
         }
 
-        // Target walked (or was pushed) outside Reach — drop it instantly, even under Target Lock.
-        if (!IsInReach(attackTarget.transform.position))
+        // Target walked (or was pushed) outside Reach — keep fighting for attackReachGraceSeconds (same idea
+        // as the minion's own leash grace), then drop it, even under Target Lock. Back inside = timer resets.
+        if (IsInReach(attackTarget.transform.position))
         {
-            DropUnreachableTarget();
-            return;
+            targetOutsideReachTimer = 0f;
+        }
+        else
+        {
+            targetOutsideReachTimer += Time.fixedDeltaTime;
+            if (targetOutsideReachTimer >= attackReachGraceSeconds)
+            {
+                DropUnreachableTarget();
+                return;
+            }
         }
 
         if (!ElevationRules.SameElevation(this, attackTarget))
