@@ -87,7 +87,7 @@ Reuse names below across sessions instead of inventing synonyms. Add a line when
 
 ## Minions — Command Circle
 
-Working names for the reach/leash system (design lock + leans: `GameDesignDocument.md` §11 → "Command Circle"). **Built 2026-11-02 (v1):** radius + clamp + leash + ring + cursor dim. Deferred: Reach upgrade steps, hover glow, Unleash, denied-flash, shockwave, minion-only gates.
+Working names for the reach/leash system (design lock + leans: `GameDesignDocument.md` §11 → "Command Circle"). **Built (v1 + 2026-11-03 feel pass):** radius + clamp + leash (one `leashGraceSeconds` timer) + ring (cursor fade out of combat) + cursor dim + move marker + rim echo + startled hop & `!`. **Deferred:** Reach upgrade steps ("Extend Reach"), hover glow, Unleash, minion-only gates. *(denied-flash → now built as the rim echo; shockwave → dropped, not needed.)*
 
 | Name | Job |
 |---|---|
