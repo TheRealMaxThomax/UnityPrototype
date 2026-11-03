@@ -45,6 +45,8 @@ Stone (Area 1) · Fire · Ice · Lightning · Nature
 | Ice mid | `#466380` |
 | Player / wraith mid | `#594680` |
 | Player hero (summon / absorb / Staff) | `#884dff` |
+| Reach ring idle | Faded white (low alpha) |
+| Reach ring combat | `#884dff` line + soft purple glow (same swatch as the hover cursor glow) |
 
 Essence loud colour TBD (muted + soft white glow OK). Optional tiny wraith glitter on pickups — do **not** recolour white Essence to purple.
 
