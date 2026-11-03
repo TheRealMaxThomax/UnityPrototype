@@ -33,6 +33,11 @@ public class MinionCommandManager : MonoBehaviour
 
     public event Action LockedTargetChanged;
 
+    // Raised for every plain move order (not Target Lock attacks): final destination (already clamped to
+    // Reach) + whether the click was actually cut off by the rim. Fires every frame the click is held.
+    // MinionCommandFeel reads this for the move marker + rim echo; nothing here depends on it.
+    public event Action<Vector2, bool> MoveCommandIssued;
+
     private MinionCommandInputReader inputReader;
     private DefeatHandler defeatHandler;
     private MinionCommandCircle commandCircle;
@@ -126,6 +131,12 @@ public class MinionCommandManager : MonoBehaviour
         // Click beyond the rim -> the point on the rim along player -> click (minions head as
         // far as they can in the clicked direction; never a silent failed command).
         Vector2 destination = commandCircle != null ? commandCircle.ClampToReach(worldPosition) : worldPosition;
+
+        if (targetHealth == null)
+        {
+            bool wasClamped = commandCircle != null && !commandCircle.IsWithinReach(worldPosition);
+            MoveCommandIssued?.Invoke(destination, wasClamped);
+        }
 
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
         {

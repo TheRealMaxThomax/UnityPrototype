@@ -9912,6 +9912,7 @@ GameObject:
   - component: {fileID: 1021134483}
   - component: {fileID: 1021134482}
   - component: {fileID: 1021134485}
+  - component: {fileID: 1021134486}
   m_Layer: 0
   m_Name: CommandCentre
   m_TagString: Untagged
@@ -9982,6 +9983,29 @@ MonoBehaviour:
   outlineMaterial: {fileID: 2100000, guid: d4a8f1c23e5b47a09c6e8d2f1b4a7c35, type: 2}
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   outlineWidthPixels: 1
+--- !u!114 &1021134486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021134481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30e13ba3aad02c4688cf8e2a181662e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinionCommandFeel
+  manager: {fileID: 0}
+  moveMarkerPrefab: {fileID: 4080181583649810610, guid: 71d18d92171c95f43bae273d3dba1ad5, type: 3}
+  markerHoldSeconds: 0.3
+  markerFadeSeconds: 0.4
+  rimEchoPrefab: {fileID: 4080181583649810610, guid: 71d18d92171c95f43bae273d3dba1ad5, type: 3}
+  echoDuration: 0.35
+  echoEndScale: 1.8
+  echoRepeatInterval: 0.5
+  echoTint: {r: 1, g: 0.21960784, b: 0.14901961, a: 1}
+  sortingLayerName: AmbientFX
+  sortingOrder: 0
 --- !u!4 &1032025231 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6415626788414930751, guid: 3a4346e4f752d6f43abff4da53cee310, type: 3}
