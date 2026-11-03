@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Feel-only: draws the Reach circle as pixel-art sprites around the player.
 //  - Ring line: one crisp hand-drawn sprite per Reach radius step (5 -> 9), picked from "Ring Steps".
@@ -7,6 +8,8 @@ using UnityEngine;
 //  - Glow (optional): one soft sprite behind the line, scaled to the current radius. Invisible when idle.
 // Out of combat = faded white line. In combat (any minion Attacking OR any enemy Chase/Attacking) = hero
 // purple line + purple glow, smoothly blended (never a snap). GDD §11 Command Circle rule 10.
+// Out of combat the ring line also fades fully out while the cursor is inside Reach and fades back in when
+// the cursor leaves (cursorVisibility). In combat the cursor is ignored.
 // Sorting: one layer (AmbientFX) = drawn over the whole world AND over actors. A sorting layer can't be
 // "over cliffs but under actors" (Foreground sits above Characters); the real fix is Sprite Mask holes.
 // Reads MinionCommandCircle + MinionController + EnemyCombat state; never writes gameplay truth.
@@ -47,6 +50,13 @@ public class ReachRingFeel : MonoBehaviour
     [Tooltip("How fast the idle <-> combat blend moves (per second). Lower = slower fade.")]
     [SerializeField] private float blendSpeed = 6f;
 
+    [Header("Cursor Fade")]
+    [Tooltip("Camera used only to turn the mouse into world space for the inside/outside check. Empty = MainCamera.")]
+    [SerializeField] private Camera targetCamera;
+    [Tooltip("Out of combat, the ring line fades fully out while the cursor is inside Reach and fades back in " +
+             "when the cursor leaves. Higher = quicker fade (1 = about one second).")]
+    [SerializeField] private float cursorFadeSpeed = 5f;
+
     [Header("Sorting")]
     [Tooltip("AmbientFX = drawn over the whole world (floors, walls, cliffs) and over every actor.")]
     [SerializeField] private string sortingLayerName = "AmbientFX";
@@ -58,6 +68,7 @@ public class ReachRingFeel : MonoBehaviour
 
     private float appliedRadius = -1f;
     private float combatBlend;
+    private float cursorVisibility = 1f;
     private bool inCombat;
     private float nextCombatPollTime;
 
@@ -79,6 +90,17 @@ public class ReachRingFeel : MonoBehaviour
                 "(or assign the Circle slot). The ring won't draw until it exists.", this);
             enabled = false;
             return;
+        }
+
+        if (targetCamera == null)
+        {
+            targetCamera = Camera.main;
+        }
+
+        if (targetCamera == null)
+        {
+            Debug.LogWarning($"ReachRingFeel on '{name}' found no camera — assign the Target Camera slot or tag a " +
+                "camera MainCamera. The ring just stays visible (no hide-when-cursor-inside) until it exists.", this);
         }
 
         if (ringRenderer == null)
@@ -137,7 +159,14 @@ public class ReachRingFeel : MonoBehaviour
         float target = inCombat ? 1f : 0f;
         combatBlend = Mathf.MoveTowards(combatBlend, target, blendSpeed * Time.deltaTime);
 
-        ringRenderer.color = Color.Lerp(idleColor, combatColor, combatBlend);
+        // Out of combat: hide the ring while the cursor is inside Reach (player doesn't need the reminder),
+        // show it when the cursor is outside. In combat: always visible, cursor ignored.
+        float visibilityTarget = (inCombat || !IsCursorInsideReach()) ? 1f : 0f;
+        cursorVisibility = Mathf.MoveTowards(cursorVisibility, visibilityTarget, cursorFadeSpeed * Time.deltaTime);
+
+        Color ringColor = Color.Lerp(idleColor, combatColor, combatBlend);
+        ringColor.a *= cursorVisibility;
+        ringRenderer.color = ringColor;
 
         if (glowRenderer != null)
         {
@@ -145,6 +174,15 @@ public class ReachRingFeel : MonoBehaviour
             glow.a *= combatBlend;
             glowRenderer.color = glow;
         }
+    }
+
+    // Same mouse -> world conversion as ReachCursorFeel. No mouse/camera = treated as outside (ring stays visible).
+    private bool IsCursorInsideReach()
+    {
+        if (Mouse.current == null || targetCamera == null) return false;
+
+        Vector2 world = targetCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        return circle.IsWithinReach(world);
     }
 
     // Runs once at start and again whenever Reach grows (upgrade): swap the ring sprite for the new

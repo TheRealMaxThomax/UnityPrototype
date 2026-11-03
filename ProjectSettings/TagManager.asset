@@ -56,12 +56,6 @@ TagManager:
   - name: Foreground
     uniqueID: 385093081
     locked: 0
-  - name: ReachRingHigh
-    uniqueID: 3819286343
-    locked: 0
-  - name: Walls_High
-    uniqueID: 601121059
-    locked: 0
   - name: Shadows_High
     uniqueID: 1559445257
     locked: 0

@@ -746,4 +746,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinionCommandCircle
   radius: 5
-  rimInset: 0.5
+  rimInset: 0.25

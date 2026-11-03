@@ -33,6 +33,9 @@ public class MinionController : MonoBehaviour
     [SerializeField] private float leashGraceSeconds = 2f;
     [Tooltip("Move speed multiplier while sprinting back into Reach.")]
     [SerializeField] private float sprintSpeedMultiplier = 1.6f;
+    [Tooltip("After crossing back into Reach, keep sprinting until this many world units INSIDE the rim " +
+             "(closer to the player) before slowing to normal speed. 0 = stop sprinting right at the rim.")]
+    [SerializeField] private float sprintStopInset = 1.5f;
     [Tooltip("After dropping an out-of-Reach target, don't auto-pick that same target again for this long.")]
     [SerializeField] private float unreachableRetargetDelay = 1f;
 
@@ -248,14 +251,24 @@ public class MinionController : MonoBehaviour
 
     // Reach leash for the minion itself (rule 5). Outside the circle for leashGraceSeconds
     // (player may walk back) -> abandon whatever it was doing and sprint back toward the player.
-    // Sprint (speed boost) lasts until the minion is back inside Reach; it then finishes the
-    // walk to the player at normal speed via Returning -> Following.
+    // Sprint (speed boost) lasts until the minion is sprintStopInset inside the rim (a bit closer to
+    // the player than just crossing the line); it then finishes the walk to the player at normal speed
+    // via Returning -> Following. A new command (no longer Returning/Following) also ends the sprint.
     private void UpdateLeash()
     {
         if (IsInReach(rb.position))
         {
             outsideReachTimer = 0f;
-            IsSprintingBack = false;
+
+            if (IsSprintingBack)
+            {
+                bool stillReturning = CurrentState == MinionState.Following || CurrentState == MinionState.Returning;
+                if (!stillReturning || IsInsideSprintStopRadius(rb.position))
+                {
+                    IsSprintingBack = false;
+                }
+            }
+
             return;
         }
 
@@ -270,6 +283,16 @@ public class MinionController : MonoBehaviour
             attackTargetFromTargetLock = false;
             CurrentState = MinionState.Returning;
         }
+    }
+
+    // True once the point is sprintStopInset inside the rim (never smaller than the follow stop distance,
+    // so the sprint can't outlast the walk to the player).
+    private bool IsInsideSprintStopRadius(Vector2 worldPosition)
+    {
+        if (commandCircle == null) return true;
+
+        float stopRadius = Mathf.Max(followStopDistance, commandCircle.Radius - sprintStopInset);
+        return (worldPosition - commandCircle.Center).sqrMagnitude <= stopRadius * stopRadius;
     }
 
     // Drops an enemy that's outside Reach (rule 4). Remembers it briefly so the same enemy
