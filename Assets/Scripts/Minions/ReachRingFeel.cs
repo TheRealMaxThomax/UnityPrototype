@@ -5,9 +5,11 @@ using UnityEngine;
 //  - Ring line: one crisp hand-drawn sprite per Reach radius step (5 -> 9), picked from "Ring Steps".
 //    Drawn at 16 PPU, Pivot = Center, scale 1, so the drawn rim lands exactly on MinionCommandCircle.Radius.
 //  - Glow (optional): one soft sprite behind the line, scaled to the current radius. Invisible when idle.
-// Out of combat = faded white line. In combat (any minion Attacking) = hero purple line + purple glow,
-// smoothly blended (never a snap). GDD §11 Command Circle rule 10.
-// Reads MinionCommandCircle + MinionController state; never writes gameplay truth.
+// Out of combat = faded white line. In combat (any minion Attacking OR any enemy Chase/Attacking) = hero
+// purple line + purple glow, smoothly blended (never a snap). GDD §11 Command Circle rule 10.
+// Sorting: one layer (AmbientFX) = drawn over the whole world AND over actors. A sorting layer can't be
+// "over cliffs but under actors" (Foreground sits above Characters); the real fix is Sprite Mask holes.
+// Reads MinionCommandCircle + MinionController + EnemyCombat state; never writes gameplay truth.
 // Denied-flash wedge + upgrade shockwave are deferred (separate milestone).
 public class ReachRingFeel : MonoBehaviour
 {
@@ -46,8 +48,10 @@ public class ReachRingFeel : MonoBehaviour
     [SerializeField] private float blendSpeed = 6f;
 
     [Header("Sorting")]
+    [Tooltip("AmbientFX = drawn over the whole world (floors, walls, cliffs) and over every actor.")]
     [SerializeField] private string sortingLayerName = "AmbientFX";
-    [SerializeField] private int sortingOrder = 0;
+    [Tooltip("-1 = just under the ambient motes. Glow sits one below the line.")]
+    [SerializeField] private int sortingOrder = -1;
 
     private const float CombatPollInterval = 0.25f;
     private const float RadiusMatchTolerance = 0.01f;
@@ -96,20 +100,24 @@ public class ReachRingFeel : MonoBehaviour
                 "(radius + ring sprite). The ring is invisible until at least one is set.", this);
         }
 
-        ringRenderer.sortingLayerName = sortingLayerName;
-        ringRenderer.sortingOrder = sortingOrder;
-
         if (glowRenderer != null)
         {
             glowRenderer.sprite = glowSprite;
-            glowRenderer.sortingLayerName = sortingLayerName;
-            glowRenderer.sortingOrder = sortingOrder - 1;
 
             if (glowSprite == null)
             {
                 Debug.LogWarning($"ReachRingFeel on '{name}' has a Glow Renderer but no Glow Sprite — " +
                     "assign the soft glow sprite or the glow stays empty.", this);
             }
+        }
+
+        ringRenderer.sortingLayerName = sortingLayerName;
+        ringRenderer.sortingOrder = sortingOrder;
+
+        if (glowRenderer != null)
+        {
+            glowRenderer.sortingLayerName = sortingLayerName;
+            glowRenderer.sortingOrder = sortingOrder - 1;
         }
     }
 
@@ -123,7 +131,7 @@ public class ReachRingFeel : MonoBehaviour
         if (Time.time >= nextCombatPollTime)
         {
             nextCombatPollTime = Time.time + CombatPollInterval;
-            inCombat = AnyMinionFighting();
+            inCombat = AnyCombatActive();
         }
 
         float target = inCombat ? 1f : 0f;
@@ -181,11 +189,18 @@ public class ReachRingFeel : MonoBehaviour
         return best;
     }
 
-    private static bool AnyMinionFighting()
+    // "A fight is on": any minion committed to a target, OR any enemy chasing/attacking.
+    // Tracks the whole fight (enemy aggro + minion engagement) instead of one minion's state flicker.
+    private static bool AnyCombatActive()
     {
         foreach (MinionController minion in FindObjectsByType<MinionController>(FindObjectsSortMode.None))
         {
             if (minion.CurrentState == MinionController.MinionState.Attacking) return true;
+        }
+
+        foreach (EnemyCombat enemy in FindObjectsByType<EnemyCombat>(FindObjectsSortMode.None))
+        {
+            if (enemy.CurrentState != EnemyCombat.CombatState.Idle) return true;
         }
 
         return false;

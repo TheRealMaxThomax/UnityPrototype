@@ -119,7 +119,7 @@ MonoBehaviour:
   glowCombatColor: {r: 0.533, g: 0.302, b: 1, a: 0.40392157}
   blendSpeed: 6
   sortingLayerName: AmbientFX
-  sortingOrder: 0
+  sortingOrder: -1
 --- !u!1 &2510086586976752577
 GameObject:
   m_ObjectHideFlags: 0
