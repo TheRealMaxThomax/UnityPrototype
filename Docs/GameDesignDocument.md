@@ -2,6 +2,36 @@
 
 > Status: living document. Numbers marked `TBD`/`~` are placeholders to be tuned during prototyping, not final balance.
 
+---
+
+## 0. Current Plan — reduced v1 ship target (locked 2026-11-30)
+
+**This is the scope we are actually shipping first.** Everything below this section (Sections 1–12) is the *full long-term design*, kept intact and accessible as the reference for post-ship content and a possible future sequel. **Nothing below is deleted** — it is simply parked behind the v1 target until it is needed.
+
+**v1 ship target (the finished game we aim to release first):**
+
+- **A top-down 2D metroidvania-lite, command-a-minion-army action game** — the exact game already built, unchanged in genre or core loop.
+- **1 hub** (ruined castle) — recruit Stone minions, spend Essence at the shrine.
+- **1 area** (Stone land) — with metroidvania return-trips (Stone-count gate).
+- **1 minion type** (Stone) — already fully built and playtested.
+- **The Stone core is found midway** through the Stone area, returned to the shrine to unlock Stone upgrades (the "get stronger" beat).
+- **1 boss: the goat** (Stone-core corrupted beast). Structure: meet it guarding the core → beat it once, it **flees** → pursue to the end of Stone land → **rematch, stronger** → kill it to complete the area.
+- **~2–3 hours of content**, carried by the loop + return-trips + boss mastery — **not** map size.
+- **No story content built for v1.** `GAME_LORE.md` stays untouched; the premise (ghost reclaims the castle) still fits and can be layered in later. v1 is purely "kill the goat that has taken over the Stone area."
+- **Polish and "plays well" are the measure of done**, not content count.
+
+**Explicitly *not* part of v1 (all parked, none deleted — see below):**
+
+- Fire ring bearer + Fire minions (would become the next unlock if we continue).
+- Areas 2–5, the other 3 minion types, parry (Stage 2), Stage 3 form.
+- Castle residents, named/persistent Fiblets, hats, music band, day/night, Unleash, minion-only reach gates, rank-5 relics.
+
+**Rule going forward:** ship v1 first, *polished and complete*. Only then, **if still motivated**, grow it by re-enabling parked items one at a time. If motivation runs out after v1, v1 is still a finished, shippable game — that is the goal.
+
+**Open code/systems still needed for v1 (beyond content/polish):** pathfinding (NavMeshPlus or stair-steering) for cross-height Target Lock / minion routing.
+
+---
+
 ## 1. Pitch
 
 Top-down 2D, 16x16 pixel art, metroidvania-structured action game. You play as a **Summoner** — the ghost of a maker reborn — who once forged **five living cores and five rings** to create and command the **Fiblets**, elemental servants with names and personalities. Five **heroes** killed you and each stole a ring, enslaving the Fiblets, while the five cores were hidden in the wild and corrupt the beasts that found them. Years later an escaped Stone Fiblet returns your stolen ring and wakes you. Reclaim the five rings, recover the five wild cores, and rebuild your ruined castle — all while dodge, parry, and command an army of **named, persistent Fiblets** you can grow attached to. Full premise: `Docs/GAME_LORE.md`. Tone/lore inspiration: Elden Ring (environmental storytelling, short resident dialogue). Mechanical inspiration: Overlord (minion command), Pikmin (point-and-click squad control), Stardew Valley (castle restoration / return-to-hub loop — **not** a clock or forced day/night), Hollow Knight (currency + relic economy).

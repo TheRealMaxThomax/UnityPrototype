@@ -8,6 +8,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Where things stand (2026-10-24)
 
+- **★ New scope direction — reduced v1 ship target (2026-11-30, locked):** after a month away, decided to ship a **small, finished game first** and stop chasing the full metroidvania as the must-do. **v1 = 1 hub + 1 area (Stone land) + 1 minion type (Stone) + the goat boss (meet it → it flees → rematch stronger → kill it), Stone core found midway to unlock upgrades, ~2–3 hrs, no story content.** Everything else (Fire knight + Fire minions, Areas 2–5, more types, parry, residents, etc.) stays **parked, not deleted** — see the new **GDD §0 "Current Plan"** for the full write-up. The rest of the GDD + `GAME_LORE.md` are unchanged and kept as the long-term/sequel reference. *Key takeaway: scope was never the real problem — the goal is to ship something polished under a year, then optionally grow it.*
 - **Big design shift (2026-10-30, lean not locked):** the "Summoner's Staff / another realm / Earth-has-no-magic" premise is **superseded** by **five rings + five cores** in a native dark-fantasy world (see `GAME_LORE.md` rewrite + GDD §11 "New direction"). Lots of new leaned systems: persistent Fiblets (names/hats/ranks/Essence-tail), castle rooms + residents, player tools + upgrades (Echo Dodge / Mirror Parry / Spirit Sever), tap-vs-hold right-click, music band, excursion weather. **Guard Zone dropped.** This is the current direction; details still shifting. Story branch `cursor/lore-working-premise-2f81` = backup only (old premise).
 - **Lore bible:** `GAME_LORE.md` (GDD §8).
 - **Player palette:** wraith muted `#594680` + hero `#884dff` (`COLOUR_PALETTE.md`). Sage cloth retired. Wraith Idle/Walk in.
@@ -35,7 +36,7 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 ## Deferred (unchanged unless noted)
 
 - Minion special charge text `4/10`
-- **Extend Reach upgrade (5 steps)** — reach/leash leftover to do eventually
+- **Extend Reach upgrade (5 steps)** — not standalone; do it once currency + upgrade system exists
 - Telegraphs / Tab type-select / real defeat→hub / recruitment / mini-boss
 - Audio Mixer + volume sliders + **zoom notches UI**; You Died / UI SFX; SFXCreator
 - Sprite shimmer; optional cosmetic day/night
