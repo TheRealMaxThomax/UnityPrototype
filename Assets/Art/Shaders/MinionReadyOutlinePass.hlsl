@@ -5,6 +5,16 @@
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+// Lit variant (Universal2D pass only): body pixels are multiplied by the scene's 2D lights
+// (Global Light, torches...) exactly like Sprite-Lit-Default. Outline pixels stay a flat colour.
+// The UniversalForward fallback pass leaves MINION_OUTLINE_LIT undefined and stays unlit.
+#ifdef MINION_OUTLINE_LIT
+// Not Core2D.hlsl: it declares its own PerDrawSprite instancing buffer, which would clash with ours below.
+#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/InputData2D.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/SurfaceData2D.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
+#endif
+
 float4 _Color;
 float4 _OutlineColor;
 float _OutlineWidth;
@@ -38,6 +48,9 @@ struct Varyings
     float4 positionCS : SV_POSITION;
     float4 color : COLOR;
     float2 uv : TEXCOORD0;
+#ifdef MINION_OUTLINE_LIT
+    half2 lightingUV : TEXCOORD1;
+#endif
     UNITY_VERTEX_OUTPUT_STEREO
 };
 
@@ -49,6 +62,9 @@ Varyings UnlitVertex(Attributes input)
 
     output.positionCS = TransformObjectToHClip(input.positionOS);
     output.uv = input.uv;
+#ifdef MINION_OUTLINE_LIT
+    output.lightingUV = half2(ComputeScreenPos(output.positionCS / output.positionCS.w).xy);
+#endif
     output.color = input.color * _Color * _RendererColor;
     return output;
 }
@@ -89,6 +105,14 @@ float4 UnlitFragment(Varyings input) : SV_Target
             return outline;
         }
     }
+
+#ifdef MINION_OUTLINE_LIT
+    SurfaceData2D surfaceData;
+    InputData2D inputData;
+    InitializeSurfaceData(color.rgb, color.a, surfaceData);
+    InitializeInputData(input.uv, input.lightingUV, inputData);
+    color = CombinedShapeLightShared(surfaceData, inputData);
+#endif
 
     color.rgb *= color.a;
     return color;

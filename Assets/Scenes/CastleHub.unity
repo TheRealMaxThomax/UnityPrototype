@@ -20364,6 +20364,26 @@ PrefabInstance:
       propertyPath: m_Intensity
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1919773510195384852, guid: 252f2186bce9e704e933b234b0d05d4a, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1919773510195384852, guid: 252f2186bce9e704e933b234b0d05d4a, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[3]'
+      value: -1445474373
+      objectReference: {fileID: 0}
+    - target: {fileID: 1919773510195384852, guid: 252f2186bce9e704e933b234b0d05d4a, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[4]'
+      value: 431559749
+      objectReference: {fileID: 0}
+    - target: {fileID: 1919773510195384852, guid: 252f2186bce9e704e933b234b0d05d4a, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[6]'
+      value: 1559445257
+      objectReference: {fileID: 0}
+    - target: {fileID: 1919773510195384852, guid: 252f2186bce9e704e933b234b0d05d4a, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[7]'
+      value: 635410653
+      objectReference: {fileID: 0}
     - target: {fileID: 5610729126446934194, guid: 252f2186bce9e704e933b234b0d05d4a, type: 3}
       propertyPath: m_Name
       value: SceneCore

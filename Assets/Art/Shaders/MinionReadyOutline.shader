@@ -40,6 +40,10 @@ Shader "Custom/MinionReadyOutline"
             HLSLPROGRAM
             #pragma vertex UnlitVertex
             #pragma fragment UnlitFragment
+
+            // Lit: body is shaded by the scene's 2D lights (Global Light 2D, torches).
+            #define MINION_OUTLINE_LIT 1
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
             #include "MinionReadyOutlinePass.hlsl"
             ENDHLSL
         }
