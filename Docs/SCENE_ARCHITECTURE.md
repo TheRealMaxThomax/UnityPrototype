@@ -63,7 +63,7 @@ Do these in the Unity Editor so Unity rewrites every GUID/fileID itself. **Commi
 **2. Build `SceneCore` in `SampleScene`** (the most current scene).
 1. Hierarchy → right-click → Create Empty, name it `SceneCore`, Position `0,0,0`.
 2. Drag these into it as children: Player, Main Camera, Global Light 2D, EventSystem, the top-level HUD object(s), `CommandCentre`, `ReachCursor`.
-3. Drag `SceneCore` into `Assets/Prefabs/General/` → choose **Original Prefab**.
+3. Drag `SceneCore` into `Assets/Prefabs/General/`. (If Unity asks "Original Prefab or Variant", pick **Original Prefab**.) `SceneCore` in the Hierarchy turns blue = it's now a prefab instance.
 
 **3. Test it.** Press Play in `SampleScene`. Walk, dodge, take damage, command a minion. The Console should show **no new warnings** (the scripts warn about missing links — see `COMPONENT_CHECKLIST.md`). If a link broke (e.g. camera doesn't follow), re-assign it inside the prefab (open `SceneCore`, assign, save), not per scene.
 
