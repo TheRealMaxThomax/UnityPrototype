@@ -26,7 +26,8 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ## Next session (checklist)
 
-1. **Castle hub scene:** new `Assets/Scenes/CastleHub.unity` (don’t Save-As `SampleScene`). Walkable interior first; death→hub / Essence after it exists.
+0. **Scene architecture (do before painting the hub):** build the `SceneCore` prefab and realign `SampleScene` / `CastleHub` / template — step-by-step in `Docs/SCENE_ARCHITECTURE.md`. `CastleHub` is currently missing the elevation objects + `ReachCursor` (audited 2026-12-06).
+1. **Castle hub scene:** `Assets/Scenes/CastleHub.unity` (exists, empty map) (don’t Save-As `SampleScene`). Walkable interior first; death→hub / Essence after it exists.
 2. **Pathfinding:** NavMeshPlus (or stair steering) for cross-height Target Lock / minion routing.
 3. **Art:** outer castle walls (cool grey row 5); then hub interior paint; pack swaps.
 4. Set Main Camera Reference Resolution to **416 × 256** if it isn’t already.
