@@ -51,6 +51,7 @@ The rule that keeps this doc current: `.clinerules/unity-scene-architecture.md`.
 - **Elevation geometry** — `ElevationColliders` (cliff boxes), `ElevationZones` (stairs). Different per map. The scripts are shared; the placed boxes/zones are not.
 - **Minions / enemies / props placed in the map** (`Stone` spawn, `Rat`, long grass, `EnvironmentProps` contents).
 - **Per-scene spawn position** of the Player (an override on the `SceneCore` instance).
+- **`EssenceAltar`** (`CastleHub` only) — single-use hub prop (altar + glass + animated essence + light). Scene-local on purpose; promote to a prefab only if a second scene ever needs it.
 
 ---
 
