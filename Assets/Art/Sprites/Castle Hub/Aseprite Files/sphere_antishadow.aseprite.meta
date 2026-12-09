@@ -127,7 +127,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: sphere_antishadow
     originalName: 
-    pivot: {x: 0.5, y: -0.54545456}
+    pivot: {x: 0.5, y: -0.1764706}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -135,8 +135,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 26
-      height: 11
+      width: 32
+      height: 17
     spriteID: 998564eb2b636ed4d9337682cdfac64d
     spriteBone: []
     spriteOutline: []
@@ -165,10 +165,10 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 3
-        y: 6
-        width: 26
-        height: 11
+        x: 0
+        y: 3
+        width: 32
+        height: 17
       spriteId: 998564eb2b636ed4d9337682cdfac64d
     linkedCells: []
     tileCells: []
