@@ -36,6 +36,8 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 Scene-local `EssenceAltar` in `CastleHub`: Y-sorted via `SortAnchor` (Sorting Group at feet) holding `AltarBase` (lit + collider) → `GlassSphere` (unlit) → `Halo` (unlit, alpha-pulses) → `Essence` (unlit, 12-frame `Essence_spin` loop), plus `EssenceLight` (Light2D point) and standalone `AltarMotes` (subtle white motes) + ground shadow. `EssenceFlickerFeel` syncs light / glass / halo flicker to the essence frame changes. Names + wiring recorded in `NAMING_CANON.md` / `COMPONENT_CHECKLIST.md` / `SCENE_ARCHITECTURE.md`. **Open nit (not blocking):** confirm motes don’t draw over the player (they’re on Particle System order, not the `Characters` Y-sort).
 
+**Floating-orb pass (2026-12-09, code written, needs Editor wiring):** altar becomes a floating orb over a raised stone dais (white-grey grass inside; glows pure white on upgrade-spend later — not built, wait for the Essence/spend system). `EssenceBobFeel` written (bob + `AntiShadow` floor light pool that shrinks/brightens when the orb is low). **Next:** remove `AltarBase` + old dark shadow, add `EssenceBobFeel` to `EssenceAltar`, wire slots (`COMPONENT_CHECKLIST.md`), decide dais collision, Play-test the bob/pool tunables.
+
 ---
 
 ## Deferred (unchanged unless noted)
