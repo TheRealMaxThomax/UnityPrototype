@@ -42,6 +42,7 @@ The rule that keeps this doc current: `.clinerules/unity-scene-architecture.md`.
 | `SceneCore` | `Assets/Prefabs/General/SceneCore.prefab` | One root holding: **Player** (nested `Player` prefab), **Main Camera**, **Global Light 2D**, **EventSystem**, the **HUD stack**, **CommandCentre**, **ReachCursor** | **To create** |
 | `Grid` | `Assets/Prefabs/General/Grid.prefab` | Grid + empty tilemaps (skeleton) | Exists |
 | `Player`, `Stone`, `Rat`, long grass, `AmbientGust`, `AmbientMotes_*` | `Assets/Prefabs/...` | Already prefabs | Exists |
+| `Brazier` | `Assets/Prefabs/Environment/Brazier.prefab` | Lit stand + unlit animated `Flame` + warm Point Light 2D + `BrazierFlickerFeel`. Prefab because it is placed many times (any scene); edit it once in the prefab, never per instance. | **To create** (Max) |
 
 **Why one `SceneCore` instead of separate Camera / UI / Player prefabs:** a prefab asset can't store a reference to an object that lives in a *different* prefab or in the scene. `CameraFollow → Target`, `PlayerHeartsHud → Health`, `DefeatHandler → DefeatScreenFeel`, etc. link these objects together. Inside **one** root prefab those links survive; split across several prefabs they'd have to be re-wired in every scene. (I haven't checked every link — Extraction step 3 is the test.)
 

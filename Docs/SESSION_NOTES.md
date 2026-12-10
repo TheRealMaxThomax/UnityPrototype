@@ -38,6 +38,8 @@ Scene-local `EssenceAltar` in `CastleHub`: Y-sorted via `SortAnchor` (Sorting Gr
 
 **Floating-orb pass (2026-12-09, code written, needs Editor wiring):** altar becomes a floating orb over a raised stone dais (white-grey grass inside; glows pure white on upgrade-spend later — not built, wait for the Essence/spend system). `EssenceBobFeel` written (bob + `AntiShadow` floor light pool that shrinks/brightens when the orb is low). **Wired + working (Max, 2026-12-10).** Bob position now snaps to the pixel grid (`PixelSnap`). **Still open:** dais collision (rim blocks / small centre collider / walkable — any is fine, decide after playtest).
 
+**Brazier (2026-12-10):** art done (`flame_brazier` stand + `brazier_flames` 6-frame sheet + `Brazier_flame.anim` / `Flame.controller`). `BrazierFlickerFeel` written (fire-style light flicker). **Next (Editor):** build `Brazier` prefab (lit stand, unlit `Flame`, warm Point Light 2D, script), place a few, tune the light below `EssenceLight`. Found + fixed: `Grid` was not at `0,0,0` (caused the half-pixel offset on GameObjects).
+
 **Animation-speed language (agreed 2026-12-10, art direction):** three tiers. (1) **Chunky/slow** — grass, banners, static world props (one low-fps *family*, exact integers don't need to match). (2) **Warm/lively** — torches/fire/water: more frames + medium fps, livelier than grass but less special than the essence. (3) **Smooth/otherworldly** — the essence orb and pure magic; these may each vary in speed. Rule for all: **position snaps to the 1/16 grid for feel/FX; scale, alpha and colour fades stay smooth.** Hub interior walls recolour to the warm brown family (one swatch brighter than the floor, no purple inside); outer castle stays purple-grey.
 
 ---
