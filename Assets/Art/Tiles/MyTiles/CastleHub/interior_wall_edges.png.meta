@@ -248,8 +248,8 @@ TextureImporter:
       name: interior_wall_edges_6
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 48
+        y: 16
         width: 16
         height: 16
       alignment: 0
@@ -270,7 +270,7 @@ TextureImporter:
       name: interior_wall_edges_7
       rect:
         serializedVersion: 2
-        x: 16
+        x: 0
         y: 0
         width: 16
         height: 16
@@ -292,7 +292,7 @@ TextureImporter:
       name: interior_wall_edges_8
       rect:
         serializedVersion: 2
-        x: 32
+        x: 16
         y: 0
         width: 16
         height: 16
@@ -306,6 +306,50 @@ TextureImporter:
       bones: []
       spriteID: 2369e99d26e77fe40b33ff6e5266eae1
       internalID: 1446080317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: interior_wall_edges_9
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4649afc788b79a140b86c5f163c60240
+      internalID: -200606822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: interior_wall_edges_10
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e38328242d8bbd24b991d5498bb744d3
+      internalID: 935455179
       vertices: []
       indices: 
       edges: []
@@ -328,6 +372,7 @@ TextureImporter:
     nameFileIdTable:
       interior_wall_edges_0: -1894264875387512974
       interior_wall_edges_1: -406527026
+      interior_wall_edges_10: 935455179
       interior_wall_edges_2: -385293859
       interior_wall_edges_3: 283106166
       interior_wall_edges_4: 126341165
@@ -335,6 +380,7 @@ TextureImporter:
       interior_wall_edges_6: -1458629639
       interior_wall_edges_7: 747956933
       interior_wall_edges_8: 1446080317
+      interior_wall_edges_9: -200606822
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

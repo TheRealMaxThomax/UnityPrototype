@@ -5,6 +5,7 @@ using UnityEngine;
 // "anti shadow" (a soft light pool on the floor under it) reacts to the height. Orb low =
 // pool small + bright; orb high = pool wide + faint. It's HopShadowFeel inverted: light,
 // not darkness. The pool itself stays on the floor (it is never moved, only scaled/faded).
+// The orb's position snaps to the 1/16 pixel grid (PixelSnap); scale + alpha stay smooth.
 // Reads its own timer only; never writes gameplay truth.
 public class EssenceBobFeel : MonoBehaviour
 {
@@ -88,7 +89,10 @@ public class EssenceBobFeel : MonoBehaviour
         float wave = Mathf.Sin(phaseSeconds / period * Mathf.PI * 2f); // -1 (low) .. 1 (high)
         float height01 = (wave + 1f) * 0.5f;                           // 0 = low, 1 = high
 
-        Vector3 offset = Vector3.up * (wave * bobHeight);
+        // Position steps in whole pixels (1/16 unit) so the orb moves like the rest of the pixel
+        // world instead of gliding. Only the offset is snapped, so the rest position you set in
+        // the Editor is never nudged. Scale + alpha below stay smooth on purpose.
+        Vector3 offset = Vector3.up * PixelSnap.Snap(wave * bobHeight);
         for (int i = 0; i < bobTargets.Count && i < baseLocalPositions.Length; i++)
         {
             if (bobTargets[i] != null)
