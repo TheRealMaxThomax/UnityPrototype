@@ -182,8 +182,8 @@ TextureImporter:
       name: interior_wall_edges_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 16
+        x: 48
+        y: 32
         width: 16
         height: 16
       alignment: 0
@@ -204,8 +204,8 @@ TextureImporter:
       name: interior_wall_edges_4
       rect:
         serializedVersion: 2
-        x: 16
-        y: 16
+        x: 64
+        y: 32
         width: 16
         height: 16
       alignment: 0
@@ -226,7 +226,7 @@ TextureImporter:
       name: interior_wall_edges_5
       rect:
         serializedVersion: 2
-        x: 32
+        x: 0
         y: 16
         width: 16
         height: 16
@@ -248,7 +248,7 @@ TextureImporter:
       name: interior_wall_edges_6
       rect:
         serializedVersion: 2
-        x: 48
+        x: 16
         y: 16
         width: 16
         height: 16
@@ -270,8 +270,8 @@ TextureImporter:
       name: interior_wall_edges_7
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 32
+        y: 16
         width: 16
         height: 16
       alignment: 0
@@ -292,8 +292,8 @@ TextureImporter:
       name: interior_wall_edges_8
       rect:
         serializedVersion: 2
-        x: 16
-        y: 0
+        x: 48
+        y: 16
         width: 16
         height: 16
       alignment: 0
@@ -314,7 +314,7 @@ TextureImporter:
       name: interior_wall_edges_9
       rect:
         serializedVersion: 2
-        x: 32
+        x: 0
         y: 0
         width: 16
         height: 16
@@ -336,7 +336,7 @@ TextureImporter:
       name: interior_wall_edges_10
       rect:
         serializedVersion: 2
-        x: 48
+        x: 16
         y: 0
         width: 16
         height: 16
@@ -350,6 +350,50 @@ TextureImporter:
       bones: []
       spriteID: e38328242d8bbd24b991d5498bb744d3
       internalID: 935455179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: interior_wall_edges_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbd9bb8537447e7468923da199c6087c
+      internalID: -1196355433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: interior_wall_edges_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff4d2fd34aa39ce46a758357364921ae
+      internalID: 113706634
       vertices: []
       indices: 
       edges: []
@@ -373,6 +417,8 @@ TextureImporter:
       interior_wall_edges_0: -1894264875387512974
       interior_wall_edges_1: -406527026
       interior_wall_edges_10: 935455179
+      interior_wall_edges_11: -1196355433
+      interior_wall_edges_12: 113706634
       interior_wall_edges_2: -385293859
       interior_wall_edges_3: 283106166
       interior_wall_edges_4: 126341165
