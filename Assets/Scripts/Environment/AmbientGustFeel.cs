@@ -31,7 +31,9 @@ public class AmbientGustFeel : MonoBehaviour
     [SerializeField] private float grassShakeAmount = 0.25f;
     [SerializeField] private AudioClip windSfx;
     [SerializeField] [Range(0f, 1f)] private float windSfxVolume = 0.35f;
+    [SerializeField] private float windSfxFadeIn = 2f;
     [SerializeField] private float windSfxFadeOut = 2f;
+    [SerializeField] private float windSfxStartOffsetMax = 3f;
 
     private static AmbientGustFeel active;
 
@@ -44,6 +46,7 @@ public class AmbientGustFeel : MonoBehaviour
     private float strength;
     private bool gusting;
     private AudioSource windSource;
+    private float windElapsed;
     private bool warnedMissingPrefab;
     private bool warnedMissingCamera;
     private bool warnedMissingTuftBit;
@@ -225,8 +228,9 @@ public class AmbientGustFeel : MonoBehaviour
         }
 
         windSource.clip = windSfx;
-        windSource.time = 0f;
-        windSource.volume = windSfxVolume;
+        windSource.time = Random.Range(0f, windSfxStartOffsetMax);
+        windSource.volume = 0f;
+        windElapsed = 0f;
         windSource.Play();
     }
 
@@ -237,10 +241,15 @@ public class AmbientGustFeel : MonoBehaviour
             return;
         }
 
-        float fade = windSfxFadeOut > 0f
-            ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(gustTimeLeft / windSfxFadeOut))
+        windElapsed += Time.deltaTime;
+
+        float fadeIn = windSfxFadeIn > 0f
+            ? Mathf.Clamp01(windElapsed / windSfxFadeIn)
             : 1f;
-        windSource.volume = windSfxVolume * fade;
+        float fadeOut = windSfxFadeOut > 0f
+            ? Mathf.Clamp01(gustTimeLeft / windSfxFadeOut)
+            : 1f;
+        windSource.volume = windSfxVolume * fadeIn * fadeOut;
     }
 
     private void StopWindSfx()
@@ -252,6 +261,7 @@ public class AmbientGustFeel : MonoBehaviour
 
         windSource.Stop();
         windSource.volume = windSfxVolume;
+        windElapsed = 0f;
     }
 
     private void SpawnStreak()
