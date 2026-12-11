@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 6973378315370728557}
   - component: {fileID: 1736617804223479475}
   - component: {fileID: 8114091365318367105}
+  - component: {fileID: 5151933356856846375}
   m_Layer: 5
   m_Name: DefeatScreen
   m_TagString: Untagged
@@ -138,6 +139,21 @@ MonoBehaviour:
   youDiedImage: {fileID: 1801424876439439864}
   fadeDuration: 4
   textAppearNormalized: 0.35
+--- !u!114 &5151933356856846375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4528171504616650801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ae537a04e098f84d9059060e7ba8f2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneFade
+  fadeOverlay: {fileID: 2904234675282382060}
+  fadeOutDuration: 0.5
+  fadeInDuration: 0.5
 --- !u!1 &4821530105377569485
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,16 +10,19 @@ public class PlayerInputReader : MonoBehaviour
     [SerializeField] private InputActionReference moveActionReference;
     [SerializeField] private InputActionReference dodgeActionReference;
     [SerializeField] private InputActionReference revealHealthBarsActionReference;
+    [SerializeField] private InputActionReference interactActionReference;
 
     public Vector2 MoveInput { get; private set; }
 
     public bool IsRevealingHealthBars { get; private set; }
 
     public event Action DodgeRequested;
+    public event Action InteractRequested;
 
     private InputAction moveAction;
     private InputAction dodgeAction;
     private InputAction revealHealthBarsAction;
+    private InputAction interactAction;
 
     private void Awake()
     {
@@ -54,6 +57,17 @@ public class PlayerInputReader : MonoBehaviour
         {
             revealHealthBarsAction = revealHealthBarsActionReference.action;
         }
+
+        if (interactActionReference == null)
+        {
+            Debug.LogWarning($"PlayerInputReader on '{name}' has no Interact action assigned — drag the 'Interact' action " +
+                "(InputSystem_Actions > Player > Interact, E) into the Interact Action Reference slot. " +
+                "Doors that need E won't work until wired.", this);
+        }
+        else
+        {
+            interactAction = interactActionReference.action;
+        }
     }
 
     private void OnEnable()
@@ -61,9 +75,15 @@ public class PlayerInputReader : MonoBehaviour
         moveAction?.Enable();
         dodgeAction?.Enable();
         revealHealthBarsAction?.Enable();
+        interactAction?.Enable();
         if (dodgeAction != null)
         {
             dodgeAction.performed += OnDodgePerformed;
+        }
+
+        if (interactAction != null)
+        {
+            interactAction.performed += OnInteractPerformed;
         }
     }
 
@@ -74,9 +94,15 @@ public class PlayerInputReader : MonoBehaviour
             dodgeAction.performed -= OnDodgePerformed;
         }
 
+        if (interactAction != null)
+        {
+            interactAction.performed -= OnInteractPerformed;
+        }
+
         moveAction?.Disable();
         dodgeAction?.Disable();
         revealHealthBarsAction?.Disable();
+        interactAction?.Disable();
 
         IsRevealingHealthBars = false;
         HealthBarReveal.SetHeld(false);
@@ -94,5 +120,10 @@ public class PlayerInputReader : MonoBehaviour
     private void OnDodgePerformed(InputAction.CallbackContext context)
     {
         DodgeRequested?.Invoke();
+    }
+
+    private void OnInteractPerformed(InputAction.CallbackContext context)
+    {
+        InteractRequested?.Invoke();
     }
 }

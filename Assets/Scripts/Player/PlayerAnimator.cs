@@ -18,6 +18,9 @@ public class PlayerAnimator : MonoBehaviour
     private float lastMoveX;
     private float lastMoveY = -1f; // default face down
 
+    // Current facing as a cardinal direction (up/down/left/right). Read by ScenePortal's "must face the door" check.
+    public Vector2 Facing => new Vector2(lastMoveX, lastMoveY);
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -47,5 +50,26 @@ public class PlayerAnimator : MonoBehaviour
 
         animator.SetFloat(MoveXHash, lastMoveX);
         animator.SetFloat(MoveYHash, lastMoveY);
+    }
+
+    // Called by SceneSpawnPoint on arrival. Holds until the player actually moves
+    // (Update only overwrites facing while moving).
+    public void SetFacing(Vector2 direction)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+        {
+            lastMoveX = direction.x > 0f ? 1f : -1f;
+            lastMoveY = 0f;
+        }
+        else
+        {
+            lastMoveX = 0f;
+            lastMoveY = direction.y > 0f ? 1f : -1f;
+        }
     }
 }

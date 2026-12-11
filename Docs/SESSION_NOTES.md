@@ -24,6 +24,10 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 ---
 
+## Scene doors (2026-12-11 — code written, needs Editor wiring + playtest)
+
+`StoneArea1` castle gates → `CastleHub`: face the gate, press **E** (`ScenePortal`, Interact). `CastleHub` exit → `StoneArea1`: just walk in (WalkIn). `SceneSpawnPoint` places the Player with a fixed facing. Fresh Player each scene — **later:** carry HP, Essence, minions (count/types/HP/charge) across scenes (hook = `SceneTransition`). Core playtested OK (Max, 2026-12-11). **Fade:** `SceneFade` written (0.5 s out / 0.5 s in, hides the load hitch) — needs Editor wiring (drag the HUD black Image into it, both scenes) + playtest. **Next:** "Press E" prompt UI (feel script).
+
 ## Next session (checklist)
 
 0. **Scene architecture (do before painting the hub):** build the `SceneCore` prefab and realign `SampleScene` / `CastleHub` / template — step-by-step in `Docs/SCENE_ARCHITECTURE.md`. `CastleHub` is currently missing the elevation objects + `ReachCursor` (audited 2026-12-06).
