@@ -68,9 +68,15 @@ public class ReachRingFeel : MonoBehaviour
 
     private float appliedRadius = -1f;
     private float combatBlend;
-    private float cursorVisibility = 1f;
+    // Starts hidden (not 1) so a fresh scene never draws the ring before we know where the cursor is.
+    private float cursorVisibility;
     private bool inCombat;
     private float nextCombatPollTime;
+    private bool initialized;
+    // Frames to wait before trusting the cursor check. On arrival through a scene door the Player is moved in
+    // SceneSpawnPoint.Start and the camera only catches up in LateUpdate, so the first Update's mouse -> world
+    // conversion still uses the OLD camera position and wrongly says "outside Reach" (a one-frame ring flash).
+    private int warmupFramesLeft = 2;
 
     private void Awake()
     {
@@ -141,6 +147,23 @@ public class ReachRingFeel : MonoBehaviour
             glowRenderer.sortingLayerName = sortingLayerName;
             glowRenderer.sortingOrder = sortingOrder - 1;
         }
+
+        // Fully transparent before the first frame is ever drawn (the Editor colour is opaque white).
+        HideRenderers();
+    }
+
+    private void HideRenderers()
+    {
+        Color ringClear = ringRenderer.color;
+        ringClear.a = 0f;
+        ringRenderer.color = ringClear;
+
+        if (glowRenderer != null)
+        {
+            Color glowClear = glowRenderer.color;
+            glowClear.a = 0f;
+            glowRenderer.color = glowClear;
+        }
     }
 
     private void Update()
@@ -156,12 +179,31 @@ public class ReachRingFeel : MonoBehaviour
             inCombat = AnyCombatActive();
         }
 
+        // Warm-up: stay invisible while the Player / camera settle after a scene load (see warmupFramesLeft).
+        if (warmupFramesLeft > 0)
+        {
+            warmupFramesLeft--;
+            return;
+        }
+
         float target = inCombat ? 1f : 0f;
-        combatBlend = Mathf.MoveTowards(combatBlend, target, blendSpeed * Time.deltaTime);
 
         // Out of combat: hide the ring while the cursor is inside Reach (player doesn't need the reminder),
         // show it when the cursor is outside. In combat: always visible, cursor ignored.
         float visibilityTarget = (inCombat || !IsCursorInsideReach()) ? 1f : 0f;
+
+        if (!initialized)
+        {
+            // First trustworthy frame: start the combat colour in its correct state; the ring itself then
+            // eases in from hidden (or simply stays hidden if the cursor is inside Reach).
+            combatBlend = target;
+            initialized = true;
+        }
+        else
+        {
+            combatBlend = Mathf.MoveTowards(combatBlend, target, blendSpeed * Time.deltaTime);
+        }
+
         cursorVisibility = Mathf.MoveTowards(cursorVisibility, visibilityTarget, cursorFadeSpeed * Time.deltaTime);
 
         Color ringColor = Color.Lerp(idleColor, combatColor, combatBlend);
