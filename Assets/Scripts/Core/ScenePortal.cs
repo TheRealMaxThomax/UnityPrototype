@@ -103,10 +103,15 @@ public class ScenePortal : MonoBehaviour
 
     private bool IsPlayerControlLocked => defeatHandler != null && defeatHandler.IsControlLocked;
 
+    // True when pressing E right now would use this door (Interact mode, in range, facing it, not already
+    // transitioning). InteractPrompt reads this so the "Press E" hint and the real check can never disagree.
+    public bool CanInteract =>
+        mode == PortalMode.Interact && !triggered && playerInput != null
+        && !IsPlayerControlLocked && IsPlayerInInteractRange();
+
     private void HandleInteractRequested()
     {
-        if (triggered || IsPlayerControlLocked) return;
-        if (!IsPlayerInInteractRange()) return;
+        if (!CanInteract) return;
 
         Trigger();
     }

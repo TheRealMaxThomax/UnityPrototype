@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 881c255eea28f2c4e8a0f511591e689c
+guid: bf8521ff509a8454c87129b3cb307444
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -125,9 +125,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: Frame_0
+  - name: castle_door_interactable
     originalName: 
-    pivot: {x: 0.5555556, y: -0.125}
+    pivot: {x: 0.5, y: -0.025000002}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -135,9 +135,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 9
-      height: 8
-    spriteID: 477f20a87187ea44e9eada1e1865547b
+      width: 36
+      height: 40
+    spriteID: d9a1ed22455f7944db88e4ff3b643806
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -146,90 +146,30 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
-  - name: Frame_1
-    originalName: 
-    pivot: {x: 0.5555556, y: -0.125}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 20
-      width: 9
-      height: 8
-    spriteID: 40f3b526d1fe08941b4ac7f22acafd9e
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 20}
-  - name: Frame_2
-    originalName: 
-    pivot: {x: 0.5555556, y: -0.125}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 36
-      width: 9
-      height: 8
-    spriteID: b37fa49dcbcc863429abafec9a48fcbf
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 36}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 158817757
+      value0: 567916690
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: hearts
+    name: castle_door_interactable
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: Frame_0
+    - name: castle_door_interactable
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 3
+        x: 6
         y: 1
-        width: 9
-        height: 8
-      spriteId: 477f20a87187ea44e9eada1e1865547b
-    - name: Frame_1
-      frameIndex: 1
-      additiveSortOrder: 0
-      cellRect:
-        x: 3
-        y: 1
-        width: 9
-        height: 8
-      spriteId: 40f3b526d1fe08941b4ac7f22acafd9e
-    - name: Frame_2
-      frameIndex: 2
-      additiveSortOrder: 0
-      cellRect:
-        x: 3
-        y: 1
-        width: 9
-        height: 8
-      spriteId: b37fa49dcbcc863429abafec9a48fcbf
+        width: 36
+        height: 40
+      spriteId: d9a1ed22455f7944db88e4ff3b643806
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -238,5 +178,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 32, y: 64}
-  canvasSize: {x: 16, y: 16}
+  previousTextureSize: {x: 64, y: 64}
+  canvasSize: {x: 48, y: 48}

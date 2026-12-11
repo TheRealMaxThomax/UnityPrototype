@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 63e00111a7c89834b9e9aec07182bb22
+guid: a05a24650791dd243a6688682a0a0d1b
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -125,9 +125,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: fiblet_exclamation
+  - name: Frame_0
     originalName: 
-    pivot: {x: 0.5, y: 0}
+    pivot: {x: 0.5555556, y: -0.125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -135,9 +135,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 6
-      height: 16
-    spriteID: 7de33bcf340ba6e4184aa593d09638f2
+      width: 9
+      height: 8
+    spriteID: 348e2f2c7323e1f4abb41c9a1d74be39
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -146,30 +146,90 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.5555556, y: -0.125}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 20
+      width: 9
+      height: 8
+    spriteID: ec44b254577eabe45bf1fa7434a6b467
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 20}
+  - name: Frame_2
+    originalName: 
+    pivot: {x: 0.5555556, y: -0.125}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 36
+      width: 9
+      height: 8
+    spriteID: d677f1aaf3b08a149a4d40494ee413bd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 36}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 1016507010
+      value0: 158817757
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: fiblet_exclamation
+    name: hearts
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: fiblet_exclamation
+    - name: Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 5
-        y: 0
-        width: 6
-        height: 16
-      spriteId: 7de33bcf340ba6e4184aa593d09638f2
+        x: 3
+        y: 1
+        width: 9
+        height: 8
+      spriteId: 348e2f2c7323e1f4abb41c9a1d74be39
+    - name: Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 9
+        height: 8
+      spriteId: ec44b254577eabe45bf1fa7434a6b467
+    - name: Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 9
+        height: 8
+      spriteId: d677f1aaf3b08a149a4d40494ee413bd
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -178,5 +238,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 16, y: 32}
+  previousTextureSize: {x: 32, y: 64}
   canvasSize: {x: 16, y: 16}

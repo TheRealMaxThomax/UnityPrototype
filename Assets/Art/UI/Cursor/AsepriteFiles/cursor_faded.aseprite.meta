@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9b4047f602823d74a82103df8d66f6c4
+guid: d7d54d7647cb0cf499cb4e6065c2f332
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -125,9 +125,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: fiblet_exclamation_smaller
+  - name: cursor_faded
     originalName: 
-    pivot: {x: 0.33333334, y: 0}
+    pivot: {x: 0.22222222, y: -0.20833334}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -135,9 +135,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 3
-      height: 9
-    spriteID: ea278be50925e5344998abcfbc07abca
+      width: 18
+      height: 24
+    spriteID: 58bbb150613466e44bfb646c1d090fc9
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -151,25 +151,25 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 2378249375
+      value0: 3813671155
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: fiblet_exclamation_smaller
+    name: cursor_faded
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: fiblet_exclamation_smaller
+    - name: cursor_faded
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 3
-        y: 0
-        width: 3
-        height: 9
-      spriteId: ea278be50925e5344998abcfbc07abca
+        x: 12
+        y: 5
+        width: 18
+        height: 24
+      spriteId: 58bbb150613466e44bfb646c1d090fc9
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -178,5 +178,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 16, y: 32}
-  canvasSize: {x: 8, y: 10}
+  previousTextureSize: {x: 32, y: 32}
+  canvasSize: {x: 32, y: 32}
