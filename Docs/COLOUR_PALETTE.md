@@ -21,8 +21,8 @@
 Stone (Area 1) · Fire · Ice · Lightning · Nature  
 **Player / wraith** is **not** a sixth land — other-realm remnant, not a typed biome.
 
-- **Muted body** mid `#594680` (row 6; H 260 / S 45 / V 50). Eyes/trim one step punchier on that row. Later armour / helmet stay **cool grey** (row 5) so stages read as earth plate over a ghost.
-- **Hero / loud** `#884dff` — summon puff, absorb burst, Staff reclaim flare. One swatch on the loud row; not a minion ready-outline.
+- **Muted body** is **grey / cool-grey** with **white** (essence) accents — the Summoner reads as colourless so the five typed lands keep the colour spectrum. Eyes/trim = white (essence). Later armour / helmet stay cool grey so stages read as earth plate over a ghost.
+- **Player identity (2026-12-11):** moved off the old purple scheme entirely. **White = essence = the Summoner's ally-side language** (cursor glow, reach ring, minion `!`, player accents); **grey = the player body** so he never melts into the white glow. No hero-purple loud swatch remains.
 
 **Minions:** same base sprite sheet for all types — swap to that family’s muted body colours (+ loud ready-outline colour when special is full). Optional later: horn/accessory variants per type; silhouette stays shared.
 
@@ -43,12 +43,14 @@ Stone (Area 1) · Fire · Ice · Lightning · Nature
 | Nature peak | `#24b36b` |
 | Ice peak | `#7fa9d4` |
 | Ice mid | `#466380` |
-| Player / wraith mid | `#594680` |
-| Player hero (summon / absorb / Staff) | `#884dff` |
+| Player / wraith mid | cool grey (was `#594680` before the purple removal) |
+| Player hero (summon / absorb / Staff) | white (was `#884dff`) |
 | Reach ring idle | Faded white (low alpha) |
-| Reach ring combat | `#884dff` line + soft purple glow (same swatch as the hover cursor glow) |
+| Reach ring combat | White line + soft white glow (same register as the hover cursor glow) |
 
-Essence loud colour TBD (muted + soft white glow OK). Optional tiny wraith glitter on pickups — do **not** recolour white Essence to purple.
+Essence loud colour TBD (muted + soft white glow OK). Optional tiny wraith glitter on pickups — do **not** recolour white Essence.
+
+**Castle exterior walls (2026-12-11):** moved off the old purple style and off pure stone-brown. Now **cool grey-blue** — a neutral grey with a slight blue tinge, using the blue colour line's unsaturated/greyed swatches. This sits against the warm brown Stone terrain without blending into it (warm wilderness vs. cool man-made stone), and stays distinct across all five typed lands. **Castle stone ground:** now the same cool-grey family as the walls (one step darker) so floor reads as the same material in shadow, instead of an unrelated cold grey that clashed with the brown.
 
 **Ambient motes (2026-10-22):** tinted per land in three tiers — `_Far` = **faded** land colour (Stone = faded brown-white), `_Near` = between, `_Core` = that land’s **peak** colour (boss arena; peak also leaks onto arena objects / the mid-boss). Atmosphere only, not the white Essence pickup. Stone peak hex: add to the swatch table when picked.
 

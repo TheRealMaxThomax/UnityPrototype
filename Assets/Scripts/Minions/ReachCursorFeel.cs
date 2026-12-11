@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 // "mouse not current" rendering gap — the cursor is always exactly where the OS pointer is.
 //  - Outside Reach: the pre-dimmed faded cursor. (Hardware cursors can't apply a partial alpha, so
 //    the dimming is baked into the art.)
-//  - Inside Reach over a commandable enemy: the purple-glow hover cursor.
+//  - Inside Reach over a commandable enemy: the white-glow hover cursor.
 //  - Inside Reach otherwise: the base cursor.
 // Hover uses the same enemy mask as MinionCommandManager (copied from it when this script's mask is
 // empty) so the cursor never disagrees with Target Lock.
@@ -15,7 +15,7 @@ public class ReachCursorFeel : MonoBehaviour
 {
     [Tooltip("Base hardware cursor (cursor_main_0). Must be imported as a Texture2D with Read/Write.")]
     [SerializeField] private Texture2D defaultCursor;
-    [Tooltip("Purple-glow cursor (cursor_glow_0) over a commandable enemy inside Reach.")]
+    [Tooltip("White-glow cursor (cursor_glow_0) over a commandable enemy inside Reach.")]
     [SerializeField] private Texture2D hoverCursor;
     [Tooltip("Dimmed cursor (cursor_faded_0) shown whenever the mouse is outside Reach. Same Read/Write + Cursor import as the others. Empty = base cursor is used instead.")]
     [SerializeField] private Texture2D fadedCursor;

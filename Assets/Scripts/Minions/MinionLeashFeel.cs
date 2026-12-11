@@ -3,7 +3,7 @@ using UnityEngine;
 
 // Feel-only: per-minion Reach leash feedback. Reads MinionController, never writes gameplay truth.
 //  - Sprint-back: speeds up the walk animation to match the movement speed boost.
-//  - Alert (!): a small purple ! pops above the head and fades when the minion gives up (left outside
+//  - Alert (!): a small white ! pops above the head and fades when the minion gives up (left outside
 //    Reach past leashGraceSeconds, in or out of combat) and starts sprinting back. Parented to the Visual,
 //    so it rides the startled hop with the body.
 //  - Startled hop: a quick surprised hop on the same moment, written to the sibling SpriteHopState (the
@@ -17,7 +17,7 @@ public class MinionLeashFeel : MonoBehaviour
     [SerializeField] private SpriteRenderer bodyRenderer;
 
     [Header("Alert (!)")]
-    [Tooltip("Small purple ! prefab (just a SpriteRenderer). Add OneShotSfx to it if you want a pop sound.")]
+    [Tooltip("Small white ! prefab (just a SpriteRenderer). Add OneShotSfx to it if you want a pop sound.")]
     [SerializeField] private GameObject alertPrefab;
     [Tooltip("Gap in world units between the top of the body sprite and the !.")]
     [SerializeField] private float alertHeadPadding = 0.2f;
@@ -150,7 +150,7 @@ public class MinionLeashFeel : MonoBehaviour
             if (!warnedMissingAlertPrefab)
             {
                 warnedMissingAlertPrefab = true;
-                Debug.LogWarning($"MinionLeashFeel on '{name}' has no Alert Prefab — assign the purple ! prefab or " +
+                Debug.LogWarning($"MinionLeashFeel on '{name}' has no Alert Prefab — assign the white ! prefab or " +
                     "the minion shows nothing when it gives up and sprints back.", this);
             }
 

@@ -6,8 +6,8 @@ using UnityEngine.InputSystem;
 //  - Ring line: one crisp hand-drawn sprite per Reach radius step (5 -> 9), picked from "Ring Steps".
 //    Drawn at 16 PPU, Pivot = Center, scale 1, so the drawn rim lands exactly on MinionCommandCircle.Radius.
 //  - Glow (optional): one soft sprite behind the line, scaled to the current radius. Invisible when idle.
-// Out of combat = faded white line. In combat (any minion Attacking OR any enemy Chase/Attacking) = hero
-// purple line + purple glow, smoothly blended (never a snap). GDD §11 Command Circle rule 10.
+// Out of combat = faded white line. In combat (any minion Attacking OR any enemy Chase/Attacking) =
+// white line + white glow, smoothly blended (never a snap). GDD §11 Command Circle rule 10.
 // Out of combat the ring line also fades fully out while the cursor is inside Reach and fades back in when
 // the cursor leaves (cursorVisibility). In combat the cursor is ignored.
 // Sorting: one layer (AmbientFX) = drawn over the whole world AND over actors. A sorting layer can't be
@@ -43,10 +43,10 @@ public class ReachRingFeel : MonoBehaviour
     [Header("Colours")]
     // Faded white while idle.
     [SerializeField] private Color idleColor = new Color(1f, 1f, 1f, 0.25f);
-    // Hero purple #884dff (COLOUR_PALETTE.md) while any minion is fighting.
-    [SerializeField] private Color combatColor = new Color(0.533f, 0.302f, 1f, 1f);
+    // White (hero/essence register — COLOUR_PALETTE.md) while any minion is fighting.
+    [SerializeField] private Color combatColor = new Color(1f, 1f, 1f, 1f);
     // Glow colour at full combat blend (alpha = peak glow strength). Alpha is 0 when idle.
-    [SerializeField] private Color glowCombatColor = new Color(0.533f, 0.302f, 1f, 0.6f);
+    [SerializeField] private Color glowCombatColor = new Color(1f, 1f, 1f, 0.6f);
     [Tooltip("How fast the idle <-> combat blend moves (per second). Lower = slower fade.")]
     [SerializeField] private float blendSpeed = 6f;
 
