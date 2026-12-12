@@ -27,6 +27,9 @@ public class ScenePortal : MonoBehaviour
     private SceneFade sceneFade;
     private bool triggered;
 
+    // Raised once, the moment the door is used (before the fade starts). Feel scripts (e.g. ScenePortalSfxFeel) listen.
+    public event System.Action Triggered;
+
     private void Awake()
     {
         portalCollider = GetComponent<Collider2D>();
@@ -136,6 +139,7 @@ public class ScenePortal : MonoBehaviour
     {
         // Set even if the load fails (bad scene name) so a WalkIn zone doesn't spam the Console every frame.
         triggered = true;
+        Triggered?.Invoke();
 
         if (sceneFade != null)
         {
