@@ -53,6 +53,7 @@ The rule that keeps this doc current: `.clinerules/unity-scene-architecture.md`.
 - **Minions / enemies / props placed in the map** (`Stone` spawn, `Rat`, long grass, `EnvironmentProps` contents).
 - **Per-scene spawn position** of the Player (an override on the `SceneCore` instance).
 - **Scene doors (2026-12-11):** `ScenePortal` (doorway) + `SceneSpawnPoint` (arrival marker) objects are scene-local — different position/target per scene. Scripts are shared (`Assets/Scripts/Core/`). `CastleHub` ↔ `StoneArea1` are linked this way; both scenes must be in Build Profiles > Scene List. Player is fresh each scene (no carry-over yet).
+- **Music (2026-12-12):** one `AmbientMusic` GameObject per scene, holding that scene's track. Scene-local on purpose (different track per area); the script is shared. Not in `SceneCore`. Loading a scene replaces the old track.
 - **`EssenceAltar`** (`CastleHub` only) — single-use hub prop (floating glass + animated essence + halo + light + `anti shadow` floor glow, bobbed by `EssenceBobFeel`; the old `AltarBase` pedestal is being removed). The raised stone dais + white-grey grass it floats over is **painted tiles** (also scene-local). Scene-local on purpose; promote to a prefab only if a second scene ever needs it.
 
 ---
