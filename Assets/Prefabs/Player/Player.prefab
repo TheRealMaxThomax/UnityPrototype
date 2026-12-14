@@ -335,6 +335,7 @@ GameObject:
   - component: {fileID: 6525804997490522729}
   - component: {fileID: -7030757699948069392}
   - component: {fileID: 5475667392358551643}
+  - component: {fileID: 778331757958070318}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -613,6 +614,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefeatHandler
   defeatScreenFeel: {fileID: 0}
+  hubSceneName: CastleHub
+  hubSpawnPointId: HubEntrance
+  holdSeconds: 5
 --- !u!114 &-5323713124179937202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -750,3 +754,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinionCommandCircle
   radius: 5
   rimInset: 0.25
+--- !u!114 &778331757958070318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3679365957662032124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2998087ad6d5e3e4c872d68faa56c25e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EssenceBloodstainSpawner
+  bloodstainPrefab: {fileID: 820677542019749986, guid: 1d8363e670c7c8d4b802d4c4dab581a4, type: 3}

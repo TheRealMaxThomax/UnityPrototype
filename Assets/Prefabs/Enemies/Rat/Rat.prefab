@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: -7106395000624125069}
   - component: {fileID: 1267033699827291}
   - component: {fileID: 2840893948683995193}
+  - component: {fileID: 5368002294792638164}
   m_Layer: 8
   m_Name: Rat
   m_TagString: Untagged
@@ -589,6 +590,20 @@ MonoBehaviour:
   bodyRenderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   sortingGroup: {fileID: 6542480327005208231}
+--- !u!114 &5368002294792638164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398431948535601711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ffa7ddee49376248b2fda6d3f57437f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EssenceReward
+  essenceValue: 5
+  logReward: 1
 --- !u!1 &3377715521870805353
 GameObject:
   m_ObjectHideFlags: 0
