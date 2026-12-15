@@ -1,15 +1,18 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // Feel-only: a white outline that slowly breathes (opacity rises and falls) around an interactable's sprite,
-// but only while ScenePortal.CanInteract is true (in range AND facing it). Reads ScenePortal; never writes
-// gameplay truth. Reuses the MinionReadyOutline material + SpriteOutlineUtil like TargetLockOutlineFeel, so
-// the outline hugs the sprite's own silhouette (a cut-out gate gets a cut-out outline).
-// Mount on the interactable's sprite object (e.g. Castle_Door). The sprite needs 1px of transparent padding
-// around the art, or the outline has no room to draw at the sprite's edges.
+// but only while the interactable's CanInteract is true (IInteractable: ScenePortal, EssenceBloodstain, ...).
+// Reads it; never writes gameplay truth. Reuses the MinionReadyOutline material + SpriteOutlineUtil like
+// TargetLockOutlineFeel, so the outline hugs the sprite's own silhouette (a cut-out gate gets a cut-out outline).
+// Mount on the interactable's sprite object (e.g. Castle_Door, the phial's Visual). The sprite needs 1px of
+// transparent padding around the art, or the outline has no room to draw at the sprite's edges.
 [RequireComponent(typeof(SpriteRenderer))]
 public class InteractableOutlineFeel : MonoBehaviour
 {
-    [SerializeField] private ScenePortal portal;
+    [Tooltip("The interactable this outline follows: drag the object that has its script (ScenePortal, EssenceBloodstain, ...).")]
+    [FormerlySerializedAs("portal")]
+    [SerializeField] private Component interactable;
     [SerializeField] private Material outlineMaterial;
     [SerializeField] private Color outlineColor = Color.white;
     [SerializeField] private float outlineWidthPixels = 1f;
@@ -24,6 +27,7 @@ public class InteractableOutlineFeel : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private MaterialPropertyBlock propertyBlock;
+    private IInteractable target;
     private Material originalMaterial;
     private float intensity;
     private float phaseSeconds;
@@ -37,13 +41,15 @@ public class InteractableOutlineFeel : MonoBehaviour
         if (outlineMaterial == null)
         {
             Debug.LogWarning($"InteractableOutlineFeel on '{name}' has no Outline Material — assign " +
-                "Assets/Art/Materials/MinionReadyOutline so the door can show an outline.", this);
+                "Assets/Art/Materials/MinionReadyOutline so it can show an outline.", this);
         }
 
-        if (portal == null)
+        target = InteractableLookup.Find(interactable);
+        if (target == null)
         {
-            Debug.LogWarning($"InteractableOutlineFeel on '{name}' has no Portal — drag the door's ScenePortal " +
-                "object into the Portal slot. The outline will never show until then.", this);
+            Debug.LogWarning($"InteractableOutlineFeel on '{name}' has no Interactable (or the object has no " +
+                "interactable script like ScenePortal / EssenceBloodstain) — drag the object that has it into " +
+                "the Interactable slot. The outline will never show until then.", this);
         }
     }
 
@@ -56,12 +62,12 @@ public class InteractableOutlineFeel : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (portal == null || outlineMaterial == null) return;
+        if (target == null || outlineMaterial == null) return;
 
-        float target = portal.CanInteract ? 1f : 0f;
+        float goal = target.CanInteract ? 1f : 0f;
         intensity = fadeDuration > 0f
-            ? Mathf.MoveTowards(intensity, target, Time.unscaledDeltaTime / fadeDuration)
-            : target;
+            ? Mathf.MoveTowards(intensity, goal, Time.unscaledDeltaTime / fadeDuration)
+            : goal;
 
         if (intensity <= 0f)
         {

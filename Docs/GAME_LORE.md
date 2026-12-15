@@ -28,6 +28,7 @@ Lore drips through relic / item descriptions, environment, and pickups. A small 
 | **Core** (Type Essence core) | Source + blueprint for one Fiblet type; hidden in the wild, leaks power. |
 | **Ring** | Forged channel for a core; summons + commands that Fiblet type. |
 | **Essence** | Fuel used to create / empower Fiblets. |
+| **Essence Phial** | Small leather-strapped glass vessel the Summoner carries Essence in **outside the hub**. Dropped on death (the bloodstain) — walk back and reclaim it. Goblin-crafted gear flavour. Code stays `EssenceBloodstain`. |
 | **Sanctuary** | Castle room housing a recovered core + its upgrades. |
 | **Master Shield** | Major Relic that grants **parry** (Stage 2). |
 | **ring bearer** | A descended hero / family head holding a stolen ring. |
@@ -51,6 +52,7 @@ Reborn as a **ghost**, the Summoner must reclaim the five rings, recover the fiv
 - **Core** — the *source and blueprint* for one Fiblet type. Stays wild/hidden after the Summoner's death; leaks power; corrupts the beast that settles on it (the mid-boss). **Recovering it unlocks that type's Ult (charged special) + upgrade tree** — without it, the type fights with basic attacks only.
 - **Ring** — the *forged channel* that safely draws a core's power, summons that Fiblet type, and commands it. **Ring = summon** (basic attacks). Each of the five heroes stole one.
 - **Essence** — the *fuel* used to create and empower Fiblets.
+  - **Essence Phial** — the *physical carried container*: holds Held Essence **outside the hub**; drops where the Summoner falls. The **altar orb** is the opposite half — it *banks* Essence **in the hub** (Stored, safe from death). Phial = carry, orb = bank. The Phial is a goblin-engineer-style crafted vessel (leather straps), tying into the Workshop's capacity upgrades.
 - **Sanctuary** — the castle room that *houses a recovered core* and its upgrade tree.
 
 The rings can remotely summon/control Fiblets but **cannot** reveal a core's location or contain it from a distance — which is why the cores stayed wild.

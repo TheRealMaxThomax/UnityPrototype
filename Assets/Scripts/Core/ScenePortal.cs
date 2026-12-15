@@ -7,7 +7,7 @@ using UnityEngine;
 // The Player appears at the SceneSpawnPoint with the matching id in the target scene.
 // The "Press E" prompt is a separate feel script (added later) — nothing visual lives here.
 [RequireComponent(typeof(Collider2D))]
-public class ScenePortal : MonoBehaviour
+public class ScenePortal : MonoBehaviour, IInteractable
 {
     private enum PortalMode { Interact, WalkIn }
 

@@ -1,16 +1,23 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
-// Feel-only: shows a hand-drawn "E" key sprite above a door while ScenePortal.CanInteract is true
-// (in range AND facing the door), and hides it otherwise. Reads ScenePortal; never writes gameplay truth.
+// Feel-only: shows a hand-drawn "E" key sprite above an interactable while its CanInteract is true
+// (IInteractable: ScenePortal = in range AND facing the door; EssenceBloodstain = in range), and hides it
+// otherwise. Reads it; never writes gameplay truth.
 // The sprite fades in/out and bobs gently; the bob offset snaps to the 1/16 pixel grid (PixelSnap) like
 // EssenceBobFeel, so it steps in whole pixels instead of gliding.
 // Mount on a GameObject with a SpriteRenderer using Assets/Art/UI/Interactable/E_Interact.
+// The key follows the interactable's POSITION only (never its rotation/scale), but if this object is a child of
+// something that rotates (e.g. a wobbling phial), keep it off that rotating object or the key tilts too.
 [RequireComponent(typeof(SpriteRenderer))]
 public class InteractPrompt : MonoBehaviour
 {
-    [SerializeField] private ScenePortal portal;
-    [Tooltip("Resting spot of the key, relative to the portal object (world units, 16 = one tile).")]
-    [SerializeField] private Vector2 offsetFromPortal = new Vector2(0f, 1f);
+    [Tooltip("The interactable this key follows: drag the object that has its script (ScenePortal, EssenceBloodstain, ...).")]
+    [FormerlySerializedAs("portal")]
+    [SerializeField] private Component interactable;
+    [Tooltip("Resting spot of the key, relative to the interactable object (world units, 16 = one tile).")]
+    [FormerlySerializedAs("offsetFromPortal")]
+    [SerializeField] private Vector2 offsetFromInteractable = new Vector2(0f, 1f);
     [Tooltip("How far up and down the key travels from its resting spot (0.125 = 2 pixels each way).")]
     [SerializeField] private float bobHeight = 0.125f;
     [Tooltip("Seconds for one full up-and-down cycle. Bigger = slower, lazier float.")]
@@ -22,6 +29,7 @@ public class InteractPrompt : MonoBehaviour
     [SerializeField] private int sortingOrder = 20;
 
     private SpriteRenderer spriteRenderer;
+    private IInteractable target;
     private Color baseColor;
     private float alpha;
     private float bobPhaseSeconds;
@@ -49,10 +57,12 @@ public class InteractPrompt : MonoBehaviour
                 "Assets/Art/UI/Interactable/E_Interact into the Sprite slot.", this);
         }
 
-        if (portal == null)
+        target = InteractableLookup.Find(interactable);
+        if (target == null)
         {
-            Debug.LogWarning($"InteractPrompt on '{name}' has no Portal — drag the door's ScenePortal object into " +
-                "the Portal slot. The prompt will never show until then.", this);
+            Debug.LogWarning($"InteractPrompt on '{name}' has no Interactable (or the object has no interactable " +
+                "script like ScenePortal / EssenceBloodstain) — drag the object that has it into the Interactable " +
+                "slot. The prompt will never show until then.", this);
         }
 
         SetAlpha(0f);
@@ -60,12 +70,12 @@ public class InteractPrompt : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (portal == null) return;
+        if (target == null || interactable == null) return;
 
-        float target = portal.CanInteract ? 1f : 0f;
+        float goal = target.CanInteract ? 1f : 0f;
         float next = fadeDuration > 0f
-            ? Mathf.MoveTowards(alpha, target, Time.unscaledDeltaTime / fadeDuration)
-            : target;
+            ? Mathf.MoveTowards(alpha, goal, Time.unscaledDeltaTime / fadeDuration)
+            : goal;
         SetAlpha(next);
 
         if (alpha <= 0f)
@@ -80,7 +90,7 @@ public class InteractPrompt : MonoBehaviour
         float wave = Mathf.Sin(bobPhaseSeconds / period * Mathf.PI * 2f); // -1 .. 1
 
         // Snap the resting spot and the bob offset separately, so the key steps in whole pixels.
-        Vector3 rest = PixelSnap.Snap(portal.transform.position + (Vector3)offsetFromPortal);
+        Vector3 rest = PixelSnap.Snap(interactable.transform.position + (Vector3)offsetFromInteractable);
         rest.z = transform.position.z;
         transform.position = rest + Vector3.up * PixelSnap.Snap(wave * bobHeight);
     }

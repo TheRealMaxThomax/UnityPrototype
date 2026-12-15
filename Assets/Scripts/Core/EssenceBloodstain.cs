@@ -6,8 +6,8 @@ using UnityEngine;
 // used up (or replaced by a newer death) this object removes itself.
 // No collider needed. Prefab = this script + a SpriteRenderer (placeholder sprite is fine for now).
 // EssenceBloodstainSpawner (on the Player) creates it when the scene that holds the bloodstain loads.
-// The "E" prompt + glow/bob are separate feel scripts (not built yet).
-public class EssenceBloodstain : MonoBehaviour
+// The white outline + "E" prompt are the shared feel scripts InteractableOutlineFeel / InteractPrompt (they read CanInteract).
+public class EssenceBloodstain : MonoBehaviour, IInteractable
 {
     [Tooltip("How close (world units) the Player's feet must be to this object to press E.")]
     [SerializeField] private float interactRadius = 1.5f;
