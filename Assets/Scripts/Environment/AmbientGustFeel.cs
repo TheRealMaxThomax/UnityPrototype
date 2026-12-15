@@ -39,10 +39,13 @@ public class AmbientGustFeel : MonoBehaviour
 
     private float quietTimer;
     private float gustTimeLeft;
+    private float gustTimeTotal;
     private float streakSpawnTimer;
     private float tumbleSpawnTimer;
     private int directionSign;
     private float frontX;
+    private float trailX;
+    private bool trailing;
     private float strength;
     private bool gusting;
     private AudioSource windSource;
@@ -89,6 +92,7 @@ public class AmbientGustFeel : MonoBehaviour
         active = this;
         quietTimer = Random.Range(quietMin, quietMax);
         gusting = false;
+        trailing = false;
         strength = 0f;
     }
 
@@ -100,6 +104,7 @@ public class AmbientGustFeel : MonoBehaviour
         }
 
         gusting = false;
+        trailing = false;
         strength = 0f;
         StopWindSfx();
     }
@@ -140,8 +145,21 @@ public class AmbientGustFeel : MonoBehaviour
 
         gustTimeLeft -= Time.deltaTime;
         frontX += directionSign * streakSpeed * Time.deltaTime;
-        strength = gustTimeLeft > 0.35f ? 1f : Mathf.Clamp01(gustTimeLeft / 0.35f);
         ApplyWindSfxVolume();
+
+        // Near the end a trailing edge sweeps in from the side the wind came from, so the grass
+        // relaxes as a wave (same direction + speed as the front) instead of all at once.
+        // Capped at 60% of the gust so a wide (zoomed-out) view can't start the sweep at once and leave no wind at all;
+        // in that case the gust just runs a little long until the sweep has crossed the view.
+        if (!trailing && gustTimeLeft <= Mathf.Min(SweepDuration(), gustTimeTotal * 0.6f))
+        {
+            BeginTrailingEdge();
+        }
+
+        if (trailing)
+        {
+            trailX += directionSign * streakSpeed * Time.deltaTime;
+        }
 
         streakSpawnTimer -= Time.deltaTime;
         tumbleSpawnTimer -= Time.deltaTime;
@@ -157,12 +175,41 @@ public class AmbientGustFeel : MonoBehaviour
             tumbleSpawnTimer = Random.Range(tumbleGapMin, tumbleGapMax);
         }
 
-        if (gustTimeLeft <= 0f && strength <= 0f)
+        if (trailing && TrailingEdgePassedView())
         {
             gusting = false;
+            trailing = false;
+            strength = 0f;
             StopWindSfx();
             quietTimer = Random.Range(quietMin, quietMax);
         }
+    }
+
+    // How long the trailing edge needs to cross the whole view (plus padding both sides) at the front's speed.
+    private float SweepDuration()
+    {
+        float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
+        return 2f * (halfWidth + spawnPaddingWorldUnits) / Mathf.Max(0.01f, streakSpeed);
+    }
+
+    // Trailing edge starts off-screen on the entry side, exactly where the front began.
+    private void BeginTrailingEdge()
+    {
+        float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
+        float camX = viewCamera.transform.position.x;
+        trailX = directionSign > 0
+            ? camX - halfWidth - spawnPaddingWorldUnits
+            : camX + halfWidth + spawnPaddingWorldUnits;
+        trailing = true;
+    }
+
+    private bool TrailingEdgePassedView()
+    {
+        float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
+        float camX = viewCamera.transform.position.x;
+        return directionSign > 0
+            ? trailX > camX + halfWidth + spawnPaddingWorldUnits
+            : trailX < camX - halfWidth - spawnPaddingWorldUnits;
     }
 
     // Signed lean in degrees for a tuft at worldPos. 0 if no gust or the front hasn't reached it yet.
@@ -181,6 +228,20 @@ public class AmbientGustFeel : MonoBehaviour
         if (active.directionSign < 0 && worldPos.x < active.frontX)
         {
             return 0f;
+        }
+
+        // Behind the trailing edge the wind has already passed — this tuft relaxes (LongGrassFeel eases it back).
+        if (active.trailing)
+        {
+            if (active.directionSign > 0 && worldPos.x < active.trailX)
+            {
+                return 0f;
+            }
+
+            if (active.directionSign < 0 && worldPos.x > active.trailX)
+            {
+                return 0f;
+            }
         }
 
         float shake = 1f + Mathf.Sin(Time.time * active.grassShakeFrequency + worldPos.x * 3f)
@@ -206,7 +267,9 @@ public class AmbientGustFeel : MonoBehaviour
 
         directionSign = blowLeft ? -1 : 1;
         gustTimeLeft = Random.Range(gustDurationMin, gustDurationMax);
+        gustTimeTotal = gustTimeLeft;
         gusting = true;
+        trailing = false;
         strength = 1f;
         streakSpawnTimer = 0f;
         tumbleSpawnTimer = Random.Range(tumbleGapMin, tumbleGapMax) * 0.4f;

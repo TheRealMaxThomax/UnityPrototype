@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Feel-only: long grass tuft leans when player/minions overlap the trigger. No collision, no gameplay.
+// Feel-only: long grass tuft bends when player/minions overlap the trigger (and when a gust passes). No collision, no gameplay.
+// PIXEL-PERFECT: nothing rotates. The smoothed lean is turned into a whole-pixel tip offset and handed to the
+// Custom/GrassBend shader (via a MaterialPropertyBlock), which slides each sprite row sideways by whole pixels.
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Collider2D))]
 public class LongGrassFeel : MonoBehaviour
@@ -11,15 +13,38 @@ public class LongGrassFeel : MonoBehaviour
     [SerializeField] private float leanSmoothing = 14f;
     [SerializeField] private float returnSpeed = 10f;
     [SerializeField] private float horizontalInfluence = 8f;
+    [Tooltip("How many whole pixels the tip slides at full lean. The sprite needs transparent padding on each side of at least this + 1 (a gust shake can overshoot a little).")]
+    [SerializeField] private float maxBendPixels = 6f;
+    [Tooltip("Shape of the bend. 1 = straight lean (every row slides evenly). Higher = the tip swings most while the lower blades stay calmer. Try 1.4-2.")]
+    [SerializeField] private float bendCurve = 1.6f;
+    [Tooltip("How hard a moving walker pushes the grass: walker speed x this = push (capped at full lean). Higher = fast walkers bend it fully.")]
+    [SerializeField] private float velocityInfluence = 0.25f;
 
     private readonly HashSet<Collider2D> walkersInside = new HashSet<Collider2D>();
+    private SpriteRenderer spriteRenderer;
+    private MaterialPropertyBlock bendBlock;
     private float currentLeanZ;
+    private float lastWrittenBend = float.NaN;
+    private bool hasBendMaterial;
     private bool wasInWind;
     private bool warnedNotTrigger;
     private bool warnedEmptyMask;
 
     private void Awake()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        bendBlock = new MaterialPropertyBlock();
+
+        hasBendMaterial = spriteRenderer.sharedMaterial != null
+            && spriteRenderer.sharedMaterial.HasProperty(SpriteOutlineUtil.BendId);
+        if (!hasBendMaterial)
+        {
+            Debug.LogWarning(
+                $"LongGrassFeel on '{name}' needs the GrassBend material on its SpriteRenderer (shader Custom/GrassBend) — " +
+                "without it the grass won't bend at all.",
+                this);
+        }
+
         Collider2D col = GetComponent<Collider2D>();
         if (col != null && !col.isTrigger && !warnedNotTrigger)
         {
@@ -94,7 +119,7 @@ public class LongGrassFeel : MonoBehaviour
                     float velocityX = rb.linearVelocity.x;
                     if (Mathf.Abs(velocityX) > 0.01f)
                     {
-                        influence = Mathf.Clamp(velocityX * 0.15f, -1f, 1f);
+                        influence = Mathf.Clamp(velocityX * velocityInfluence, -1f, 1f);
                     }
                 }
 
@@ -121,7 +146,40 @@ public class LongGrassFeel : MonoBehaviour
 
         float smooth = (walkersInside.Count > 0 || inWind) ? leanSmoothing : returnSpeed;
         currentLeanZ = Mathf.Lerp(currentLeanZ, targetLeanZ, smooth * Time.deltaTime);
-        transform.rotation = Quaternion.Euler(0f, 0f, currentLeanZ);
+        ApplyBend();
+    }
+
+    // Lean degrees -> whole-pixel tip offset. The old rotation leaned the tip LEFT for positive degrees,
+    // the shader slides RIGHT for a positive bend, so the sign flips here.
+    private void ApplyBend()
+    {
+        if (!hasBendMaterial)
+        {
+            return;
+        }
+
+        float bendPixels = Mathf.Round(-currentLeanZ / Mathf.Max(0.01f, maxLeanAngle) * maxBendPixels);
+
+        // Most tufts sit still most of the time — only touch the renderer when the pixel step changes.
+        if (bendPixels == lastWrittenBend)
+        {
+            return;
+        }
+
+        lastWrittenBend = bendPixels;
+        SpriteOutlineUtil.WriteBend(spriteRenderer, bendBlock, bendPixels, bendCurve);
+    }
+
+    private void OnDisable()
+    {
+        // Never leave a tuft stuck mid-bend.
+        if (spriteRenderer != null && bendBlock != null)
+        {
+            spriteRenderer.SetPropertyBlock(null);
+        }
+
+        currentLeanZ = 0f;
+        lastWrittenBend = float.NaN;
     }
 
     private bool IsWalker(Collider2D other)

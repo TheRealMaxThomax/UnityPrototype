@@ -8,6 +8,21 @@ public static class SpriteOutlineUtil
     public static readonly int OutlineWidthId = Shader.PropertyToID("_OutlineWidth");
     public static readonly int SpriteUVMinId = Shader.PropertyToID("_SpriteUVMin");
     public static readonly int SpriteUVMaxId = Shader.PropertyToID("_SpriteUVMax");
+    public static readonly int BendId = Shader.PropertyToID("_Bend");
+    public static readonly int BendCurveId = Shader.PropertyToID("_BendCurve");
+
+    // Custom/GrassBend: tip offset in whole pixels (+right / -left), bend curve (1 = straight, >1 = tip moves most)
+    // + the sprite's UV rect (row maths).
+    public static void WriteBend(SpriteRenderer renderer, MaterialPropertyBlock block, float bendPixels, float bendCurve)
+    {
+        if (renderer == null || block == null) return;
+
+        renderer.GetPropertyBlock(block);
+        block.SetFloat(BendId, bendPixels);
+        block.SetFloat(BendCurveId, bendCurve);
+        WriteSpriteUVRect(renderer, block);
+        renderer.SetPropertyBlock(block);
+    }
 
     public static void WriteOutline(
         SpriteRenderer renderer,

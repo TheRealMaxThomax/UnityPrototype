@@ -66,7 +66,15 @@ Durable how-to lives in `MAP_DESIGN.md` / GDD / canon — not here.
 
 **Next step:** Max draws the 4 pieces, tell me when each is ready and I'll write + wire its feel script. Slice E (spend Essence at the orb) starts after Max is happy with the art. The capacity item (F) needs a design decision first.
 
-## ★ NEXT TASK: pixel-perfect long grass bend (handoff written 2026-12-15 — read this first)
+## ★ Long grass bend — CODE WRITTEN 2026-12-15, needs Editor wiring + art padding + playtest
+
+**Done (code):** `GrassBend.shader` + `GrassBendPass.hlsl` (`Assets/Art/Shaders/`), `SpriteOutlineUtil.WriteBend`, `LongGrassFeel` now writes `_Bend` (whole pixels, `maxBendPixels` 3) instead of rotating. Decision: kept in `LongGrassFeel` (one file; it is all feel-only). **Blocker found:** `stone_longgrass.png` is 16 px wide with **zero transparent side padding**, so the bent tip would be clipped by the sprite quad → Max must widen the canvas (e.g. 16 → 24 wide, art centred; pivot stays Bottom Center) and set **Mesh Type = Full Rect**. Then create material `Assets/Art/Materials/GrassBend` from `Custom/GrassBend` and assign to both grass prefabs (`stone_longgrass_0`, `_0_high`). Tune `maxBendPixels` / **Bend Curve** / **Root Rows** in play. Test steps: walk through slowly + fast (whole-pixel steps, roots never move, no blur), gust (wave + tuft bits still kick), lit under torches, nothing rotates, Console has no `needs the GrassBend material` warning.
+
+**Update 2026-12-15:** Max playtested — looks good, wanted a stronger walk-through bend. Raised `maxBendPixels` 3 → 6, exposed `bendCurve` (1.6) + `velocityInfluence` (0.25, was hard-coded 0.15) on `LongGrassFeel`; `WriteBend` now also writes `_BendCurve`. Canvas is already 32 px wide (8 px padding each side) so no clipping. Y-sort fixed by Max in the Editor. **Needs a playtest** (tune the three numbers on the prefab; existing prefab values override the new defaults, so set Max Bend Pixels 6 there if it still shows 3).
+
+**Gust end as a wave (2026-12-15, code written, needs a playtest):** Max liked the bend. `AmbientGustFeel` now has a trailing edge (`trailX`) that starts ~one view-crossing before the gust ends (capped at 60% of the gust) and sweeps in from the entry side at `streakSpeed`; `SampleWindLean` returns 0 behind it, so tufts relax in a wave instead of all at once. The old 0.35 s global strength fade is gone; the gust now ends when the trailing edge has left the view. No new Inspector fields.
+
+*Original handoff (kept for reference):*
 
 **Why:** Max wants everything pixel-perfect. Rotating a Point-filtered sprite resamples pixels (shimmer), so rotation is banned for feel FX. Audit result: wind streaks, tumble debris and tuft bits (`AmbientGust*Feel`) already move by `PixelSnap` translation — fine. The ONLY offender left is **`LongGrassFeel`** (`transform.rotation = Quaternion.Euler(0,0,currentLeanZ)`). The Essence Phial shake was the other one — **fixed, tested working by Max 2026-12-15** (`EssenceBloodstainWobbleFeel` now slides in whole pixels; Max is committing/pushing it). The phial outline + `E` key refactor (`IInteractable`) also tested OK by Max; a deliberate castle-door regression check wasn't explicitly confirmed.
 

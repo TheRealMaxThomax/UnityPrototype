@@ -61,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: e857954f9b461d1499722b04a096144d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -150,6 +150,9 @@ MonoBehaviour:
   leanSmoothing: 20
   returnSpeed: 10
   horizontalInfluence: 12
+  maxBendPixels: 6
+  bendCurve: 1.6
+  velocityInfluence: 0.25
 --- !u!114 &-8286670518092721121
 MonoBehaviour:
   m_ObjectHideFlags: 0
