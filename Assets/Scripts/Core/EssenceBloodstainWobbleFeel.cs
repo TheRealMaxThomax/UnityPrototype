@@ -1,67 +1,70 @@
 using UnityEngine;
 
-// Feel-only: the Essence Phial (bloodstain) rocks side to side on a timer, like a Pokeball mid-catch,
-// then sits still until the next wobble. Fully automatic — nothing to do with the player walking up to it.
-// Each wobble = a few swings that shrink to nothing (left, right, smaller left, smaller right ... still).
-// Rotates the Wobble Target around ITS pivot, so set the sprite Pivot to Bottom and the phial rocks on its base.
-// Reads its own timer only; never writes gameplay truth. Sits on the EssenceBloodstain prefab root.
+// Feel-only: the Essence Phial (bloodstain) shivers side to side on a timer, like a Pokeball mid-catch,
+// then sits still until the next shake. Fully automatic — nothing to do with the player walking up to it.
+// Each shake = a few swings that shrink to nothing (left, right, smaller left, smaller right ... still).
+// PIXEL-PERFECT: it SLIDES the Wobble Target sideways in whole 1/16 steps (PixelSnap) and never rotates it,
+// so no pixel is ever resampled or shimmers (rotating a Point-filtered sprite does that).
+// Reads its own timer only; never writes gameplay truth. Mount on the phial's Visual child (the sprite object),
+// so the outline follows it and the sibling "E" prompt stays still.
 public class EssenceBloodstainWobbleFeel : MonoBehaviour
 {
-    [Tooltip("What to rock. Leave empty to rock this GameObject (fine — the bloodstain has no collider, and rotating doesn't move it).")]
+    [Tooltip("What to shake. Leave empty to shake this GameObject. Use the Visual child, not the prefab root.")]
     [SerializeField] private Transform wobbleTarget;
-    [Tooltip("Seconds from the START of one wobble to the START of the next. Must be longer than one wobble (swing period x swing count) or it just wobbles non-stop.")]
+    [Tooltip("Seconds from the START of one shake to the START of the next. Must be longer than one shake (swing period x swing count) or it just shakes non-stop.")]
     [SerializeField] private float wobbleInterval = 3f;
-    [Tooltip("How far the first swing tilts, in degrees. Later swings shrink from this.")]
-    [SerializeField] private float maxAngle = 14f;
-    [Tooltip("Seconds for one full left-and-right rock. Smaller = quicker, twitchier.")]
+    [Tooltip("How far the first swing slides each way, in world units (16 = one tile). 0.125 = 2 pixels. Later swings shrink from this.")]
+    [SerializeField] private float maxOffset = 0.125f;
+    [Tooltip("Seconds for one full left-and-right swing. Smaller = quicker, twitchier.")]
     [SerializeField] private float swingPeriod = 0.5f;
-    [Tooltip("How many full left-and-right rocks in one wobble. 2 = left, right, smaller left, smaller right, still.")]
+    [Tooltip("How many full left-and-right swings in one shake. 2 = left, right, smaller left, smaller right, still.")]
     [SerializeField] private int swingCount = 2;
 
     private float clockSeconds;
-    private Quaternion baseRotation;
+    private Vector3 basePosition;
     private Transform target;
 
     private void OnEnable()
     {
         target = wobbleTarget != null ? wobbleTarget : transform;
-        baseRotation = target.localRotation;
+        basePosition = target.localPosition;
         clockSeconds = 0f;
     }
 
     private void OnDisable()
     {
-        // Never leave the phial stuck mid-tilt.
+        // Never leave the phial stuck off to one side.
         if (target != null)
         {
-            target.localRotation = baseRotation;
+            target.localPosition = basePosition;
         }
     }
 
-    // LateUpdate: runs after the Animator, so the wobble layers on top of the Essence-swirl frames.
+    // LateUpdate: runs after the Animator, so the shake layers on top of the Essence-swirl frames.
     private void LateUpdate()
     {
         if (target == null) return;
 
         clockSeconds += Time.deltaTime;
 
-        float wobbleLength = Mathf.Max(0.01f, swingPeriod) * Mathf.Max(1, swingCount);
-        float cycleLength = Mathf.Max(wobbleInterval, wobbleLength);
+        float shakeLength = Mathf.Max(0.01f, swingPeriod) * Mathf.Max(1, swingCount);
+        float cycleLength = Mathf.Max(wobbleInterval, shakeLength);
 
-        // Each cycle = still for a while, then the wobble at the END of the cycle.
-        // (So the very first wobble comes after one quiet stretch, not the moment it appears.)
+        // Each cycle = still for a while, then the shake at the END of the cycle.
+        // (So the very first shake comes after one quiet stretch, not the moment it appears.)
         float cyclePosition = Mathf.Repeat(clockSeconds, cycleLength);
-        float wobbleStart = cycleLength - wobbleLength;
+        float shakeStart = cycleLength - shakeLength;
 
-        float angle = 0f;
-        if (cyclePosition >= wobbleStart)
+        float offsetX = 0f;
+        if (cyclePosition >= shakeStart)
         {
-            float t = cyclePosition - wobbleStart;                  // 0 .. wobbleLength
-            float swing = Mathf.Sin(t / swingPeriod * Mathf.PI * 2f);
-            float fade = 1f - t / wobbleLength;                     // 1 -> 0: swings die away
-            angle = maxAngle * swing * fade;
+            float t = cyclePosition - shakeStart;                   // 0 .. shakeLength
+            float swing = Mathf.Sin(t / Mathf.Max(0.01f, swingPeriod) * Mathf.PI * 2f);
+            float fade = 1f - t / shakeLength;                      // 1 -> 0: swings die away
+            // Only the OFFSET is snapped, so the rest position you set in the Editor is never nudged.
+            offsetX = PixelSnap.Snap(maxOffset * swing * fade);
         }
 
-        target.localRotation = baseRotation * Quaternion.Euler(0f, 0f, angle);
+        target.localPosition = basePosition + new Vector3(offsetX, 0f, 0f);
     }
 }
