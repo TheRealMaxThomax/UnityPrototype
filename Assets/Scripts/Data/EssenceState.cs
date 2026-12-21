@@ -33,6 +33,9 @@ public static class EssenceState
     public static int BloodstainAmount { get; private set; }
     public static string BloodstainScene { get; private set; }
     public static Vector2 BloodstainPosition { get; private set; }
+    // Elevation the player was on when they died (0 = low ground, 1 = up the stairs). Only used so the phial
+    // can sort on the same Sorting Layer as the player did (EssenceBloodstainSortFeel).
+    public static int BloodstainElevation { get; private set; }
     public static bool HasBloodstain => BloodstainAmount > 0;
     // Goes up every time a NEW bloodstain is dropped. A world object remembers the id it was spawned for, so an
     // old one can tell it was replaced (a partial reclaim keeps the same id).
@@ -58,6 +61,7 @@ public static class EssenceState
         BloodstainAmount = 0;
         BloodstainScene = null;
         BloodstainPosition = Vector2.zero;
+        BloodstainElevation = 0;
         Changed = null;
         HeldGained = null;
         BloodstainChanged = null;
@@ -130,7 +134,7 @@ public static class EssenceState
     // Player defeat: ALL Held Essence goes into a new bloodstain at this scene + position, and Held becomes 0.
     // Any earlier bloodstain is gone for good (even if Held was 0 — dying with nothing still wipes the old one).
     // Stored Essence is never touched.
-    public static void DropBloodstain(string sceneName, Vector2 position)
+    public static void DropBloodstain(string sceneName, Vector2 position, int elevation = 0)
     {
         bool hadOld = HasBloodstain;
         int amount = TakeAllHeld();
@@ -139,6 +143,7 @@ public static class EssenceState
         BloodstainAmount = amount;
         BloodstainScene = sceneName;
         BloodstainPosition = position;
+        BloodstainElevation = Mathf.Max(0, elevation);
 
         if (amount > 0 || hadOld)
         {

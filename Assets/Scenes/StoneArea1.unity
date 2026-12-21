@@ -9435,8 +9435,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2909f9585dcda3341aaf55d6b00cdc37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractPrompt
-  portal: {fileID: 1914589643}
-  offsetFromPortal: {x: 0, y: 2}
+  interactable: {fileID: 1914589643}
+  offsetFromInteractable: {x: 0, y: 2}
   bobHeight: 0.125
   bobPeriod: 1.5
   fadeDuration: 0.15
@@ -52600,7 +52600,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a412b302a0bfe941bde9480b1c6bed6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableOutlineFeel
-  portal: {fileID: 1914589643}
+  interactable: {fileID: 1914589643}
   outlineMaterial: {fileID: 2100000, guid: d4a8f1c23e5b47a09c6e8d2f1b4a7c35, type: 2}
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   outlineWidthPixels: 1

@@ -31,6 +31,7 @@ public class DefeatHandler : MonoBehaviour
     private bool defeatStarted;
     private Vector2 deathPosition;
     private string deathSceneName;
+    private int deathElevation;
 
     private void Awake()
     {
@@ -79,6 +80,10 @@ public class DefeatHandler : MonoBehaviour
         // Remember where (and in which scene) the Player fell — the bloodstain goes here.
         deathPosition = transform.position;
         deathSceneName = SceneManager.GetActiveScene().name;
+
+        // Which floor they fell on, so the phial sorts on the same Sorting Layer as the Player did.
+        ActorElevation actorElevation = GetComponent<ActorElevation>();
+        deathElevation = actorElevation != null ? actorElevation.CurrentElevation : 0;
 
         if (damageFlash != null)
         {
@@ -131,9 +136,9 @@ public class DefeatHandler : MonoBehaviour
 
         // All Held Essence becomes the bloodstain. Any older bloodstain is gone for good. Stored is never touched.
         int dropped = EssenceState.Held;
-        EssenceState.DropBloodstain(deathSceneName, deathPosition);
+        EssenceState.DropBloodstain(deathSceneName, deathPosition, deathElevation);
         Debug.Log(
-            $"DefeatHandler: dropped {dropped} Essence as a bloodstain in '{deathSceneName}' at {deathPosition}. " +
+            $"DefeatHandler: dropped {dropped} Essence as a bloodstain in '{deathSceneName}' at {deathPosition} (elevation {deathElevation}). " +
             $"Stored stays {EssenceState.Stored}.",
             this);
 

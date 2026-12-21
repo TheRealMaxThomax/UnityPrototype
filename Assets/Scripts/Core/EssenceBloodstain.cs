@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Orchestrator: the reclaimable death-site pickup (the "bloodstain"). The Essence amount lives in
@@ -11,6 +12,10 @@ public class EssenceBloodstain : MonoBehaviour, IInteractable
 {
     [Tooltip("How close (world units) the Player's feet must be to this object to press E.")]
     [SerializeField] private float interactRadius = 1.5f;
+
+    // Raised once per successful reclaim with the amount actually moved back into Held (after the carry cap).
+    // Feel scripts (pickup SFX) and the future HUD "+N" toast listen to this.
+    public event Action<int> Reclaimed;
 
     private PlayerInputReader playerInput;
     private DefeatHandler defeatHandler;
@@ -65,6 +70,8 @@ public class EssenceBloodstain : MonoBehaviour, IInteractable
             Debug.Log("EssenceBloodstain: carry cap is full — spend or bank Essence first, then come back.", this);
             return;
         }
+
+        Reclaimed?.Invoke(gained);
 
         Debug.Log(
             $"EssenceBloodstain: reclaimed {gained}. Held {EssenceState.Held}/{EssenceState.CarryCap}, " +
