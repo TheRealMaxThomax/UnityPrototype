@@ -47,7 +47,20 @@ public class EssenceBloodstainPickupSfx : MonoBehaviour
     {
         if (pickupSfx == null) return;
 
-        // PlayClipAtPoint keeps this trivial and lets the sound play at the phial's feet.
-        AudioSource.PlayClipAtPoint(pickupSfx, transform.position, volume);
+        // Plays as a flat 2D sound from a small temporary AudioSource (same approach as ScenePortalSfxFeel).
+        // PlayClipAtPoint is fully 3D, and the camera sits ~10 units from the phial, so it came out far too quiet.
+        // The host is its own object, so it keeps playing after the phial destroys itself on reclaim.
+        GameObject host = new GameObject("PhialPickupSfx_" + pickupSfx.name);
+        host.transform.position = transform.position;
+
+        AudioSource source = host.AddComponent<AudioSource>();
+        source.clip = pickupSfx;
+        source.volume = volume;
+        source.spatialBlend = 0f;
+        source.playOnAwake = false;
+        source.loop = false;
+        source.Play();
+
+        Destroy(host, pickupSfx.length + 0.1f);
     }
 }

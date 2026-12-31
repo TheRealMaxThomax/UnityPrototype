@@ -4,7 +4,8 @@ using UnityEngine;
 // Feel-only: shared death read for regular enemies + minions + player (not bosses).
 // Sequence: hold killing-blow DamageFlash tint → squash → fade from flash colour to clear.
 // Optional death_puff prefab spawns at body center on Died (detached; survives corpse Destroy).
-// Never writes gameplay truth. Death SFX lives on death_puff via OneShotSfx.
+// Never writes gameplay truth. Each actor's own death sound = the Death Sfx slot (bfxr one-shot) —
+// independent of the puff, so the puff can be removed (Rat) without losing the sound.
 [RequireComponent(typeof(Health))]
 public class DeathFeel : MonoBehaviour
 {
@@ -21,6 +22,10 @@ public class DeathFeel : MonoBehaviour
     [SerializeField] private GameObject deathPuffPrefab;
     [SerializeField] private Vector3 puffSpawnOffset;
     [SerializeField] private float puffDestroyAfterSeconds = 0.5f;
+    [Header("Death Sfx")]
+    [Tooltip("This actor's own death sound (bfxr one-shot). Plays once when Health.Died fires. Independent of the puff.")]
+    [SerializeField] private AudioClip deathSfx;
+    [SerializeField] [Range(0f, 1f)] private float deathSfxVolume = 0.8f;
 
     // Orchestrators (Enemy / Minion) use this for delayed Destroy.
     public float SequenceDuration =>
@@ -34,6 +39,7 @@ public class DeathFeel : MonoBehaviour
     private Coroutine deathRoutine;
     private bool dying;
     private bool warnedMissingPuff;
+    private bool warnedMissingDeathSfx;
 
     private void Awake()
     {
@@ -102,6 +108,7 @@ public class DeathFeel : MonoBehaviour
         }
 
         CaptureFadeStartColors();
+        PlayDeathSfx();
         SpawnDeathPuff();
 
         Vector3 squash = new Vector3(
@@ -185,6 +192,26 @@ public class DeathFeel : MonoBehaviour
                 fadeStartColors[i] = renderer.color;
             }
         }
+    }
+
+    private void PlayDeathSfx()
+    {
+        if (deathSfx == null)
+        {
+            if (!warnedMissingDeathSfx)
+            {
+                warnedMissingDeathSfx = true;
+                Debug.LogWarning(
+                    $"DeathFeel on '{name}' has no Death Sfx — drag this actor's death sound " +
+                    "(Assets/Audio/SFX/...) into the Death Sfx slot so its death makes a sound.",
+                    this);
+            }
+
+            return;
+        }
+
+        // PlayClipAtPoint outlives the corpse Destroy; played at the body so it sits where the actor died.
+        AudioSource.PlayClipAtPoint(deathSfx, ResolvePuffSpawnPosition(), deathSfxVolume);
     }
 
     private void SpawnDeathPuff()

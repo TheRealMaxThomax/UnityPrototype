@@ -40,6 +40,12 @@ Max is taking a break of a couple of months. **Phial is finished except one thin
 3. **Art:** outer castle walls (cool grey row 5); then hub interior paint; pack swaps.
 4. Set Main Camera Reference Resolution to **416 × 256** if it isn’t already.
 
+## Audio convention (decided 2026-12-31)
+
+**One-shot SFX = made in bfxr** (hits, deaths, pickups, UI blips). **Music + ambient/environment loops stay custom** (wind gust, fire crackle, essence orb hum, Stone Area music). **Rat death (2026-12-31):** `death_puff` removed from the Rat (squash + fade kept); new **Death Sfx** slot on `DeathFeel` (every actor gets its own clip) — code done, Max is making the Rat's bfxr clip + wiring it. Next after that: phial pickup sound (bfxr), then the Essence HUD. Open nit: `DeathFeel` still warns once per actor when Death Puff Prefab is empty — decide whether to drop that warning.
+
+**Two fixes (2026-12-31, need a playtest):** (1) **Hit sparks** (`BasicHitSpark`, `bite_hit_spark`) moved from Sorting Layer `Characters` to `AmbientFX` (Order 10) so they always draw in front of the victim — Max approved. (2) **Phial pickup sound** was silent: the clip is wired correctly, but `PlayClipAtPoint` is fully 3D and the camera sits ~10 units away, so it was almost inaudible. `EssenceBloodstainPickupSfx` now plays flat 2D. *Unverified guess at the cause* — if still silent, check the Console for `EssenceBloodstain: reclaimed N` (no line = nothing was reclaimed, e.g. carry cap full). `death_puff` + `damage_number` are still on `Characters` and could have the same hide-behind issue — not changed.
+
 ## Essence economy build tracker (started 2026-12-12 — multi-session, keep this current)
 
 **Full spec:** `GameDesignDocument.md` §6.1 (locked 2026-12-12). Names: `NAMING_CANON.md` → "Essence economy". Open questions: GDD §11 (capacity numbers + overflow, orb upgrade UI, surviving-minion respawn).
@@ -50,7 +56,7 @@ Max is taking a break of a couple of months. **Phial is finished except one thin
 |---|---|---|
 | **A** | `EssenceState` static holder (Held/Stored/levels/caps/events) | **Done — tested working (Max, 2026-12-12)** |
 | **B** | `EssenceReward` per-enemy value → instant credit on `Health.Died` | **Done — tested working (Max, 2026-12-12)** |
-| B-feel | `EssenceGainFeel` (VFX + SFX at corpse) | Not built — needs Max's VFX sprite + SFX (spend-essence clip `mikiko850` is downloaded, unedited — see `CREDITS.md`) |
+| B-feel | `EssenceGainFeel` (VFX at corpse; kill SFX = `OneShotSfx` on the burst prefab) | **Code + prefab done 2026-12-31 — needs Max to drag `EssenceGainMotes` into the Rat's `EssenceGainFeel` + playtest.** Tuned by Max: Velocity over Lifetime 0.5–1, Duration 1.5, Start Lifetime 1.5–2.5, Destroy After Seconds 4 (burst left as-is). Spend-essence clip `mikiko850` still downloaded, unedited (see `CREDITS.md`). Pixel-snapping is no longer a hard rule (Max, 2026-12-31 — Stardew rotates its grass) |
 | HUD | Essence glyph + `held / cap` + `+N` | Not built — Max draws the HUD art first |
 | **C** | `EssenceBloodstain` + `EssenceBloodstainSpawner` + `DefeatHandler` rewrite (drop Held as bloodstain, load `CastleHub` at `HubEntrance`; fresh Player = full health) | **Done — tested working (Max, 2026-12-12).** *Not done:* recording surviving-minion HP (nothing reads it yet; deferred with minion respawn) |
 | **D** | **Auto-bank** (changed 2026-12-12 — no button/E): `EssenceAutoDeposit` in `CastleHub` banks Held → Stored on hub entry, and again whenever `EssenceState.Changed` fires in the hub (Essence spent, capacity raised). Full orb = Held stays on the player until room opens. `EssenceState.SetCarryLevel/SetStorageLevel` + `Deposited` event added | **Code written 2026-12-12 — needs Editor wiring + test** |

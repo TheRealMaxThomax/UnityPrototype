@@ -408,7 +408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f73da25b78f2f44bae92dde44565ecd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EssenceBloodstainPickupSfx
-  pickupSfx: {fileID: 0}
+  pickupSfx: {fileID: 8300000, guid: 6f1b32f915998a747b0c8272615c7891, type: 3}
   volume: 0.8
 --- !u!1 &5402217832434931583
 GameObject:
