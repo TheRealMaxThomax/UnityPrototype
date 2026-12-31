@@ -19,6 +19,7 @@ public class EssenceBloodstain : MonoBehaviour, IInteractable
 
     private PlayerInputReader playerInput;
     private DefeatHandler defeatHandler;
+    private EssenceBloodstainPickupSfx pickupSfx;
     private int bloodstainId;
 
     // True when pressing E right now would reclaim the Essence. A future prompt can read this.
@@ -32,6 +33,7 @@ public class EssenceBloodstain : MonoBehaviour, IInteractable
     private void Awake()
     {
         bloodstainId = EssenceState.BloodstainId;
+        pickupSfx = GetComponent<EssenceBloodstainPickupSfx>();
         playerInput = FindFirstObjectByType<PlayerInputReader>();
         if (playerInput == null)
         {
@@ -63,6 +65,13 @@ public class EssenceBloodstain : MonoBehaviour, IInteractable
     private void HandleInteractRequested()
     {
         if (!CanInteract) return;
+
+        // Pickup sound first, straight to the feel script — doesn't depend on the Reclaimed event or on
+        // this object surviving the reclaim below.
+        if (pickupSfx != null)
+        {
+            pickupSfx.Play();
+        }
 
         int gained = EssenceState.TryReclaimBloodstain();
         if (gained <= 0)
